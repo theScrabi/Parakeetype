@@ -98,6 +98,15 @@ class InferenceService : LifecycleService() {
     /** `true` while the service is in the started (keep-loaded foreground) state. Main thread only. */
     private var isStarted: Boolean = false
 
+    /**
+     * `true` when the keep-loaded foreground state may lack the microphone capability: it was
+     * entered from the background (boot, app update, after a backup — [EXTRA_BACKGROUND_START],
+     * or a START_STICKY restart), where Android 15+ rejects the microphone type and older
+     * versions accept it without granting the capability, or it fell back to specialUse.
+     * See [InferenceBinder.ensureMicrophoneForeground]. Main thread only.
+     */
+    private var needsMicrophoneRefresh: Boolean = false
+
     /** Mutex preventing concurrent [reloadForModel] calls from racing. */
     private val engineLoadMutex = Mutex()
 
@@ -125,6 +134,20 @@ class InferenceService : LifecycleService() {
                     ?: AppPreferences(applicationContext).selectedModelId.first()
                 Log.i(TAG, "reloadIfNeeded() - reloading $modelId after memory-pressure unload")
                 reloadForModel(modelId)
+            }
+        }
+
+        /**
+         * Re-enters the keep-loaded foreground state with the microphone type when it was
+         * started without it (in the background: boot, app update, after a backup — see
+         * [ModelAutostartReceiver]). Called by the IME on `onWindowShown`, when Parakeetype
+         * may use the microphone, so Android grants the capability the recognition service
+         * needs on Android 17. No-op otherwise. Main thread only.
+         */
+        fun ensureMicrophoneForeground() {
+            if (keepLoaded && isStarted && needsMicrophoneRefresh) {
+                Log.i(TAG, "Upgrading keep-loaded foreground service to the microphone type")
+                startKeepLoaded(this@InferenceService)
             }
         }
     }
@@ -188,10 +211,13 @@ class InferenceService : LifecycleService() {
             AppPreferences(applicationContext).keepModelLoaded.distinctUntilChanged().collect { keep ->
                 keepLoaded = keep
                 if (keep && !isStarted) {
-                    startKeepLoaded(this@InferenceService)
+                    // The binding client may be invisible (recognition service, an IME created
+                    // in the background): let the next keyboard show refresh the microphone type.
+                    startKeepLoaded(this@InferenceService, backgroundStart = true)
                 } else if (!keep && isStarted) {
                     Log.i(TAG, "keep-model-loaded disabled - leaving started foreground state")
                     isStarted = false
+                    needsMicrophoneRefresh = false
                     ServiceCompat.stopForeground(this@InferenceService, ServiceCompat.STOP_FOREGROUND_REMOVE)
                     // Only clears the started state: while the IME is still bound the service
                     // keeps running and is destroyed on the next unbind, as in the default mode.
@@ -223,20 +249,24 @@ class InferenceService : LifecycleService() {
             else -> null
         } ?: getString(R.string.notif_engine_loading)
         val types = keepLoadedServiceTypes(Build.VERSION.SDK_INT)
+        // A null intent is a START_STICKY restart, which happens in the background too.
+        val backgroundStart = intent?.getBooleanExtra(EXTRA_BACKGROUND_START, false) ?: true
         for ((index, type) in types.withIndex()) {
             try {
                 ServiceCompat.startForeground(this, NOTIFICATION_ID, buildNotification(text), type)
                 isStarted = true
+                val hasMicrophoneType = type == 0 || type and ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE != 0
+                needsMicrophoneRefresh = backgroundStart || !hasMicrophoneType
                 Log.i(TAG, "Started as keep-loaded foreground service (type=$type)")
                 return START_STICKY
-            } catch (e: SecurityException) {
-                // The microphone type needs RECORD_AUDIO; fall back to the next type.
+            } catch (e: Exception) {
+                // The microphone type needs RECORD_AUDIO (SecurityException), and on Android 15+
+                // a BOOT_COMPLETED start may not use it (ForegroundServiceStartNotAllowedException);
+                // fall back to the next type.
                 if (index == types.lastIndex) {
                     return leaveKeepLoaded(startId, e)
                 }
                 Log.w(TAG, "Foreground service type $type rejected - trying the next one", e)
-            } catch (e: Exception) {
-                return leaveKeepLoaded(startId, e)
             }
         }
         return START_NOT_STICKY
@@ -530,15 +560,22 @@ class InferenceService : LifecycleService() {
     }
 
     companion object {
+        /** Boolean extra: the caller may not be visible, so the microphone capability may be missing. */
+        private const val EXTRA_BACKGROUND_START = "org.schabi.parakeetype.extra.BACKGROUND_START"
+
         /**
          * Starts the service in keep-loaded foreground mode (and loads the model if the
          * service was not running yet). Allowed from a visible Activity or from the IME
-         * process (the current input method is exempt from background-start limits);
+         * process (the current input method is exempt from background-start limits), or with
+         * [backgroundStart] when the caller may not be visible ([ModelAutostartReceiver]);
          * failures are logged and otherwise ignored — the service still works bound-only.
          */
-        fun startKeepLoaded(context: Context) {
+        fun startKeepLoaded(context: Context, backgroundStart: Boolean = false) {
             try {
-                ContextCompat.startForegroundService(context, Intent(context, InferenceService::class.java))
+                ContextCompat.startForegroundService(
+                    context,
+                    Intent(context, InferenceService::class.java).putExtra(EXTRA_BACKGROUND_START, backgroundStart),
+                )
             } catch (e: IllegalStateException) {
                 Log.w(TAG, "Cannot start keep-loaded foreground service right now", e)
             } catch (e: SecurityException) {

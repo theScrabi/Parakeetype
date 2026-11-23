@@ -238,6 +238,9 @@ class ParakeetypeInputMethodService :
         // closed the engine and went Unloaded), reload it now so it is ready by the time
         // the user presses the talk button.
         inferenceBinder?.reloadIfNeeded()
+        // A keep-loaded service started in the background (boot, update, after a backup)
+        // lacks the microphone type; the visible keyboard may now add it.
+        inferenceBinder?.ensureMicrophoneForeground()
         applyWindowHeight(keyboardHeightPx, force = true)
     }
 

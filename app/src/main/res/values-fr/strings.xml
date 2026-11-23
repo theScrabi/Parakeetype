@@ -98,6 +98,8 @@
     <string name="pref_postprocessing_subtitle">Supprime les mots de remplissage (euh, hum, hmm), réduit les bégaiements et nettoie les phrases répétées que le modèle hallucine parfois. Désactivez cette option pour recevoir la sortie brute exacte du modèle – utile pour savoir si le nettoyage est responsable de mots manquants ou modifiés.</string>
     <string name="pref_keep_loaded_title">Garder le modèle chargé</string>
     <string name="pref_keep_loaded_subtitle">Garde le modèle vocal en mémoire pendant que vous utilisez un autre clavier, afin que la dictée soit immédiatement disponible à votre retour, sans recharger le modèle. Exécute un service de premier plan avec une notification permanente et occupe environ 700 Mo de RAM.</string>
+    <string name="pref_load_on_startup_title">Charger le modèle au démarrage</string>
+    <string name="pref_load_on_startup_subtitle">Charge le modèle vocal en arrière-plan après le démarrage de l\'appareil, après une mise à jour de l\'application et après une sauvegarde, pour que la dictée soit prête immédiatement. Nécessite « Garder le modèle chargé ».</string>
     <string name="pref_diagnostics_title">Diagnostic du pipeline</string>
     <string name="pref_diagnostics_subtitle">Affiche un badge en direct sur le clavier avec des compteurs pour les réductions de fenêtre, les récupérations d\'alignement et les pas vides ignorés. Utile pour diagnostiquer les problèmes du pipeline ; désactivé par défaut.</string>
     <string name="replacements_description">Remplace des mots ou des expressions dans vos transcriptions, par ex. un nom que le modèle écrit toujours mal. Seuls les mots entiers sont reconnus, sans tenir compte des majuscules et minuscules. Appliqué lors du post-traitement de la transcription.</string>

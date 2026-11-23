@@ -98,6 +98,8 @@
     <string name="pref_postprocessing_subtitle">Rimuove le parole riempitive (ehm, uhm, mmh), riduce le balbuzie e ripulisce le frasi ripetute che il modello a volte allucina. Disattivala per ricevere l\'output grezzo esatto del modello – utile per capire se la pulizia è responsabile di parole mancanti o alterate.</string>
     <string name="pref_keep_loaded_title">Mantieni il modello caricato</string>
     <string name="pref_keep_loaded_subtitle">Mantiene il modello vocale in memoria mentre usi un\'altra tastiera, così la dettatura è subito pronta quando torni, senza ricaricare il modello. Esegue un servizio in primo piano con una notifica persistente e occupa circa 700 MB di RAM.</string>
+    <string name="pref_load_on_startup_title">Carica il modello all\'avvio</string>
+    <string name="pref_load_on_startup_subtitle">Carica il modello vocale in background dopo l\'avvio del dispositivo, dopo un aggiornamento dell\'app e dopo un backup, così la dettatura è subito pronta. Richiede «Mantieni il modello caricato».</string>
     <string name="pref_diagnostics_title">Diagnostica della pipeline</string>
     <string name="pref_diagnostics_subtitle">Mostra un badge in tempo reale sulla tastiera con i contatori di tagli della finestra, recuperi di allineamento e passi vuoti scartati. Utile per diagnosticare problemi della pipeline; nascosto per impostazione predefinita.</string>
     <string name="replacements_description">Sostituisce parole o frasi nelle trascrizioni, ad es. un nome che il modello scrive sempre in modo sbagliato. Considera solo parole intere e ignora maiuscole e minuscole. Viene applicata durante la post-elaborazione della trascrizione.</string>

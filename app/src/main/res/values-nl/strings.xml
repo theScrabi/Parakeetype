@@ -98,6 +98,8 @@
     <string name="pref_postprocessing_subtitle">Verwijdert stopwoordjes (eh, uhm, hmm), voegt gestotter samen en ruimt herhaalde zinsdelen op die het model soms hallucineert. Schakel dit uit om de exacte, onbewerkte modeluitvoer te krijgen - handig om na te gaan of het opschonen de oorzaak is van weggevallen of gewijzigde woorden.</string>
     <string name="pref_keep_loaded_title">Model geladen houden</string>
     <string name="pref_keep_loaded_subtitle">Houdt het spraakmodel in het geheugen terwijl je een ander toetsenbord gebruikt, zodat dicteren direct klaar is als je terugschakelt, in plaats van dat het model opnieuw wordt geladen. Draait een voorgrondservice met een permanente melding en houdt ongeveer 700 MB RAM bezet.</string>
+    <string name="pref_load_on_startup_title">Model laden bij opstarten</string>
+    <string name="pref_load_on_startup_subtitle">Laadt het spraakmodel op de achtergrond na het opstarten van het apparaat, na een app-update en na een back-up, zodat dicteren meteen klaar is. Vereist ‘Model geladen houden’.</string>
     <string name="pref_diagnostics_title">Pipelinediagnostiek</string>
     <string name="pref_diagnostics_subtitle">Toont een live badge op het toetsenbord met tellers voor venstertrims, uitlijningsherstel en verworpen lege stappen. Handig om pipelineproblemen te diagnosticeren; standaard uit.</string>
     <string name="replacements_description">Vervangt woorden of zinsdelen in je transcripties, bijv. een naam die het model steeds verkeerd schrijft. Alleen hele woorden komen overeen, hoofdletters en kleine letters maken niet uit. Wordt toegepast als onderdeel van de nabewerking van de transcriptie.</string>

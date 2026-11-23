@@ -142,6 +142,7 @@ fun SpeechPreferencesScreen(
     val vadSensitivity by viewModel.vadSensitivity.collectAsState()
     val postprocessingEnabled by viewModel.postprocessingEnabled.collectAsState()
     val keepModelLoaded by viewModel.keepModelLoaded.collectAsState()
+    val loadModelOnStartup by viewModel.loadModelOnStartup.collectAsState()
 
     // The keep-loaded foreground service must show a notification; ask for the permission
     // (API 33+) when the user turns the feature on. Denial is fine — the service still runs,
@@ -185,6 +186,17 @@ fun SpeechPreferencesScreen(
                         checked = keepModelLoaded,
                         onCheckedChange = onKeepModelLoadedChange,
                         shape = it,
+                    )
+                },
+                {
+                    // Only meaningful while the model is kept loaded: it starts that service.
+                    SwitchItem(
+                        title = stringResource(R.string.pref_load_on_startup_title),
+                        subtitle = stringResource(R.string.pref_load_on_startup_subtitle),
+                        checked = loadModelOnStartup,
+                        onCheckedChange = viewModel::setLoadModelOnStartup,
+                        shape = it,
+                        enabled = keepModelLoaded,
                     )
                 },
             ),

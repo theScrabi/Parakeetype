@@ -139,6 +139,16 @@ class PreferencesViewModel(application: Application) : AndroidViewModel(applicat
         }
     }
 
+    val loadModelOnStartup: StateFlow<Boolean> = prefs.loadModelOnStartup.stateIn(
+        scope = viewModelScope,
+        started = SharingStarted.WhileSubscribed(5_000),
+        initialValue = true,
+    )
+
+    fun setLoadModelOnStartup(enabled: Boolean) {
+        viewModelScope.launch { prefs.setLoadModelOnStartup(enabled) }
+    }
+
     val textReplacements: StateFlow<List<TextReplacement>> = prefs.textReplacements.stateIn(
         scope = viewModelScope,
         started = SharingStarted.WhileSubscribed(5_000),

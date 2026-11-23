@@ -98,6 +98,8 @@
     <string name="pref_postprocessing_subtitle">Noņem pildvārdus (ē, ēm, hmm), apvieno stostīšanos un notīra atkārtotas frāzes, ko modelis dažkārt halucinē. Atspējojiet, lai saņemtu precīzu, neapstrādātu modeļa izvadi — noderīgi, lai noskaidrotu, vai tīrīšana ir vainojama izlaistos vai mainītos vārdos.</string>
     <string name="pref_keep_loaded_title">Paturēt modeli ielādētu</string>
     <string name="pref_keep_loaded_subtitle">Patur runas modeli atmiņā, kamēr izmantojat citu tastatūru, lai diktēšana būtu uzreiz gatava, kad pārslēdzaties atpakaļ, un modelis nebūtu jāielādē no jauna. Darbojas kā priekšplāna pakalpojums ar pastāvīgu paziņojumu un aizņem aptuveni 700 MB RAM.</string>
+    <string name="pref_load_on_startup_title">Ielādēt modeli startēšanas laikā</string>
+    <string name="pref_load_on_startup_subtitle">Ielādē runas modeli fonā pēc ierīces startēšanas, lietotnes atjaunināšanas un dublēšanas, lai diktēšana būtu uzreiz gatava. Nepieciešams iestatījums “Paturēt modeli ielādētu”.</string>
     <string name="pref_diagnostics_title">Konveijera diagnostika</string>
     <string name="pref_diagnostics_subtitle">Rāda tastatūrā tiešraides emblēmu ar loga apgriešanas, līdzinājuma atkopšanas un atmesto tukšo soļu skaitītājiem. Noderīgi konveijera problēmu diagnosticēšanai; pēc noklusējuma izslēgta.</string>
     <string name="replacements_description">Aizstāj vārdus vai frāzes jūsu transkripcijās, piemēram, vārdu, ko modelis vienmēr uzraksta nepareizi. Atbilst tikai veseliem vārdiem un neņem vērā lielos un mazos burtus. Tiek piemērota transkripcijas pēcapstrādes laikā.</string>

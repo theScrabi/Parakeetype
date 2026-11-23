@@ -263,6 +263,22 @@ class AppPreferences(private val context: Context) {
         context.dataStore.edit { prefs -> prefs[keyKeepModelLoaded] = enabled }
     }
 
+    private val keyLoadModelOnStartup = booleanPreferencesKey("load_model_on_startup")
+
+    /**
+     * When `true` (and [keepModelLoaded] is on), [org.schabi.parakeetype.inference.ModelAutostartReceiver]
+     * starts the keep-loaded service — and so loads the model — after the device booted, after
+     * an app update and after a backup / restore killed the process, instead of waiting for
+     * the keyboard or the app to be opened. Opt-out; defaults to `true`.
+     */
+    val loadModelOnStartup: Flow<Boolean> = context.dataStore.data.map { prefs ->
+        prefs[keyLoadModelOnStartup] ?: true
+    }
+
+    suspend fun setLoadModelOnStartup(enabled: Boolean) {
+        context.dataStore.edit { prefs -> prefs[keyLoadModelOnStartup] = enabled }
+    }
+
     private val keyPreferredMicId = intPreferencesKey("preferred_mic_id")
 
     /**

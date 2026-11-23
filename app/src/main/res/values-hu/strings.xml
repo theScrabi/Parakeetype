@@ -98,6 +98,8 @@
     <string name="pref_postprocessing_subtitle">Eltávolítja a töltelékszavakat (ö, hm, hmm), összevonja a dadogást, és kitisztítja a modell által néha hallucinált ismétlődő kifejezéseket. Kapcsolja ki, ha a modell pontos, nyers kimenetét szeretné kapni – hasznos annak megállapításához, hogy a tisztítás okozza-e a kimaradt vagy megváltozott szavakat.</string>
     <string name="pref_keep_loaded_title">Modell betöltve tartása</string>
     <string name="pref_keep_loaded_subtitle">A beszédmodellt a memóriában tartja, amíg másik billentyűzetet használ, így visszaváltáskor a diktálás azonnal elérhető, és nem kell újra betölteni a modellt. Előtérben futó szolgáltatásként, állandó értesítéssel működik, és körülbelül 700 MB RAM-ot foglal.</string>
+    <string name="pref_load_on_startup_title">Modell betöltése indításkor</string>
+    <string name="pref_load_on_startup_subtitle">A háttérben betölti a beszédmodellt az eszköz indítása, az alkalmazás frissítése és a biztonsági mentés után, így a diktálás azonnal használható. A „Modell betöltve tartása” beállítás szükséges hozzá.</string>
     <string name="pref_diagnostics_title">Feldolgozási diagnosztika</string>
     <string name="pref_diagnostics_subtitle">Élő jelvényt jelenít meg a billentyűzeten, amely számolja az ablakvágásokat, az igazítás-helyreállításokat és az eldobott üres lépéseket. Hasznos a feldolgozási hibák diagnosztizálásához; alapértelmezés szerint ki van kapcsolva.</string>
     <string name="replacements_description">Szavakat vagy kifejezéseket cserél le az átiratokban, pl. egy nevet, amelyet a modell mindig rosszul ír. Csak egész szavakra illeszkedik, és nem különbözteti meg a kis- és nagybetűket. Az átirat utófeldolgozásának részeként fut.</string>

@@ -112,6 +112,8 @@
         verwendest, damit die Spracheingabe beim Zurückwechseln sofort bereit ist, statt das Modell neu zu laden. Läuft als
         Vordergrunddienst mit dauerhafter Benachrichtigung und belegt etwa 700 MB Arbeitsspeicher.
     </string>
+    <string name="pref_load_on_startup_title">Modell beim Start laden</string>
+    <string name="pref_load_on_startup_subtitle">Lädt das Sprachmodell im Hintergrund nach dem Gerätestart, nach einem App-Update und nach einer Sicherung, damit die Spracheingabe sofort bereit ist. Erfordert „Modell geladen halten“.</string>
     <string name="pref_diagnostics_title">Pipeline-Diagnose</string>
     <string name="pref_diagnostics_subtitle">Zeigt ein Live-Badge auf der Tastatur mit Zählern für Fensterkürzungen,
         Ausrichtungswiederherstellungen und verworfene leere Schritte. Nützlich zur Diagnose von Pipeline-Problemen;

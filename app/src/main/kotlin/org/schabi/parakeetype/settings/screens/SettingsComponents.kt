@@ -13,6 +13,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -176,7 +177,7 @@ internal fun SettingsItem(
     }
 }
 
-/** A settings item with a switch; the whole row toggles it. */
+/** A settings item with a switch; the whole row toggles it (greyed out while not [enabled]). */
 @Composable
 internal fun SwitchItem(
     title: String,
@@ -184,13 +185,16 @@ internal fun SwitchItem(
     checked: Boolean,
     onCheckedChange: (Boolean) -> Unit,
     shape: Shape,
+    enabled: Boolean = true,
 ) {
     SettingsItem(
         title = title,
         subtitle = subtitle,
         shape = shape,
-        rowModifier = Modifier.toggleable(value = checked, role = Role.Switch, onValueChange = onCheckedChange),
-        trailing = { Switch(checked = checked, onCheckedChange = null) },
+        rowModifier = Modifier
+            .toggleable(value = checked, enabled = enabled, role = Role.Switch, onValueChange = onCheckedChange)
+            .alpha(if (enabled) 1f else 0.38f),
+        trailing = { Switch(checked = checked, onCheckedChange = null, enabled = enabled) },
     )
 }
 
