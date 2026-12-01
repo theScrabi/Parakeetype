@@ -2,6 +2,9 @@
 .gradle/
 build/
 
+# Kotlin Gradle plugin project cache (daemon error logs, sessions)
+.kotlin/
+
 # Local configuration file (sdk path, etc)
 local.properties
 
