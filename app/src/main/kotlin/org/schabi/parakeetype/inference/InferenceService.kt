@@ -100,7 +100,7 @@ class InferenceService : LifecycleService() {
 
     /**
      * `true` when the keep-loaded foreground state may lack the microphone capability: it was
-     * entered from the background (boot, app update, after a backup — [EXTRA_BACKGROUND_START],
+     * entered from the background (boot, app update, after a restore — [EXTRA_BACKGROUND_START],
      * or a START_STICKY restart), where Android 15+ rejects the microphone type and older
      * versions accept it without granting the capability, or it fell back to specialUse.
      * See [InferenceBinder.ensureMicrophoneForeground]. Main thread only.
@@ -139,7 +139,7 @@ class InferenceService : LifecycleService() {
 
         /**
          * Re-enters the keep-loaded foreground state with the microphone type when it was
-         * started without it (in the background: boot, app update, after a backup — see
+         * started without it (in the background: boot, app update, after a restore — see
          * [ModelAutostartReceiver]). Called by the IME on `onWindowShown`, when Parakeetype
          * may use the microphone, so Android grants the capability the recognition service
          * needs on Android 17. No-op otherwise. Main thread only.

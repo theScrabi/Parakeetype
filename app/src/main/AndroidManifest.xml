@@ -28,8 +28,15 @@
             android:roundIcon="@mipmap/ic_launcher_round"
             android:supportsRtl="true"
             android:theme="@style/Theme.Parakeetype">
+        <!-- Every component runs in the ":app" process; only the backup agent uses the default
+             process. Android runs a full backup / restore in the default process and afterwards
+             kills just that process (by name), so the loaded model in ":app" survives backups
+             (e.g. Seedvault). All components must stay in the same process: the IME, the
+             recognition service and the settings share InferenceService's local binder and the
+             (single-process) DataStore. -->
         <activity
                 android:name=".settings.SettingsActivity"
+                android:process=":app"
                 android:exported="true"
                 android:theme="@style/Theme.Parakeetype">
             <intent-filter>
@@ -47,6 +54,7 @@
 
         <service
                 android:name=".ime.ParakeetypeInputMethodService"
+                android:process=":app"
                 android:label="@string/service_name"
                 android:permission="android.permission.BIND_INPUT_METHOD"
                 android:exported="true">
@@ -63,6 +71,7 @@
              (the default). -->
         <service
                 android:name=".inference.InferenceService"
+                android:process=":app"
                 android:foregroundServiceType="microphone|specialUse"
                 android:exported="false">
             <!-- Android 14+ foreground service type justification -->
@@ -79,6 +88,7 @@
              platform's RecognitionService checks that callers hold RECORD_AUDIO. -->
         <service
                 android:name=".recognition.ParakeetypeRecognitionService"
+                android:process=":app"
                 android:label="@string/service_name"
                 android:exported="true"
                 tools:ignore="ExportedService">
@@ -94,6 +104,7 @@
         <!-- RecognizerIntent.ACTION_RECOGNIZE_SPEECH: voice input started by other apps. -->
         <activity
                 android:name=".recognition.VoiceInputActivity"
+                android:process=":app"
                 android:label="@string/voice_input_label"
                 android:exported="true"
                 android:excludeFromRecents="true"
@@ -110,6 +121,7 @@
              update, or a backup / restore (alarm set by ParakeetypeBackupAgent). -->
         <receiver
                 android:name=".inference.ModelAutostartReceiver"
+                android:process=":app"
                 android:exported="false">
             <intent-filter>
                 <action android:name="android.intent.action.BOOT_COMPLETED"/>
@@ -120,6 +132,7 @@
         <!-- Serves the crash report to the share sheet (CrashReporter.shareIntent). -->
         <provider
                 android:name="androidx.core.content.FileProvider"
+                android:process=":app"
                 android:authorities="${applicationId}.crashlog"
                 android:exported="false"
                 android:grantUriPermissions="true">
@@ -127,6 +140,14 @@
                     android:name="android.support.FILE_PROVIDER_PATHS"
                     android:resource="@xml/crash_log_paths"/>
         </provider>
+
+        <!-- androidx.startup (EmojiCompat, ProcessLifecycleOwner, profile installer) only
+             initialises in the process of its provider: move it to ":app" with everything else. -->
+        <provider
+                android:name="androidx.startup.InitializationProvider"
+                android:authorities="${applicationId}.androidx-startup"
+                android:process=":app"
+                tools:node="merge"/>
 
     </application>
 

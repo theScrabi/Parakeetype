@@ -16,7 +16,7 @@ import org.schabi.parakeetype.settings.preferences.AppPreferences
 
 private const val TAG = "ModelAutostart"
 
-/** Delay between the end of a backup / restore and the restart attempt (the process is killed meanwhile). */
+/** Delay between the end of a restore and the restart attempt (the `:app` process is killed meanwhile). */
 private const val RESTART_DELAY_MS = 60_000L
 
 /**
@@ -25,9 +25,10 @@ private const val RESTART_DELAY_MS = 60_000L
  *
  *  - [Intent.ACTION_BOOT_COMPLETED]: after a reboot.
  *  - [Intent.ACTION_MY_PACKAGE_REPLACED]: an app update killed the running service.
- *  - [ACTION_RESTART]: the alarm [scheduleRestart] sets after a backup or restore
- *    ([org.schabi.parakeetype.ParakeetypeBackupAgent]); the backup runs Parakeetype in a
- *    restricted process and kills it afterwards, taking the loaded model with it.
+ *  - [ACTION_RESTART]: the alarm [scheduleRestart] sets after a restore
+ *    ([org.schabi.parakeetype.ParakeetypeBackupAgent] kills the `:app` process so the restored
+ *    settings take effect). Backups need no restart: the agent runs in the default process,
+ *    which is the only one Android kills afterwards — the model stays loaded in `:app`.
  *
  * Only when [AppPreferences.keepModelLoaded] and [AppPreferences.loadModelOnStartup] are both on
  * and a model is installed. Boot and package-replaced broadcasts are exempt from Android's
@@ -65,9 +66,8 @@ class ModelAutostartReceiver : BroadcastReceiver() {
 
         /**
          * Sets an alarm that delivers [ACTION_RESTART] about a minute from now — after the
-         * backup / restore that calls this has ended and killed the process. Inexact
-         * (exact alarms need a special permission), but allowed while idle: backups run while
-         * the device is idle and charging.
+         * restore that calls this has ended. Inexact (exact alarms need a special
+         * permission), but allowed while idle: restores may run while the device is idle.
          */
         fun scheduleRestart(context: Context) {
             val alarmManager = context.getSystemService(AlarmManager::class.java) ?: return
