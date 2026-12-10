@@ -132,6 +132,10 @@
     <string name="replacements_import_failed">Could not read the file.</string>
     <string name="replacements_import_empty">No replacements found in the file.</string>
     <string name="replacements_export_failed">Could not write the file.</string>
+    <string name="settings_import">Import settings</string>
+    <string name="settings_export">Export settings</string>
+    <string name="settings_imported">Settings imported</string>
+    <string name="settings_exported">Settings exported</string>
 
     <!-- Model screen -->
     <string name="model_screen_title">Speech Recognition Models</string>

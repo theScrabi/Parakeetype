@@ -204,6 +204,43 @@ class PreferencesViewModel(application: Application) : AndroidViewModel(applicat
         }
     }
 
+    /**
+     * Writes all settings to [uri] ([AppPreferences.exportSettings]).
+     * Returns `false` when the file could not be written.
+     */
+    suspend fun exportSettings(uri: Uri): Boolean = withContext(Dispatchers.IO) {
+        try {
+            val text = prefs.exportSettings()
+            val output = getApplication<Application>().contentResolver.openOutputStream(uri, "wt")
+                ?: throw IOException("No output stream for $uri")
+            output.bufferedWriter().use { it.write(text) }
+            true
+        } catch (e: Exception) {
+            Log.w(TAG, "Export of the settings failed", e)
+            false
+        }
+    }
+
+    /**
+     * Replaces all settings with the ones in the file at [uri] ([AppPreferences.importSettings]).
+     * Returns `false` when the file could not be read or is not a settings export.
+     */
+    suspend fun importSettings(uri: Uri): Boolean = withContext(Dispatchers.IO) {
+        try {
+            val input = getApplication<Application>().contentResolver.openInputStream(uri)
+                ?: throw IOException("No input stream for $uri")
+            val bytes = input.use { it.readAtMost(MAX_IMPORT_BYTES) }
+                ?: throw IOException("$uri is larger than $MAX_IMPORT_BYTES bytes")
+            val imported = prefs.importSettings(bytes.toString(Charsets.UTF_8))
+            // As in setKeepModelLoaded: entering keep-loaded mode needs the visible Activity.
+            if (imported && prefs.keepModelLoaded.first()) InferenceService.startKeepLoaded(getApplication())
+            imported
+        } catch (e: Exception) {
+            Log.w(TAG, "Import of the settings failed", e)
+            false
+        }
+    }
+
     private fun InputStream.readAtMost(limit: Int): ByteArray? {
         val out = ByteArrayOutputStream()
         val buffer = ByteArray(8192)
@@ -218,7 +255,7 @@ class PreferencesViewModel(application: Application) : AndroidViewModel(applicat
     private companion object {
         const val TAG = "PreferencesViewModel"
 
-        /** Far above any hand-made table; guards against picking e.g. a video by mistake. */
+        /** Far above any hand-made table or settings file; guards against picking e.g. a video by mistake. */
         const val MAX_IMPORT_BYTES = 1024 * 1024
     }
 

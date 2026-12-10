@@ -119,6 +119,10 @@
     <string name="replacements_import_failed">Filen kunde inte läsas.</string>
     <string name="replacements_import_empty">Inga ersättningar hittades i filen.</string>
     <string name="replacements_export_failed">Filen kunde inte skrivas.</string>
+    <string name="settings_import">Importera inställningar</string>
+    <string name="settings_export">Exportera inställningar</string>
+    <string name="settings_imported">Inställningar importerade</string>
+    <string name="settings_exported">Inställningar exporterade</string>
 
     <!-- Model screen -->
     <string name="model_screen_title">Taligenkänningsmodeller</string>

@@ -194,6 +194,8 @@ Single Gradle module (app). All Kotlin source lives under app/src/main/kotlin/ (
 
 **AppPreferences** (DataStore, store name parakeetype_prefs): trigger_mode (String, default HOLD), instant_mode (Boolean, default false — listen on switching to the keyboard, switch back after the end of speech), delete_button_mode (String, DELETE_ALL | DELETE_LAST_SENTENCE, default DELETE_ALL), vad_sensitivity (Float, default 0.0), selected_model_id (String), whisper_language (String, default "auto"), postprocessing_enabled (Boolean, default true), show_pipeline_diagnostics (Boolean, default false), forced_language (String?, default null), format_numbers_as_digits (Boolean, default true), keep_model_loaded (Boolean, default true — runs InferenceService as a started foreground service so the model survives keyboard switches), keyboard_position_portrait (String, CENTER | LEFT | RIGHT, default CENTER), keyboard_position_landscape (String, LEFT | RIGHT, default RIGHT), left_handed_mode (Boolean, default false — mirrors the keyboard button row: Enter on the left, drag right to lock), raw_mic_capture (Boolean, default false — true captures from AudioSource.UNPROCESSED to bypass AEC, needed for the speakerphone use case), preferredMicId (Int, default 0), text_replacements (String, default absent — the user's word / phrase replacement table, one `from<TAB>to` rule per line, see TextReplacements).
 
+The home screen's overflow menu exports all settings except preferred_mic_id to a text file (java.util.Properties, `key=value`, marked by `parakeetype_settings=1`) and imports one through the system file picker; an import replaces every exported setting, so settings the file lacks return to their defaults.
+
 ---
 
 ### 3.5 UI Layer
@@ -538,6 +540,7 @@ The model (incl. the Silero VAD) is not in the repository; devtools/fetch-test-m
 | inference/ParakeetLanguageTest | Language forcing threads into cleanTranscript (EN vs DE filler/disfluency handling) |
 | inference/NumberNormaliserTest | Number-word to digit normalisation |
 | inference/TextReplacementsTest | User word / phrase replacements: whole-word matching, ordering, encoding, CSV import / export, merging |
+| settings/preferences/SettingsExportTest | Settings export / import round trip: restored values, defaults for missing ones, microphone id kept, non-export files rejected |
 | inference/GrammarCorrectorTest | GrammarCorrector implementations and repository integration |
 | inference/TranscriptResultTest | TranscriptResult sealed class |
 | inference/WavReaderTest | WAV parsing, resampling, channel downmix |

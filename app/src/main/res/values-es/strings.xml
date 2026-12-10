@@ -119,6 +119,10 @@
     <string name="replacements_import_failed">No se pudo leer el archivo.</string>
     <string name="replacements_import_empty">No se encontraron sustituciones en el archivo.</string>
     <string name="replacements_export_failed">No se pudo escribir el archivo.</string>
+    <string name="settings_import">Importar ajustes</string>
+    <string name="settings_export">Exportar ajustes</string>
+    <string name="settings_imported">Ajustes importados</string>
+    <string name="settings_exported">Ajustes exportados</string>
 
     <!-- Model screen -->
     <string name="model_screen_title">Modelos de reconocimiento de voz</string>

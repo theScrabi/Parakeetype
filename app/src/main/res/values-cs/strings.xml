@@ -119,6 +119,10 @@
     <string name="replacements_import_failed">Soubor nelze přečíst.</string>
     <string name="replacements_import_empty">V souboru nebyla nalezena žádná nahrazení.</string>
     <string name="replacements_export_failed">Soubor nelze zapsat.</string>
+    <string name="settings_import">Importovat nastavení</string>
+    <string name="settings_export">Exportovat nastavení</string>
+    <string name="settings_imported">Nastavení importováno</string>
+    <string name="settings_exported">Nastavení exportováno</string>
 
     <!-- Model screen -->
     <string name="model_screen_title">Modely rozpoznávání řeči</string>

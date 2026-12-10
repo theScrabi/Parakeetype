@@ -27,7 +27,7 @@ All source lives under `app/src/main/kotlin/` (package root `org.schabi.parakeet
 | `ime` | `ParakeetypeInputMethodService`, `TextInjector`, `TranscriptAligner`, `EnterAction` | Keyboard / text insertion |
 | `recognition` | `ParakeetypeRecognitionService`, `VoiceInputActivity`, `RecognitionSession`, `InferenceConnection`, `TranscriptAccumulator` | Speech recognizer for other apps (`RecognitionService` + `ACTION_RECOGNIZE_SPEECH`) |
 | `settings/model` | `ModelRegistry`, `ModelId`, `ModelImporter`, `ModelStorageManager`, `ModelState`, `ModelViewModel` | Model lifecycle: single-archive import from local storage |
-| `settings/preferences` | `AppPreferences`, `PreferencesViewModel` | DataStore-backed user preferences |
+| `settings/preferences` | `AppPreferences`, `PreferencesViewModel` | DataStore-backed user preferences; settings export / import (home screen overflow menu) |
 | `settings/screens` | `HomeScreen`, `ModelScreen`, `PreferencesScreen`, `ReplacementsScreen`, `MicCalibrationScreen`, `SettingsComponents` | Settings Compose UI, styled like a sub page of the Android Settings app (`SettingsComponents`: grouped rows, plain icons in the summary colour) |
 | `ui/keyboard` | `KeyboardViewModel`, `KeyboardUiState`, `KeyboardScreen`, `ImeComposeView` | IME Compose hosting, UI state |
 | `ui/keyboard/components` | `TalkButton`, `StatusIndicator`, `KeyboardActionButton`, `LanguageSelector` | Keyboard UI sub-components |
@@ -86,6 +86,7 @@ All source lives under `app/src/main/kotlin/` (package root `org.schabi.parakeet
 - **No field injection** — constructor injection only.
 - **`val` over `var`**; avoid nullable types unless genuinely optional.
 - **`application.yml`** is not used (Android project) — preferences go through `DataStore` (`settings/preferences/`).
+- **New preferences go into the settings export.** Add the key to `AppPreferences.exportedBooleans` / `exportedStrings`; only device-specific values (`preferred_mic_id`) stay out.
 - **Model files** are stored in `<filesDir>/models/<storageDirName>/` — no external storage permission.
 - **No binary blobs in the repository** (F-Droid inclusion policy): model weights ship in the model archive, test WAVs (`app/src/test/resources/audio/`) are git-ignored internal development data and never published. Do not commit `.onnx`, `.wav` or similar files.
 - **Backups contain only the settings.** `data_extraction_rules.xml` / `backup_rules.xml` are an allowlist with just `datastore/` (the `AppPreferences` DataStore); the model files (hundreds of MB, over the 25 MB cloud-backup quota) and `crash/` stay out. New files are not backed up unless added there.

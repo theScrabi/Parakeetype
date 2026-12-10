@@ -119,6 +119,10 @@
     <string name="replacements_import_failed">Não foi possível ler o ficheiro.</string>
     <string name="replacements_import_empty">Nenhuma substituição encontrada no ficheiro.</string>
     <string name="replacements_export_failed">Não foi possível escrever o ficheiro.</string>
+    <string name="settings_import">Importar definições</string>
+    <string name="settings_export">Exportar definições</string>
+    <string name="settings_imported">Definições importadas</string>
+    <string name="settings_exported">Definições exportadas</string>
 
     <!-- Model screen -->
     <string name="model_screen_title">Modelos de reconhecimento de voz</string>

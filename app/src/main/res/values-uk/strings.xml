@@ -119,6 +119,10 @@
     <string name="replacements_import_failed">Не вдалося прочитати файл.</string>
     <string name="replacements_import_empty">У файлі не знайдено замін.</string>
     <string name="replacements_export_failed">Не вдалося записати файл.</string>
+    <string name="settings_import">Імпорт налаштувань</string>
+    <string name="settings_export">Експорт налаштувань</string>
+    <string name="settings_imported">Налаштування імпортовано</string>
+    <string name="settings_exported">Налаштування експортовано</string>
 
     <!-- Model screen -->
     <string name="model_screen_title">Моделі розпізнавання мовлення</string>

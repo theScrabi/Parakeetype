@@ -119,6 +119,10 @@
     <string name="replacements_import_failed">Il-fajl ma setax jinqara.</string>
     <string name="replacements_import_empty">Ma nstabet l-ebda sostituzzjoni fil-fajl.</string>
     <string name="replacements_export_failed">Il-fajl ma setax jinkiteb.</string>
+    <string name="settings_import">Importa s-settings</string>
+    <string name="settings_export">Esporta s-settings</string>
+    <string name="settings_imported">Is-settings ġew importati</string>
+    <string name="settings_exported">Is-settings ġew esportati</string>
 
     <!-- Model screen -->
     <string name="model_screen_title">Mudelli tar-Rikonoxximent tat-Taħdit</string>
