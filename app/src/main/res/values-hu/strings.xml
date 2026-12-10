@@ -119,6 +119,10 @@
     <string name="replacements_import_failed">A fájl nem olvasható.</string>
     <string name="replacements_import_empty">A fájlban nem található csere.</string>
     <string name="replacements_export_failed">A fájl nem írható.</string>
+    <string name="settings_import">Beállítások importálása</string>
+    <string name="settings_export">Beállítások exportálása</string>
+    <string name="settings_imported">Beállítások importálva</string>
+    <string name="settings_exported">Beállítások exportálva</string>
 
     <!-- Model screen -->
     <string name="model_screen_title">Beszédfelismerő modellek</string>

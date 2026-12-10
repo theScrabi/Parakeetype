@@ -119,6 +119,10 @@
     <string name="replacements_import_failed">Nie można odczytać pliku.</string>
     <string name="replacements_import_empty">W pliku nie znaleziono zamian.</string>
     <string name="replacements_export_failed">Nie można zapisać pliku.</string>
+    <string name="settings_import">Importuj ustawienia</string>
+    <string name="settings_export">Eksportuj ustawienia</string>
+    <string name="settings_imported">Zaimportowano ustawienia</string>
+    <string name="settings_exported">Wyeksportowano ustawienia</string>
 
     <!-- Model screen -->
     <string name="model_screen_title">Modele rozpoznawania mowy</string>

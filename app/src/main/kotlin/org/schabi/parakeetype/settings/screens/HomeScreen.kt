@@ -3,10 +3,13 @@ package org.schabi.parakeetype.settings.screens
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.CloudDownload
+import androidx.compose.material.icons.rounded.FileDownload
+import androidx.compose.material.icons.rounded.FileUpload
 import androidx.compose.material.icons.rounded.FindReplace
 import androidx.compose.material.icons.rounded.Keyboard
 import androidx.compose.material.icons.rounded.Mic
 import androidx.compose.material.icons.rounded.MicOff
+import androidx.compose.material.icons.rounded.MoreVert
 import androidx.compose.material.icons.rounded.RecordVoiceOver
 import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material.icons.rounded.Warning
@@ -18,6 +21,7 @@ import android.content.Intent
 import android.os.Build
 import android.provider.Settings
 import android.view.inputmethod.InputMethodManager
+import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.material3.*
@@ -29,11 +33,14 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.viewmodel.compose.viewModel
+import kotlinx.coroutines.launch
 import org.schabi.parakeetype.R
 import org.schabi.parakeetype.audio.PermissionHelper
 import org.schabi.parakeetype.inference.InferenceService
 import org.schabi.parakeetype.settings.model.ModelRegistry
 import org.schabi.parakeetype.settings.model.ModelStorageManager
+import org.schabi.parakeetype.settings.preferences.PreferencesViewModel
 import org.schabi.parakeetype.ui.theme.ParakeetypeTheme
 
 /**
@@ -107,6 +114,64 @@ fun HomeScreen(
         onNavigateToReplacements = onNavigateToReplacements,
     )
 }
+
+/**
+ * Top-bar overflow menu of [HomeScreen]: exports all settings to a file and imports one, both
+ * through the system file picker (no storage permission), e.g. to move them to a new phone.
+ */
+@Composable
+fun HomeMenu(
+    viewModel: PreferencesViewModel = viewModel(),
+) {
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    var expanded by remember { mutableStateOf(false) }
+
+    fun toast(resId: Int) = Toast.makeText(context, resId, Toast.LENGTH_SHORT).show()
+
+    val exportFile = rememberLauncherForActivityResult(
+        ActivityResultContracts.CreateDocument(SETTINGS_MIME_TYPE)
+    ) { uri ->
+        if (uri == null) return@rememberLauncherForActivityResult
+        scope.launch {
+            toast(if (viewModel.exportSettings(uri)) R.string.settings_exported else R.string.replacements_export_failed)
+        }
+    }
+    val importFile = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        if (uri == null) return@rememberLauncherForActivityResult
+        scope.launch {
+            toast(if (viewModel.importSettings(uri)) R.string.settings_imported else R.string.replacements_import_failed)
+        }
+    }
+
+    IconButton(onClick = { expanded = true }) {
+        Icon(
+            imageVector = Icons.Rounded.MoreVert,
+            contentDescription = stringResource(R.string.cd_more_options),
+        )
+    }
+    DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
+        DropdownMenuItem(
+            text = { Text(stringResource(R.string.settings_import)) },
+            leadingIcon = { Icon(Icons.Rounded.FileDownload, contentDescription = null) },
+            onClick = {
+                expanded = false
+                importFile.launch(arrayOf("text/*", "application/octet-stream"))
+            },
+        )
+        DropdownMenuItem(
+            text = { Text(stringResource(R.string.settings_export)) },
+            leadingIcon = { Icon(Icons.Rounded.FileUpload, contentDescription = null) },
+            onClick = {
+                expanded = false
+                exportFile.launch(SETTINGS_FILE_NAME)
+            },
+        )
+    }
+}
+
+private const val SETTINGS_MIME_TYPE = "text/plain"
+private const val SETTINGS_FILE_NAME = "parakeetype-settings.txt"
 
 @Composable
 private fun HomeScreenContent(

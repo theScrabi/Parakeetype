@@ -119,6 +119,10 @@
     <string name="replacements_import_failed">Файлът не може да бъде прочетен.</string>
     <string name="replacements_import_empty">Във файла няма замени.</string>
     <string name="replacements_export_failed">Файлът не може да бъде записан.</string>
+    <string name="settings_import">Импортиране на настройки</string>
+    <string name="settings_export">Експортиране на настройки</string>
+    <string name="settings_imported">Настройките са импортирани</string>
+    <string name="settings_exported">Настройките са експортирани</string>
 
     <!-- Model screen -->
     <string name="model_screen_title">Модели за разпознаване на говор</string>

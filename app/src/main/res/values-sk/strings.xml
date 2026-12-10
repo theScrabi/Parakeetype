@@ -119,6 +119,10 @@
     <string name="replacements_import_failed">Súbor sa nepodarilo prečítať.</string>
     <string name="replacements_import_empty">V súbore sa nenašli žiadne nahradenia.</string>
     <string name="replacements_export_failed">Súbor sa nepodarilo zapísať.</string>
+    <string name="settings_import">Importovať nastavenia</string>
+    <string name="settings_export">Exportovať nastavenia</string>
+    <string name="settings_imported">Nastavenia importované</string>
+    <string name="settings_exported">Nastavenia exportované</string>
 
     <!-- Model screen -->
     <string name="model_screen_title">Modely rozpoznávania reči</string>

@@ -8,7 +8,11 @@ import org.schabi.parakeetype.inference.TextReplacement
 import org.schabi.parakeetype.inference.TextReplacements
 import org.schabi.parakeetype.settings.model.ModelId
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
+import java.io.StringReader
+import java.io.StringWriter
+import java.util.Properties
 
 // Single DataStore instance per process - the delegate ensures this.
 private val Context.dataStore: DataStore<Preferences> by preferencesDataStore(name = "parakeetype_prefs")
@@ -298,6 +302,61 @@ class AppPreferences(private val context: Context) {
             if (rules.isEmpty()) prefs.remove(keyTextReplacements)
             else prefs[keyTextReplacements] = TextReplacements.encode(rules)
         }
+    }
+
+    /**
+     * All settings in [exportedBooleans] and [exportedStrings] as a [Properties] text
+     * (`key=value` lines) for the settings export. Settings left at their default aren't
+     * stored and so aren't written; the [SETTINGS_MARKER] line identifies the file.
+     */
+    suspend fun exportSettings(): String {
+        val prefs = context.dataStore.data.first()
+        val properties = Properties()
+        properties.setProperty(SETTINGS_MARKER, "1")
+        for (key in exportedBooleans + exportedStrings) {
+            prefs[key]?.let { properties.setProperty(key.name, it.toString()) }
+        }
+        return StringWriter().also { properties.store(it, null) }.toString()
+    }
+
+    /**
+     * Restores a text written by [exportSettings]: every exported setting takes the file's
+     * value, or its default when the file doesn't contain it. Returns `false` (and changes
+     * nothing) when [text] is not a settings export.
+     */
+    suspend fun importSettings(text: String): Boolean {
+        val properties = Properties().apply { load(StringReader(text)) }
+        if (properties.getProperty(SETTINGS_MARKER) == null) return false
+        context.dataStore.edit { prefs ->
+            for (key in exportedBooleans) {
+                val value = properties.getProperty(key.name)?.toBooleanStrictOrNull()
+                if (value == null) prefs.remove(key) else prefs[key] = value
+            }
+            for (key in exportedStrings) {
+                val value = properties.getProperty(key.name)
+                if (value == null) prefs.remove(key) else prefs[key] = value
+            }
+        }
+        return true
+    }
+
+    /**
+     * The settings [exportSettings] writes: all but [preferredMicId], which names a
+     * microphone of this device. Add new settings here.
+     */
+    private val exportedBooleans = listOf(
+        keyInstantMode, keyLeftHandedMode, keyRawMicCapture, keyVadEnabled,
+        keyPostprocessingEnabled, keyShowPipelineDiagnostics, keyFormatNumbersAsDigits,
+        keyKeepModelLoaded,
+    )
+    private val exportedStrings = listOf(
+        keyTriggerMode, keyDeleteButtonMode, keyKeyboardPositionPortrait,
+        keyKeyboardPositionLandscape, keySelectedModelId, keyWhisperLanguage, keyForcedLanguage,
+        keyTextReplacements,
+    )
+
+    private companion object {
+        const val SETTINGS_MARKER = "parakeetype_settings"
     }
 
 }

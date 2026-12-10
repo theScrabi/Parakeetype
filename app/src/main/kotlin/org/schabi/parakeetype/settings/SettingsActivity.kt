@@ -34,6 +34,7 @@ import org.schabi.parakeetype.crash.CrashReportDialog
 import org.schabi.parakeetype.crash.CrashReporter
 import org.schabi.parakeetype.inference.InferenceService
 import org.schabi.parakeetype.settings.model.ModelStorageManager
+import org.schabi.parakeetype.settings.screens.HomeMenu
 import org.schabi.parakeetype.settings.screens.HomeScreen
 import org.schabi.parakeetype.settings.screens.InputPreferencesScreen
 import org.schabi.parakeetype.settings.screens.MicCalibrationScreen
@@ -128,8 +129,9 @@ private fun SettingsNavHost(navController: NavHostController) {
                 actions = {
                     // Same back-stack entry, so it shares the screen's PreferencesViewModel.
                     val entry = backStackEntry
-                    if (currentRoute == SettingsRoutes.REPLACEMENTS && entry != null) {
-                        ReplacementsMenu(viewModel = viewModel(viewModelStoreOwner = entry))
+                    if (entry != null) when (currentRoute) {
+                        SettingsRoutes.HOME -> HomeMenu(viewModel = viewModel(viewModelStoreOwner = entry))
+                        SettingsRoutes.REPLACEMENTS -> ReplacementsMenu(viewModel = viewModel(viewModelStoreOwner = entry))
                     }
                 },
             )

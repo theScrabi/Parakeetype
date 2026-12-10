@@ -119,6 +119,10 @@
     <string name="replacements_import_failed">Δεν ήταν δυνατή η ανάγνωση του αρχείου.</string>
     <string name="replacements_import_empty">Δεν βρέθηκαν αντικαταστάσεις στο αρχείο.</string>
     <string name="replacements_export_failed">Δεν ήταν δυνατή η εγγραφή του αρχείου.</string>
+    <string name="settings_import">Εισαγωγή ρυθμίσεων</string>
+    <string name="settings_export">Εξαγωγή ρυθμίσεων</string>
+    <string name="settings_imported">Οι ρυθμίσεις εισήχθησαν</string>
+    <string name="settings_exported">Οι ρυθμίσεις εξήχθησαν</string>
 
     <!-- Model screen -->
     <string name="model_screen_title">Μοντέλα αναγνώρισης ομιλίας</string>

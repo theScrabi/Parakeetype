@@ -119,6 +119,10 @@
     <string name="replacements_import_failed">Failu neizdevās nolasīt.</string>
     <string name="replacements_import_empty">Failā nav atrasta neviena aizstāšana.</string>
     <string name="replacements_export_failed">Failu neizdevās ierakstīt.</string>
+    <string name="settings_import">Importēt iestatījumus</string>
+    <string name="settings_export">Eksportēt iestatījumus</string>
+    <string name="settings_imported">Iestatījumi importēti</string>
+    <string name="settings_exported">Iestatījumi eksportēti</string>
 
     <!-- Model screen -->
     <string name="model_screen_title">Runas atpazīšanas modeļi</string>

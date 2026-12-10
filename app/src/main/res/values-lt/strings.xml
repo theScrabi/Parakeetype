@@ -119,6 +119,10 @@
     <string name="replacements_import_failed">Nepavyko perskaityti failo.</string>
     <string name="replacements_import_empty">Faile nerasta pakeitimų.</string>
     <string name="replacements_export_failed">Nepavyko įrašyti failo.</string>
+    <string name="settings_import">Importuoti nustatymus</string>
+    <string name="settings_export">Eksportuoti nustatymus</string>
+    <string name="settings_imported">Nustatymai importuoti</string>
+    <string name="settings_exported">Nustatymai eksportuoti</string>
 
     <!-- Model screen -->
     <string name="model_screen_title">Kalbos atpažinimo modeliai</string>
