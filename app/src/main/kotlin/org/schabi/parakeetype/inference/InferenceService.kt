@@ -25,6 +25,8 @@ import org.schabi.parakeetype.settings.SettingsActivity
 import org.schabi.parakeetype.settings.preferences.AppPreferences
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -46,10 +48,11 @@ private const val NOTIFICATION_ID = 1001
  * service is bound by the IME and additionally *starts* itself as a foreground service
  * (see [startKeepLoaded] / [onStartCommand]); a started service survives the unbind and the
  * foreground state protects the process from being reclaimed, so the model stays warm
- * across keyboard switches. When the user opts out, the service is only *bound*, so it
- * lives exactly as long as the IME: when the user switches to another keyboard the system
- * destroys the IME, the last binding goes away, the service is destroyed and the model is
- * unloaded.
+ * across keyboard switches, without a time limit or until the keyboard has been unused for
+ * [AppPreferences.keepModelLoadedMinutes] (see [scheduleKeepLoadedTimeout]). When the user
+ * opts out, the service is only *bound*, so it lives exactly as long as the IME: when the
+ * user switches to another keyboard the system destroys the IME, the last binding goes away,
+ * the service is destroyed and the model is unloaded.
  *
  * Responsibilities:
  *  - Show a persistent low-priority notification while running in the foreground
@@ -98,6 +101,12 @@ class InferenceService : LifecycleService() {
     /** `true` while the service is in the started (keep-loaded foreground) state. Main thread only. */
     private var isStarted: Boolean = false
 
+    /** `true` while a client (the IME, a recognition session) is bound. Main thread only. */
+    private var isBound: Boolean = false
+
+    /** Pending end of the keep-loaded state, see [scheduleKeepLoadedTimeout]. Main thread only. */
+    private var keepLoadedTimeout: Job? = null
+
     /** Mutex preventing concurrent [reloadForModel] calls from racing. */
     private val engineLoadMutex = Mutex()
 
@@ -133,7 +142,26 @@ class InferenceService : LifecycleService() {
 
     override fun onBind(intent: android.content.Intent): IBinder {
         super.onBind(intent)
+        onClientBound()
         return binder
+    }
+
+    override fun onRebind(intent: Intent) {
+        super.onRebind(intent)
+        onClientBound()
+    }
+
+    /** Called when the last client unbound; `true` so the next binding calls [onRebind]. */
+    override fun onUnbind(intent: Intent): Boolean {
+        super.onUnbind(intent)
+        isBound = false
+        scheduleKeepLoadedTimeout()
+        return true
+    }
+
+    private fun onClientBound() {
+        isBound = true
+        keepLoadedTimeout?.cancel()
     }
 
     override fun onCreate() {
@@ -191,11 +219,7 @@ class InferenceService : LifecycleService() {
                     startKeepLoaded(this@InferenceService)
                 } else if (!keep && isStarted) {
                     Log.i(TAG, "keep-model-loaded disabled - leaving started foreground state")
-                    isStarted = false
-                    ServiceCompat.stopForeground(this@InferenceService, ServiceCompat.STOP_FOREGROUND_REMOVE)
-                    // Only clears the started state: while the IME is still bound the service
-                    // keeps running and is destroyed on the next unbind, as in the default mode.
-                    stopSelf()
+                    leaveStartedState()
                 }
             }
         }
@@ -228,6 +252,7 @@ class InferenceService : LifecycleService() {
                 ServiceCompat.startForeground(this, NOTIFICATION_ID, buildNotification(text), type)
                 isStarted = true
                 Log.i(TAG, "Started as keep-loaded foreground service (type=$type)")
+                if (!isBound) scheduleKeepLoadedTimeout()
                 return START_STICKY
             } catch (e: SecurityException) {
                 // The microphone type needs RECORD_AUDIO; fall back to the next type.
@@ -240,6 +265,40 @@ class InferenceService : LifecycleService() {
             }
         }
         return START_NOT_STICKY
+    }
+
+    /**
+     * Leaves the started foreground state. Only clears the started state: while the IME is still
+     * bound the service keeps running and is destroyed on the next unbind, as in the default mode.
+     */
+    private fun leaveStartedState() {
+        isStarted = false
+        ServiceCompat.stopForeground(this, ServiceCompat.STOP_FOREGROUND_REMOVE)
+        stopSelf()
+    }
+
+    /**
+     * With a [AppPreferences.keepModelLoadedMinutes] limit, leaves the keep-loaded state once no
+     * client has been bound for that long: the service is destroyed and the model unloaded. The
+     * next binding (switching to the keyboard) loads it again and re-enters keep-loaded mode.
+     */
+    private fun scheduleKeepLoadedTimeout() {
+        keepLoadedTimeout?.cancel()
+        keepLoadedTimeout = lifecycleScope.launch {
+            val prefs = AppPreferences(applicationContext)
+            val minutes = prefs.keepModelLoadedMinutes.first()
+            if (minutes <= 0) return@launch
+            // delay() pauses while the device sleeps; re-checking the elapsed time every
+            // minute counts the sleep too.
+            val deadline = SystemClock.elapsedRealtime() + minutes * 60_000L
+            while (SystemClock.elapsedRealtime() < deadline) {
+                delay(minOf(60_000L, deadline - SystemClock.elapsedRealtime()))
+            }
+            if (isStarted && !isBound && prefs.keepModelLoadedMinutes.first() > 0) {
+                Log.i(TAG, "Keyboard unused for $minutes min - leaving keep-loaded state")
+                leaveStartedState()
+            }
+        }
     }
 
     /**

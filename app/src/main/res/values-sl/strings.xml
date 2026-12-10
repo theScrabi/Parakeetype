@@ -98,6 +98,11 @@
     <string name="pref_postprocessing_subtitle">Odstrani mašila (eee, hm, mhm), združi jecljanje in počisti ponovljene besedne zveze, ki si jih model včasih izmisli. Onemogočite, če želite prejeti natančen neobdelan izhod modela – uporabno za ugotavljanje, ali čiščenje povzroča izpuščene ali spremenjene besede.</string>
     <string name="pref_keep_loaded_title">Ohrani model naložen</string>
     <string name="pref_keep_loaded_subtitle">Ohrani govorni model v pomnilniku, medtem ko uporabljate drugo tipkovnico, tako da je narekovanje takoj pripravljeno, ko preklopite nazaj, in modela ni treba znova nalagati. Deluje kot storitev v ospredju s stalnim obvestilom in zaseda približno 700 MB pomnilnika RAM.</string>
+    <string name="pref_keep_loaded_for_title">Ohrani naložen</string>
+    <string name="pref_keep_loaded_for_subtitle">Kako dolgo model ostane v pomnilniku po zadnji uporabi Parakeetype. Nato se odstrani in ponovno naloži ob naslednjem nareku.</string>
+    <string name="pref_keep_loaded_always">Brez časovne omejitve</string>
+    <string name="pref_keep_loaded_custom">Po meri…</string>
+    <string name="pref_keep_loaded_minutes">Minute</string>
     <string name="pref_diagnostics_title">Diagnostika obdelave</string>
     <string name="pref_diagnostics_subtitle">Na tipkovnici prikaže značko v živo s števci obrezovanj okna, obnovitev poravnave in zavrženih praznih korakov. Uporabno za diagnosticiranje težav z obdelavo; privzeto skrito.</string>
     <string name="replacements_description">Zamenja besede ali besedne zveze v vaših prepisih, npr. ime, ki ga model vedno napačno zapiše. Ujema se samo s celimi besedami in ne razlikuje med velikimi in malimi črkami. Uporabi se v okviru naknadne obdelave prepisa.</string>

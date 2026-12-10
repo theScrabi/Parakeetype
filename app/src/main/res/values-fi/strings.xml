@@ -98,6 +98,11 @@
     <string name="pref_postprocessing_subtitle">Poistaa täytesanat (öö, ömm, hmm), yhdistää änkytykset ja siivoaa toistuvat fraasit, joita malli joskus hallusinoi. Poista käytöstä, jos haluat mallin tarkan raakatulosteen - hyödyllistä, kun selvität, johtuvatko puuttuvat tai muuttuneet sanat siivouksesta.</string>
     <string name="pref_keep_loaded_title">Pidä malli ladattuna</string>
     <string name="pref_keep_loaded_subtitle">Pitää puhemallin muistissa, kun käytät toista näppäimistöä, jotta sanelu on heti valmis, kun vaihdat takaisin, eikä mallia tarvitse ladata uudelleen. Käyttää etualan palvelua, jolla on pysyvä ilmoitus, ja varaa noin 700 Mt RAM-muistia.</string>
+    <string name="pref_keep_loaded_for_title">Pidä ladattuna</string>
+    <string name="pref_keep_loaded_for_subtitle">Kuinka kauan malli pysyy muistissa sen jälkeen, kun käytit Parakeetypea viimeksi. Sen jälkeen se poistetaan muistista ja ladataan uudelleen, kun sanelet seuraavan kerran.</string>
+    <string name="pref_keep_loaded_always">Ei aikarajaa</string>
+    <string name="pref_keep_loaded_custom">Mukautettu…</string>
+    <string name="pref_keep_loaded_minutes">Minuutit</string>
     <string name="pref_diagnostics_title">Putken diagnostiikka</string>
     <string name="pref_diagnostics_subtitle">Näyttää näppäimistöllä reaaliaikaisen merkin, jossa on laskurit ikkunan rajauksille, kohdistuksen palautuksille ja hylätyille tyhjille askelille. Hyödyllinen putken ongelmien selvittämiseen; oletuksena piilotettu.</string>
     <string name="replacements_description">Korvaa sanoja tai fraaseja litteroinneissasi, esim. nimen, jonka malli kirjoittaa aina väärin. Vain kokonaiset sanat täsmäävät, eikä isoilla ja pienillä kirjaimilla ole väliä. Tehdään osana litteroinnin jälkikäsittelyä.</string>

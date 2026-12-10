@@ -98,6 +98,11 @@
     <string name="pref_postprocessing_subtitle">Fjerner fyldord (øh, øhm, hmm), samler stammen og rydder op i gentagne sætninger, som modellen nogle gange hallucinerer. Deaktiver for at få modellens præcise, rå output - nyttigt til at finde ud af, om oprydningen er skyld i manglende eller ændrede ord.</string>
     <string name="pref_keep_loaded_title">Hold modellen indlæst</string>
     <string name="pref_keep_loaded_subtitle">Holder talemodellen i hukommelsen, mens du bruger et andet tastatur, så diktering er klar med det samme, når du skifter tilbage, i stedet for at modellen skal indlæses igen. Kører en forgrundstjeneste med en vedvarende notifikation og optager ca. 700 MB RAM.</string>
+    <string name="pref_keep_loaded_for_title">Hold indlæst i</string>
+    <string name="pref_keep_loaded_for_subtitle">Hvor længe modellen bliver i hukommelsen, efter du sidst brugte Parakeetype. Derefter fjernes den og indlæses igen, næste gang du dikterer.</string>
+    <string name="pref_keep_loaded_always">Ingen tidsgrænse</string>
+    <string name="pref_keep_loaded_custom">Tilpasset…</string>
+    <string name="pref_keep_loaded_minutes">Minutter</string>
     <string name="pref_diagnostics_title">Pipelinediagnosticering</string>
     <string name="pref_diagnostics_subtitle">Viser et live-badge på tastaturet med tællere for vinduesbeskæringer, gendannelser af justering og kasserede tomme skridt. Nyttigt til at diagnosticere pipelineproblemer; skjult som standard.</string>
     <string name="replacements_description">Udskifter ord eller sætninger i dine transskriptioner, f.eks. et navn, som modellen bliver ved med at stave forkert. Matcher kun hele ord og ser bort fra store og små bogstaver. Anvendes som en del af efterbehandlingen af transskriptionen.</string>

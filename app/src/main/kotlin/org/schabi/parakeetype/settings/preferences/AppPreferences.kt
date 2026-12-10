@@ -263,6 +263,22 @@ class AppPreferences(private val context: Context) {
         context.dataStore.edit { prefs -> prefs[keyKeepModelLoaded] = enabled }
     }
 
+    private val keyKeepModelLoadedMinutes = intPreferencesKey("keep_model_loaded_minutes")
+
+    /**
+     * With [keepModelLoaded], how many minutes the model stays loaded after the keyboard was
+     * last used (no client bound to [org.schabi.parakeetype.inference.InferenceService]);
+     * afterwards the service leaves its foreground state and the model is unloaded. `0`
+     * (default) keeps it loaded without a time limit.
+     */
+    val keepModelLoadedMinutes: Flow<Int> = context.dataStore.data.map { prefs ->
+        prefs[keyKeepModelLoadedMinutes] ?: 0
+    }
+
+    suspend fun setKeepModelLoadedMinutes(minutes: Int) {
+        context.dataStore.edit { prefs -> prefs[keyKeepModelLoadedMinutes] = minutes }
+    }
+
     private val keyPreferredMicId = intPreferencesKey("preferred_mic_id")
 
     /**
