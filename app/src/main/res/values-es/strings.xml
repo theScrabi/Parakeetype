@@ -98,6 +98,11 @@
     <string name="pref_postprocessing_subtitle">Elimina las muletillas (eh, em, mmm), reduce los tartamudeos y limpia las frases repetidas que el modelo a veces alucina. Desactívalo para recibir la salida sin procesar exacta del modelo: útil para averiguar si la limpieza es la causa de palabras omitidas o alteradas.</string>
     <string name="pref_keep_loaded_title">Mantener el modelo cargado</string>
     <string name="pref_keep_loaded_subtitle">Mantiene el modelo de voz en memoria mientras usas otro teclado, para que el dictado esté listo al instante cuando vuelvas en lugar de volver a cargar el modelo. Ejecuta un servicio en primer plano con una notificación persistente y ocupa unos 700 MB de RAM.</string>
+    <string name="pref_keep_loaded_for_title">Mantener cargado durante</string>
+    <string name="pref_keep_loaded_for_subtitle">Cuánto tiempo permanece el modelo en memoria después de usar Parakeetype por última vez. Después se descarga y se vuelve a cargar la próxima vez que dictes.</string>
+    <string name="pref_keep_loaded_always">Sin límite de tiempo</string>
+    <string name="pref_keep_loaded_custom">Personalizado…</string>
+    <string name="pref_keep_loaded_minutes">Minutos</string>
     <string name="pref_diagnostics_title">Diagnóstico de la canalización</string>
     <string name="pref_diagnostics_subtitle">Muestra una insignia en tiempo real en el teclado con contadores de recortes de ventana, recuperaciones de alineación y pasos vacíos descartados. Útil para diagnosticar problemas de la canalización; oculta de forma predeterminada.</string>
     <string name="replacements_description">Sustituye palabras o frases en tus transcripciones, p. ej. un nombre que el modelo siempre escribe mal. Solo coincide con palabras completas y no distingue mayúsculas de minúsculas. Se aplica como parte del posprocesamiento de la transcripción.</string>

@@ -98,6 +98,11 @@
     <string name="pref_postprocessing_subtitle">Pašalina užpildų žodžius (ė, ėė, hmm), suglaudina mikčiojimą ir išvalo pasikartojančias frazes, kurias modelis kartais haliucinuoja. Išjunkite, kad gautumėte tikslią neapdorotą modelio išvestį – naudinga nustatant, ar dėl valymo praleidžiami ar pakeičiami žodžiai.</string>
     <string name="pref_keep_loaded_title">Laikyti modelį įkeltą</string>
     <string name="pref_keep_loaded_subtitle">Laiko kalbos modelį atmintyje, kol naudojate kitą klaviatūrą, kad grįžus diktavimas būtų paruoštas iškart ir nereikėtų iš naujo įkelti modelio. Veikia kaip priekinio plano paslauga su nuolatiniu pranešimu ir naudoja apie 700 MB RAM.</string>
+    <string name="pref_keep_loaded_for_title">Laikyti įkeltą</string>
+    <string name="pref_keep_loaded_for_subtitle">Kiek laiko modelis lieka atmintyje po paskutinio Parakeetype naudojimo. Po to jis iškeliamas ir vėl įkeliamas kitą kartą diktuojant.</string>
+    <string name="pref_keep_loaded_always">Be laiko apribojimo</string>
+    <string name="pref_keep_loaded_custom">Pasirinktinis…</string>
+    <string name="pref_keep_loaded_minutes">Minutės</string>
     <string name="pref_diagnostics_title">Konvejerio diagnostika</string>
     <string name="pref_diagnostics_subtitle">Klaviatūroje rodo tiesioginį ženklelį su lango apkarpymų, lygiavimo atkūrimų ir atmestų tuščių žingsnių skaitikliais. Naudinga diagnozuojant konvejerio problemas; pagal numatytuosius nustatymus išjungta.</string>
     <string name="replacements_description">Pakeičia žodžius ar frazes jūsų transkripcijose, pvz., vardą, kurį modelis vis parašo neteisingai. Atpažįsta tik visus žodžius ir neskiria didžiųjų bei mažųjų raidžių. Taikoma kaip transkripcijos papildomo apdorojimo dalis.</string>

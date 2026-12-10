@@ -112,6 +112,11 @@
         verwendest, damit die Spracheingabe beim Zurückwechseln sofort bereit ist, statt das Modell neu zu laden. Läuft als
         Vordergrunddienst mit dauerhafter Benachrichtigung und belegt etwa 700 MB Arbeitsspeicher.
     </string>
+    <string name="pref_keep_loaded_for_title">Geladen halten für</string>
+    <string name="pref_keep_loaded_for_subtitle">Wie lange das Modell im Speicher bleibt, nachdem du Parakeetype zuletzt benutzt hast. Danach wird es entladen und beim nächsten Diktieren neu geladen.</string>
+    <string name="pref_keep_loaded_always">Ohne Zeitlimit</string>
+    <string name="pref_keep_loaded_custom">Benutzerdefiniert…</string>
+    <string name="pref_keep_loaded_minutes">Minuten</string>
     <string name="pref_diagnostics_title">Pipeline-Diagnose</string>
     <string name="pref_diagnostics_subtitle">Zeigt ein Live-Badge auf der Tastatur mit Zählern für Fensterkürzungen,
         Ausrichtungswiederherstellungen und verworfene leere Schritte. Nützlich zur Diagnose von Pipeline-Problemen;

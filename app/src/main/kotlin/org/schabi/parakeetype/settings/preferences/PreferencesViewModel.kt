@@ -139,6 +139,16 @@ class PreferencesViewModel(application: Application) : AndroidViewModel(applicat
         }
     }
 
+    val keepModelLoadedMinutes: StateFlow<Int> = prefs.keepModelLoadedMinutes.stateIn(
+        scope = viewModelScope,
+        started = SharingStarted.WhileSubscribed(5_000),
+        initialValue = 0,
+    )
+
+    fun setKeepModelLoadedMinutes(minutes: Int) {
+        viewModelScope.launch { prefs.setKeepModelLoadedMinutes(minutes) }
+    }
+
     val textReplacements: StateFlow<List<TextReplacement>> = prefs.textReplacements.stateIn(
         scope = viewModelScope,
         started = SharingStarted.WhileSubscribed(5_000),

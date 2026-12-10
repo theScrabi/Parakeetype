@@ -1,21 +1,34 @@
 package org.schabi.parakeetype.settings.screens
 
 import android.Manifest
+import android.icu.util.Measure
+import android.icu.text.MeasureFormat
+import android.icu.util.MeasureUnit
 import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.lifecycle.viewmodel.compose.viewModel
 import org.schabi.parakeetype.R
 import org.schabi.parakeetype.settings.preferences.PreferencesViewModel
 import org.schabi.parakeetype.ui.theme.ParakeetypeTheme
+import java.util.Locale
 
 /**
  * Category 1 — Microphone, Trigger, Instant Mode, Delete Button & Keyboard Position.
@@ -142,6 +155,7 @@ fun SpeechPreferencesScreen(
     val vadSensitivity by viewModel.vadSensitivity.collectAsState()
     val postprocessingEnabled by viewModel.postprocessingEnabled.collectAsState()
     val keepModelLoaded by viewModel.keepModelLoaded.collectAsState()
+    val keepModelLoadedMinutes by viewModel.keepModelLoadedMinutes.collectAsState()
 
     // The keep-loaded foreground service must show a notification; ask for the permission
     // (API 33+) when the user turns the feature on. Denial is fine — the service still runs,
@@ -159,7 +173,7 @@ fun SpeechPreferencesScreen(
     SettingsColumn {
         GroupSpacer()
         SettingsGroup(
-            listOf(
+            listOf<@Composable (Shape) -> Unit>(
                 {
                     SwitchItem(
                         title = stringResource(R.string.pref_vad_title),
@@ -187,9 +201,102 @@ fun SpeechPreferencesScreen(
                         shape = it,
                     )
                 },
-            ),
+            ) + if (keepModelLoaded) listOf<@Composable (Shape) -> Unit>(
+                {
+                    KeepLoadedDurationItem(
+                        minutes = keepModelLoadedMinutes,
+                        onMinutesChange = viewModel::setKeepModelLoadedMinutes,
+                        shape = it,
+                    )
+                },
+            ) else emptyList(),
         )
     }
+}
+
+/**
+ * How long the model stays loaded after the keyboard was last used: without a time limit, one
+ * of a few presets or a custom number of minutes entered in a dialog.
+ */
+@Composable
+private fun KeepLoadedDurationItem(
+    minutes: Int,
+    onMinutesChange: (Int) -> Unit,
+    shape: Shape,
+) {
+    var editing by remember { mutableStateOf(false) }
+    val locale = LocalConfiguration.current.locales[0]
+    val isCustom = minutes !in KEEP_LOADED_PRESETS
+    ChoiceItem(
+        title = stringResource(R.string.pref_keep_loaded_for_title),
+        subtitle = stringResource(R.string.pref_keep_loaded_for_subtitle),
+        options = KEEP_LOADED_PRESETS.map {
+            it.toString() to
+                if (it == 0) stringResource(R.string.pref_keep_loaded_always) else formatDuration(it, locale)
+        } + (CUSTOM_DURATION to
+            if (isCustom) formatDuration(minutes, locale) else stringResource(R.string.pref_keep_loaded_custom)),
+        selected = if (isCustom) CUSTOM_DURATION else minutes.toString(),
+        onSelect = { if (it == CUSTOM_DURATION) editing = true else onMinutesChange(it.toInt()) },
+        shape = shape,
+    )
+    if (editing) {
+        CustomDurationDialog(
+            initial = minutes,
+            onSave = {
+                onMinutesChange(it)
+                editing = false
+            },
+            onDismiss = { editing = false },
+        )
+    }
+}
+
+@Composable
+private fun CustomDurationDialog(
+    initial: Int,
+    onSave: (Int) -> Unit,
+    onDismiss: () -> Unit,
+) {
+    var text by rememberSaveable { mutableStateOf(if (initial > 0) initial.toString() else "") }
+    val value = text.toIntOrNull()?.takeIf { it > 0 }
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(R.string.pref_keep_loaded_for_title)) },
+        text = {
+            OutlinedTextField(
+                value = text,
+                onValueChange = { input -> text = input.filter(Char::isDigit).take(5) },
+                label = { Text(stringResource(R.string.pref_keep_loaded_minutes)) },
+                singleLine = true,
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                modifier = Modifier.fillMaxWidth(),
+            )
+        },
+        confirmButton = {
+            TextButton(onClick = { value?.let(onSave) }, enabled = value != null) {
+                Text(stringResource(R.string.action_save))
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = onDismiss) {
+                Text(stringResource(R.string.action_cancel))
+            }
+        },
+    )
+}
+
+/** Keep-loaded durations offered as presets, in minutes; `0` means no time limit. */
+private val KEEP_LOADED_PRESETS = listOf(0, 30, 60, 120, 240)
+private const val CUSTOM_DURATION = "custom"
+
+/** [minutes] in words of [locale], e.g. "1 hour, 30 minutes". */
+private fun formatDuration(minutes: Int, locale: Locale): String {
+    val measures = listOfNotNull(
+        Measure(minutes / 60, MeasureUnit.HOUR).takeIf { minutes >= 60 },
+        Measure(minutes % 60, MeasureUnit.MINUTE).takeIf { minutes % 60 != 0 },
+    )
+    return MeasureFormat.getInstance(locale, MeasureFormat.FormatWidth.WIDE)
+        .formatMeasures(*measures.toTypedArray())
 }
 
 /**
@@ -266,6 +373,14 @@ private fun KeyboardPositionItemPreview() {
             onPositionLandscapeChange = {},
             shape = groupItemShape(0, 1),
         )
+    }
+}
+
+@Preview(showBackground = true, name = "Prefs · Keep Loaded For")
+@Composable
+private fun KeepLoadedDurationItemPreview() {
+    ParakeetypeTheme {
+        KeepLoadedDurationItem(minutes = 60, onMinutesChange = {}, shape = groupItemShape(0, 1))
     }
 }
 

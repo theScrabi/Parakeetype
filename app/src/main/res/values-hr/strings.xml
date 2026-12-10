@@ -98,6 +98,11 @@
     <string name="pref_postprocessing_subtitle">Uklanja poštapalice (ovaj, hm, mhm), sažima mucanje i čisti ponovljene fraze koje model ponekad izmisli. Onemogućite da biste dobili točan sirovi izlaz modela – korisno za utvrđivanje je li čišćenje odgovorno za izostavljene ili izmijenjene riječi.</string>
     <string name="pref_keep_loaded_title">Zadrži model učitan</string>
     <string name="pref_keep_loaded_subtitle">Zadržava model govora u memoriji dok upotrebljavate drugu tipkovnicu, tako da je diktiranje odmah spremno kad se vratite, bez ponovnog učitavanja modela. Radi kao usluga u prednjem planu sa stalnom obavijesti i zauzima oko 700 MB RAM-a.</string>
+    <string name="pref_keep_loaded_for_title">Zadrži učitan</string>
+    <string name="pref_keep_loaded_for_subtitle">Koliko dugo model ostaje u memoriji nakon što ste zadnji put koristili Parakeetype. Nakon toga se uklanja i ponovno učitava pri sljedećem diktiranju.</string>
+    <string name="pref_keep_loaded_always">Bez vremenskog ograničenja</string>
+    <string name="pref_keep_loaded_custom">Prilagođeno…</string>
+    <string name="pref_keep_loaded_minutes">Minute</string>
     <string name="pref_diagnostics_title">Dijagnostika obrade</string>
     <string name="pref_diagnostics_subtitle">Prikazuje značku uživo na tipkovnici s brojačima skraćivanja prozora, oporavaka poravnanja i odbačenih praznih koraka. Korisno za dijagnosticiranje problema s obradom; prema zadanim postavkama skriveno.</string>
     <string name="replacements_description">Zamjenjuje riječi ili izraze u vašim transkripcijama, npr. ime koje model stalno pogrešno piše. Pronalazi samo cijele riječi i ne razlikuje velika i mala slova. Primjenjuje se u sklopu naknadne obrade transkripcije.</string>

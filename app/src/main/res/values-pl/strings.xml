@@ -98,6 +98,11 @@
     <string name="pref_postprocessing_subtitle">Usuwa słowa wypełniające (yyy, eee, hmm), scala zająknięcia i usuwa powtórzone frazy, które model czasem halucynuje. Wyłącz, aby otrzymywać dokładny, surowy wynik modelu – przydatne do sprawdzenia, czy to czyszczenie odpowiada za pominięte lub zmienione słowa.</string>
     <string name="pref_keep_loaded_title">Utrzymuj model w pamięci</string>
     <string name="pref_keep_loaded_subtitle">Utrzymuje model mowy w pamięci, gdy używasz innej klawiatury, dzięki czemu dyktowanie jest od razu gotowe po powrocie, bez ponownego wczytywania modelu. Działa jako usługa na pierwszym planie ze stałym powiadomieniem i zajmuje około 700 MB pamięci RAM.</string>
+    <string name="pref_keep_loaded_for_title">Utrzymuj w pamięci przez</string>
+    <string name="pref_keep_loaded_for_subtitle">Jak długo model pozostaje w pamięci po ostatnim użyciu Parakeetype. Potem jest zwalniany i ładowany ponownie przy następnym dyktowaniu.</string>
+    <string name="pref_keep_loaded_always">Bez limitu czasu</string>
+    <string name="pref_keep_loaded_custom">Własny…</string>
+    <string name="pref_keep_loaded_minutes">Minuty</string>
     <string name="pref_diagnostics_title">Diagnostyka potoku</string>
     <string name="pref_diagnostics_subtitle">Wyświetla na klawiaturze plakietkę na żywo z licznikami przycięć okna, odzyskań wyrównania i odrzuconych pustych kroków. Przydatne do diagnozowania problemów z potokiem; domyślnie ukryte.</string>
     <string name="replacements_description">Zamienia słowa lub frazy w transkrypcjach, np. imię, które model ciągle zapisuje błędnie. Dopasowuje tylko całe słowa i nie rozróżnia wielkości liter. Stosowane w ramach końcowego przetwarzania transkrypcji.</string>
