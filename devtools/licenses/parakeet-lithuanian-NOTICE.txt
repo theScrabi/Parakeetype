@@ -1,0 +1,43 @@
+Parakeet Lithuanian (kmynas v4) — ONNX, int8
+============================================
+
+This archive contains a Lithuanian speech recognition model, packaged for
+import into the Parakeetype Android keyboard.
+
+Original work
+  "parakeet-tdt-0.6b-v3" by NVIDIA
+  https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3
+  fine-tuned for Lithuanian on the LIEPA-3 corpus as "kmynas-parakeet-lt-v4"
+  by Kristijonas Jakubsonas
+  https://huggingface.co/kristijonas/kmynas-parakeet-lt-v4
+
+Licence
+  Creative Commons Attribution 4.0 International (CC BY 4.0)
+  https://creativecommons.org/licenses/by/4.0/legalcode
+  The full licence text is included in this archive as LICENSE.txt.
+
+Changes made to the original work
+  - Exported to ONNX (encoder, decoder, joiner) with NeMo 3.0. The encoder and
+    prediction-network projections of the joint network were moved into the
+    encoder and decoder graphs (same weights; the logits are identical), and
+    the tensors renamed to the layout Parakeetype expects.
+  - Encoder quantised to int8 (dynamic, per channel, MatMul nodes only);
+    decoder and joiner are fp32 under the .int8 file names.
+  - Vocabulary written as vocab.txt (8196 tokens + <blk>).
+    Conversion by RobertasTa (Android LT):
+    https://huggingface.co/RobertasTa/kmynas-parakeet-lt-v4-onnx
+  - The nemo128 preprocessor is taken from the Parakeet TDT 0.6B V3 ONNX export
+    by istupakov (https://huggingface.co/istupakov/parakeet-tdt-0.6b-v3-onnx).
+  - Repackaged by the Parakeetype project into this single ZIP archive, with
+    no further modification.
+
+Disclaimer
+  The model is provided "as-is", without warranties of any kind, as stated in
+  Section 5 of the licence. NVIDIA, Kristijonas Jakubsonas and the other
+  licensors do not endorse Parakeetype or its use of the model.
+
+Silero VAD
+  silero_vad_v6.onnx is the Silero VAD v6 voice activity detection model by the
+  Silero Team (https://github.com/snakers4/silero-vad, commit 5cd7945,
+  unmodified), licensed under the MIT License; see LICENSE-silero-vad.txt. It is
+  not part of the work above and not covered by CC BY 4.0.
