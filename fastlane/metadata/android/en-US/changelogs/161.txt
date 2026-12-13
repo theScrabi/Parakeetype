@@ -1,3 +1,3 @@
 First patch (v0.6.1).
-
-The model now stays loaded while Seedvault (or another backup app) performs a backup.
+- The model now stays loaded while Seedvault (or another backup app) performs a backup.
+- Add a Lithuanian Parakeet model (kmynas v4) by Robertas
