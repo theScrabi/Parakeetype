@@ -25,7 +25,7 @@ Changes made to the original work
     decoder and joiner are fp32 under the .int8 file names.
   - Vocabulary written as vocab.txt (8196 tokens + <blk>).
     Conversion by RobertasTa (Android LT):
-    https://huggingface.co/RobertasTa/android-lt (folder parakeetype/)
+    https://huggingface.co/RobertasTa/kmynas-parakeet-lt-v4-onnx
   - The nemo128 preprocessor is taken from the Parakeet TDT 0.6B V3 ONNX export
     by istupakov (https://huggingface.co/istupakov/parakeet-tdt-0.6b-v3-onnx).
   - Repackaged by the Parakeetype project into this single ZIP archive, with
