@@ -209,6 +209,8 @@ Bug reports and pull requests are welcome. Please open an issue first for signif
 - Keep the `SpeechEngine` interface stable - new engines should be additive
 - Unit tests for business logic live in `app/src/test/`. The real-audio tests need the model, which is not in the repository: run `devtools/fetch-test-model.sh` to download it. Their speech WAV fixtures are internal development data and not published; without the model or the fixtures those tests are skipped
 
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the rules on AI-assisted contributions.
+
 ---
 
 ## License

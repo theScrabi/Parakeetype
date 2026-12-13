@@ -1,0 +1,1 @@
+- [ ] I wrote this pull request text myself, without an LLM (see [CONTRIBUTING.md](https://github.com/theScrabi/Parakeetype/blob/main/CONTRIBUTING.md)).
