@@ -156,7 +156,7 @@ fun HomeMenu(
             leadingIcon = { Icon(Icons.Rounded.FileDownload, contentDescription = null) },
             onClick = {
                 expanded = false
-                importFile.launch(arrayOf("text/*", "application/octet-stream"))
+                importFile.launch(arrayOf(SETTINGS_MIME_TYPE, "text/*", "application/octet-stream"))
             },
         )
         DropdownMenuItem(
@@ -170,8 +170,8 @@ fun HomeMenu(
     }
 }
 
-private const val SETTINGS_MIME_TYPE = "text/plain"
-private const val SETTINGS_FILE_NAME = "parakeetype-settings.txt"
+private const val SETTINGS_MIME_TYPE = "application/json"
+private const val SETTINGS_FILE_NAME = "parakeetype-settings.json"
 
 @Composable
 private fun HomeScreenContent(

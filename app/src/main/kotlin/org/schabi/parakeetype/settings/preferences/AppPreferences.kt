@@ -10,9 +10,8 @@ import org.schabi.parakeetype.settings.model.ModelId
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
-import java.io.StringReader
-import java.io.StringWriter
-import java.util.Properties
+import org.json.JSONException
+import org.json.JSONObject
 
 // Single DataStore instance per process - the delegate ensures this.
 private val Context.dataStore: DataStore<Preferences> by preferencesDataStore(name = "parakeetype_prefs")
@@ -321,35 +320,42 @@ class AppPreferences(private val context: Context) {
     }
 
     /**
-     * All settings in [exportedBooleans] and [exportedStrings] as a [Properties] text
-     * (`key=value` lines) for the settings export. Settings left at their default aren't
-     * stored and so aren't written; the [SETTINGS_MARKER] line identifies the file.
+     * All settings in [exportedBooleans] and [exportedStrings] as a JSON object for the
+     * settings export: `{"parakeetype_settings": 1, "settings": {"key": value, ...}}`.
+     * Settings left at their default aren't stored and so aren't written.
      */
     suspend fun exportSettings(): String {
         val prefs = context.dataStore.data.first()
-        val properties = Properties()
-        properties.setProperty(SETTINGS_MARKER, "1")
+        val settings = JSONObject()
         for (key in exportedBooleans + exportedStrings) {
-            prefs[key]?.let { properties.setProperty(key.name, it.toString()) }
+            prefs[key]?.let { settings.put(key.name, it) }
         }
-        return StringWriter().also { properties.store(it, null) }.toString()
+        return JSONObject()
+            .put(SETTINGS_MARKER, SETTINGS_VERSION)
+            .put(SETTINGS_KEY, settings)
+            .toString(2)
     }
 
     /**
-     * Restores a text written by [exportSettings]: every exported setting takes the file's
-     * value, or its default when the file doesn't contain it. Returns `false` (and changes
-     * nothing) when [text] is not a settings export.
+     * Restores a JSON text written by [exportSettings]: every exported setting takes the
+     * file's value, or its default when the file doesn't contain it or has a value of the
+     * wrong type. Returns `false` (and changes nothing) when [text] is not a settings export.
      */
     suspend fun importSettings(text: String): Boolean {
-        val properties = Properties().apply { load(StringReader(text)) }
-        if (properties.getProperty(SETTINGS_MARKER) == null) return false
+        val settings = try {
+            val root = JSONObject(text)
+            if (!root.has(SETTINGS_MARKER)) return false
+            root.getJSONObject(SETTINGS_KEY)
+        } catch (e: JSONException) {
+            return false
+        }
         context.dataStore.edit { prefs ->
             for (key in exportedBooleans) {
-                val value = properties.getProperty(key.name)?.toBooleanStrictOrNull()
+                val value = settings.opt(key.name) as? Boolean
                 if (value == null) prefs.remove(key) else prefs[key] = value
             }
             for (key in exportedStrings) {
-                val value = properties.getProperty(key.name)
+                val value = settings.opt(key.name) as? String
                 if (value == null) prefs.remove(key) else prefs[key] = value
             }
         }
@@ -373,6 +379,8 @@ class AppPreferences(private val context: Context) {
 
     private companion object {
         const val SETTINGS_MARKER = "parakeetype_settings"
+        const val SETTINGS_VERSION = 1
+        const val SETTINGS_KEY = "settings"
     }
 
 }

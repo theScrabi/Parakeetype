@@ -4,6 +4,7 @@ import android.app.Application
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.assertj.core.api.Assertions.assertThat
+import org.json.JSONObject
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -25,6 +26,7 @@ class SettingsExportTest {
         prefs.updateTextReplacements { rules }
         prefs.setPreferredMicId(7)
         val exported = prefs.exportSettings()
+        assertThat(JSONObject(exported).getJSONObject("settings").getBoolean("instant_mode")).isTrue()
 
         prefs.setInstantMode(false)
         prefs.setTriggerMode("HOLD")
@@ -48,6 +50,15 @@ class SettingsExportTest {
         prefs.setInstantMode(true)
 
         assertThat(prefs.importSettings("instant_mode=false\n")).isFalse()
+        assertThat(prefs.importSettings("""{"settings": {"instant_mode": false}}""")).isFalse()
         assertThat(prefs.instantMode.first()).isTrue()
+    }
+
+    @Test
+    fun `a value of the wrong type resets the setting to its default`() = runBlocking<Unit> {
+        prefs.setInstantMode(true)
+
+        assertThat(prefs.importSettings("""{"parakeetype_settings": 1, "settings": {"instant_mode": "yes"}}""")).isTrue()
+        assertThat(prefs.instantMode.first()).isFalse()
     }
 }
