@@ -2074,7 +2074,7 @@ class InferenceRepository(
                     // Safety valve: after COLD_STRIDE_MAX_SUPPRESSED consecutive suppressed
                     // cold strides we give up suppressing so a genuine low-energy whisper
                     // or noisy environment doesn't permanently block output.
-                    val partialConfidence = (cleaned as? TranscriptResult.Partial)?.confidence ?: 1.0f
+                    val partialConfidence = cleaned.confidence
                     val isColdStrideSuppressed = !hasCommittedAnyPartial &&
                             coldStridesSuppressed < COLD_STRIDE_MAX_SUPPRESSED &&
                             partialConfidence < COLD_STRIDE_CONFIDENCE_THRESHOLD
