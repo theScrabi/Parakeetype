@@ -1,0 +1,3 @@
+Prvi popravek (v0.6.1).
+
+Model zdaj ostane naložen, medtem ko Seedvault (ali druga aplikacija za varnostno kopiranje) izdeluje varnostno kopijo.

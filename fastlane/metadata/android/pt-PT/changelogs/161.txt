@@ -1,0 +1,3 @@
+Primeira correção (v0.6.1).
+
+O modelo agora permanece carregado enquanto o Seedvault (ou outra aplicação de cópias de segurança) faz uma cópia de segurança.

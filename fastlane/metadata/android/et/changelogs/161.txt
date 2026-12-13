@@ -1,0 +1,3 @@
+Esimene paik (v0.6.1).
+
+Mudel jääb nüüd laadituks ka siis, kui Seedvault (või mõni muu varundusrakendus) teeb varukoopiat.

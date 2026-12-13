@@ -1,0 +1,3 @@
+L-ewwel patch (v0.6.1).
+
+Il-mudell issa jibqa' mgħobbi waqt li Seedvault (jew app oħra tal-backup) tagħmel backup.

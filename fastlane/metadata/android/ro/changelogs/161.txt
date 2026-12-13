@@ -1,0 +1,3 @@
+Primul patch (v0.6.1).
+
+Modelul rămâne acum încărcat în timp ce Seedvault (sau o altă aplicație de backup) efectuează o copie de rezervă.

@@ -1,0 +1,3 @@
+Prva zakrpa (v0.6.1).
+
+Model sada ostaje učitan dok Seedvault (ili druga aplikacija za sigurnosno kopiranje) izrađuje sigurnosnu kopiju.

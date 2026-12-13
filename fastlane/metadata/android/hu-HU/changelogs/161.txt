@@ -1,0 +1,3 @@
+Első javítás (v0.6.1).
+
+A modell mostantól betöltve marad, miközben a Seedvault (vagy más biztonsági mentő alkalmazás) biztonsági mentést készít.

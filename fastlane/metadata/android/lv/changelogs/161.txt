@@ -1,0 +1,3 @@
+Pirmais labojums (v0.6.1).
+
+Modelis tagad paliek ielādēts, kamēr Seedvault (vai cita dublēšanas lietotne) veic dublēšanu.

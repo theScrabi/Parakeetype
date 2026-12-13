@@ -1,0 +1,3 @@
+Ensimmäinen korjaus (v0.6.1).
+
+Malli pysyy nyt ladattuna, kun Seedvault (tai muu varmuuskopiosovellus) tekee varmuuskopiota.

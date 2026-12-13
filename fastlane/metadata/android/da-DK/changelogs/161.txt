@@ -1,0 +1,3 @@
+Første rettelse (v0.6.1).
+
+Modellen forbliver nu indlæst, mens Seedvault (eller en anden backup-app) tager en sikkerhedskopi.

@@ -1,0 +1,3 @@
+První oprava (v0.6.1).
+
+Model nyní zůstává načtený, i když Seedvault (nebo jiná zálohovací aplikace) provádí zálohu.

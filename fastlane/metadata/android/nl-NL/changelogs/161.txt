@@ -1,0 +1,3 @@
+Eerste patch (v0.6.1).
+
+Het model blijft nu geladen terwijl Seedvault (of een andere back-up-app) een back-up maakt.

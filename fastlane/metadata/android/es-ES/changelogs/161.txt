@@ -1,0 +1,3 @@
+Primer parche (v0.6.1).
+
+El modelo ahora permanece cargado mientras Seedvault (u otra aplicación de copias de seguridad) realiza una copia de seguridad.
