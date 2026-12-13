@@ -102,7 +102,7 @@ private val parakeetLithuanian = ModelInfo(
             "The archive also contains the Silero VAD model.",
     approximateSizeMb = 910,
     // Converted from https://huggingface.co/kristijonas/kmynas-parakeet-lt-v4; the archive's NOTICE.txt lists the changes.
-    archiveUrl = "https://github.com/RobertasTa/android-lt/releases/tag/v1.1.0",
+    archiveUrl = MODEL_ARCHIVE_RELEASE,
     files = listOf(
         ModelFile("encoder.int8.onnx", "8f4dafb7d62ae117dc5f1133d44457b6ae8d4f91e6d899588581a519f14319dc"),
         ModelFile("decoder.int8.onnx", "78246a6d979ddecf47b3c66b2c332a32cb60abef75b019692b78f2bcb3d9aad2"),
