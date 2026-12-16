@@ -1,0 +1,5 @@
+Fjerde udgivelse af Parakeetype (v0.7.0).
+
+- Modellen forbliver nu indlæst, mens Seedvault (eller en anden backup-app) tager en sikkerhedskopi.
+- Tilføjet en litauisk Parakeet-model (kmynas v4) af Robertas
+- Eksportér og importér alle indstillinger via en fil af tehcmanmax

@@ -1,0 +1,5 @@
+Vierte Parakeetype-Version (v0.7.0).
+
+- Das Modell bleibt jetzt geladen, während Seedvault (oder eine andere Backup-App) eine Sicherung durchführt.
+- Litauisches Parakeet-Modell (kmynas v4) hinzugefügt von Robertas
+- Alle Einstellungen über eine Datei exportieren und importieren von tehcmanmax

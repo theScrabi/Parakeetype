@@ -1,0 +1,5 @@
+Ketvirtasis Parakeetype leidimas (v0.7.0).
+
+- Modelis dabar lieka įkeltas, kol Seedvault (ar kita atsarginių kopijų programa) daro atsarginę kopiją.
+- Pridėtas lietuviškas Parakeet modelis (kmynas v4), autorius Robertas
+- Visų nustatymų eksportas ir importas per failą, autorius tehcmanmax

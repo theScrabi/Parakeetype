@@ -1,0 +1,5 @@
+Quarta versão do Parakeetype (v0.7.0).
+
+- O modelo agora permanece carregado enquanto o Seedvault (ou outra aplicação de cópias de segurança) faz uma cópia de segurança.
+- Adicionado um modelo Parakeet lituano (kmynas v4) por Robertas
+- Exportar e importar todas as definições através de um ficheiro, por tehcmanmax

@@ -1,0 +1,5 @@
+Ir-raba' rilaxx ta' Parakeetype (v0.7.0).
+
+- Il-mudell issa jibqa' mgħobbi waqt li Seedvault (jew app oħra tal-backup) tagħmel backup.
+- Żdied mudell Parakeet Litwan (kmynas v4) minn Robertas
+- Esporta u importa s-settings kollha permezz ta' fajl minn tehcmanmax

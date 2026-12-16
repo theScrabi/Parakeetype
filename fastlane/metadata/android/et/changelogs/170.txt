@@ -1,0 +1,5 @@
+Parakeetype'i neljas väljalase (v0.7.0).
+
+- Mudel jääb nüüd laadituks ka siis, kui Seedvault (või mõni muu varundusrakendus) teeb varukoopiat.
+- Lisatud leedu Parakeeti mudel (kmynas v4), autor Robertas
+- Kõigi seadete eksport ja import faili kaudu, autor tehcmanmax

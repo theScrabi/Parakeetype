@@ -1,0 +1,5 @@
+Parakeetype ceturtais laidiens (v0.7.0).
+
+- Modelis tagad paliek ielādēts, kamēr Seedvault (vai cita dublēšanas lietotne) veic dublēšanu.
+- Pievienots lietuviešu Parakeet modelis (kmynas v4), autors Robertas
+- Visu iestatījumu eksportēšana un importēšana caur failu, autors tehcmanmax

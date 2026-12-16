@@ -1,0 +1,5 @@
+Vierde release van Parakeetype (v0.7.0).
+
+- Het model blijft nu geladen terwijl Seedvault (of een andere back-up-app) een back-up maakt.
+- Litouws Parakeet-model (kmynas v4) toegevoegd door Robertas
+- Alle instellingen exporteren en importeren via een bestand door tehcmanmax

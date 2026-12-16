@@ -1,3 +1,0 @@
-Erster Patch (v0.6.1).
-
-Das Modell bleibt jetzt geladen, während Seedvault (oder eine andere Backup-App) eine Sicherung durchführt.

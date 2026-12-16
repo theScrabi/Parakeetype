@@ -1,0 +1,5 @@
+Parakeetypen neljäs julkaisu (v0.7.0).
+
+- Malli pysyy nyt ladattuna, kun Seedvault (tai muu varmuuskopiosovellus) tekee varmuuskopiota.
+- Lisätty liettuankielinen Parakeet-malli (kmynas v4), tekijä Robertas
+- Kaikkien asetusten vienti ja tuonti tiedoston kautta, tekijä tehcmanmax

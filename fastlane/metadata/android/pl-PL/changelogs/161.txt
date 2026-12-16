@@ -1,3 +1,0 @@
-Pierwsza poprawka (v0.6.1).
-
-Model pozostaje teraz załadowany, gdy Seedvault (lub inna aplikacja do kopii zapasowych) wykonuje kopię zapasową.

@@ -1,0 +1,5 @@
+Četrta izdaja Parakeetype (v0.7.0).
+
+- Model zdaj ostane naložen, medtem ko Seedvault (ali druga aplikacija za varnostno kopiranje) izdeluje varnostno kopijo.
+- Dodan litovski model Parakeet (kmynas v4), avtor Robertas
+- Izvoz in uvoz vseh nastavitev prek datoteke, avtor tehcmanmax

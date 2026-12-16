@@ -1,0 +1,5 @@
+A Parakeetype negyedik kiadása (v0.7.0).
+
+- A modell mostantól betöltve marad, miközben a Seedvault (vagy más biztonsági mentő alkalmazás) biztonsági mentést készít.
+- Új litván Parakeet-modell (kmynas v4) Robertastól
+- Az összes beállítás exportálása és importálása fájlon keresztül tehcmanmaxtól

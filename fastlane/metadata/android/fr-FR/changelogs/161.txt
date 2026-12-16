@@ -1,3 +1,0 @@
-Premier correctif (v0.6.1).
-
-Le modèle reste désormais chargé pendant que Seedvault (ou une autre application de sauvegarde) effectue une sauvegarde.

@@ -1,3 +1,0 @@
-Prima patch (v0.6.1).
-
-Il modello ora resta caricato mentre Seedvault (o un'altra app di backup) esegue un backup.

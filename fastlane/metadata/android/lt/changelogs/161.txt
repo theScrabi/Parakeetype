@@ -1,3 +1,0 @@
-Pirmasis pataisymas (v0.6.1).
-
-Modelis dabar lieka įkeltas, kol Seedvault (ar kita atsarginių kopijų programa) daro atsarginę kopiją.

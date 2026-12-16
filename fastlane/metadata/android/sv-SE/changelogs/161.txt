@@ -1,3 +1,0 @@
-Första korrigeringen (v0.6.1).
-
-Modellen förblir nu inläst medan Seedvault (eller en annan säkerhetskopieringsapp) gör en säkerhetskopia.

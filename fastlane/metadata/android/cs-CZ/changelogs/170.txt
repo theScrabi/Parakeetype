@@ -1,0 +1,5 @@
+Čtvrté vydání Parakeetype (v0.7.0).
+
+- Model nyní zůstává načtený, i když Seedvault (nebo jiná zálohovací aplikace) provádí zálohu.
+- Přidán litevský model Parakeet (kmynas v4) od Robertase
+- Export a import všech nastavení pomocí souboru od tehcmanmax
