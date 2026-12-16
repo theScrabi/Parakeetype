@@ -8,6 +8,10 @@ package org.schabi.parakeetype.settings.model
 private const val MODEL_ARCHIVE_RELEASE =
     "https://github.com/theScrabi/Parakeetype/releases/tag/v0.6.0"
 
+/** Direct download link of the Parakeet Ultra archive (a release asset of [MODEL_ARCHIVE_RELEASE]). */
+private const val PARAKEET_ULTRA_ARCHIVE =
+    "https://github.com/theScrabi/Parakeetype/releases/download/v0.6.0/parakeetype_models.zip"
+
 /**
  * The Silero VAD v6 model. It ships in the model archive (not in the APK), so it lives in the
  * installed model's directory; see [ModelStorageManager.findVadModel].
@@ -79,7 +83,7 @@ private val parakeetUltra = ModelInfo(
             "before transcription.",
     approximateSizeMb = 630,
     // Built from https://huggingface.co/mldecode/parakeet-ultra-onnx-int8 by devtools/package-model.sh.
-    archiveUrl = MODEL_ARCHIVE_RELEASE,
+    archiveUrl = PARAKEET_ULTRA_ARCHIVE,
     files = listOf(
         ModelFile("encoder.int8.onnx", "181382735a719c75076d13658dc4418de4b566aef39935ca0f8f55da16928f4e"),
         ModelFile("decoder.int8.onnx", "0ba8ace2de04bb2d9a6b20ed2d67138c23df4a385f268438df0ff200502de77a"),

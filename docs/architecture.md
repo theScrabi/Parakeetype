@@ -358,7 +358,7 @@ If all three layers fail, the entire partial is returned as new content (alignme
 
 ### Install flow (no network access)
 
-1. The model screen's *Download in browser* button opens ModelInfo.archiveUrl (the pinned release page MODEL_ARCHIVE_RELEASE, https://github.com/theScrabi/Parakeetype/releases/tag/v0.4, which hosts the archive built by devtools/package-model.sh from the Hugging Face files) with ACTION_VIEW; the browser downloads the single ZIP.
+1. The model screen's *Download in browser* button opens ModelInfo.archiveUrl (for Parakeet Ultra the release asset itself, https://github.com/theScrabi/Parakeetype/releases/download/v0.6.0/parakeetype_models.zip, built by devtools/package-model.sh from the Hugging Face files; the import picker opens in the Downloads folder) with ACTION_VIEW; the browser downloads the single ZIP.
 2. *Import model file* opens the SAF picker; the user selects the archive.
 3. ModelImporter streams the ZIP once: entries whose file name (directories ignored) matches a ModelFile are written to models/.import-<storageDirName>/ while their SHA-256 is computed.
 4. Any checksum mismatch, missing file, or non-ZIP input aborts and deletes the staging directory; the previous state is untouched.
