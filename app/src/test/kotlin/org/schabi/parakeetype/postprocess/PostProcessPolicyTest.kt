@@ -53,6 +53,20 @@ class PostProcessPolicyTest {
         assertThat(PostProcessPolicy.language(null, null, null)).isNull()
     }
 
+    @Test
+    fun `detected language tolerates a wrong top guess but not a confident unsupported one`() {
+        val p = PostProcessPolicy
+        assertThat(p.detectedLanguage(listOf("de-DE" to 0.9f), "en")).isEqualTo("de")
+        // Short German ranked as Dutch, German close behind.
+        assertThat(p.detectedLanguage(listOf("nl" to 0.45f, "de" to 0.4f), "en")).isEqualTo("de")
+        // Unsure and nothing supported: the device language.
+        assertThat(p.detectedLanguage(listOf("af" to 0.3f, "nl" to 0.2f), "de")).isEqualTo("de")
+        assertThat(p.detectedLanguage(emptyList(), "it")).isEqualTo("it")
+        // Confidently Polish: skip rather than translate.
+        assertThat(p.detectedLanguage(listOf("pl" to 0.95f, "de" to 0.02f), "de")).isNull()
+        assertThat(p.detectedLanguage(listOf("af" to 0.3f), "pl")).isNull()
+    }
+
     private fun gen(text: String, hitLimit: Boolean = false) =
         LlmPostProcessor.Generation(text, 0, 0, hitLimit, 0, 0)
 

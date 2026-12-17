@@ -26,6 +26,9 @@ import kotlinx.coroutines.withTimeoutOrNull
 
 private const val TAG = "KeyboardViewModel"
 
+/** Log tag of the keyboard's LLM post-processing decisions (shared with PostProcessorHost's logs). */
+private const val PP_TAG = "PostProcessorHost"
+
 /** Silence after speech that ends an instant-mode session. */
 private const val INSTANT_END_OF_SPEECH_SILENCE_MS = 2_000L
 
@@ -481,6 +484,14 @@ class KeyboardViewModel(
                         noSpeechTimeoutMs = INSTANT_NO_SPEECH_TIMEOUT_MS,
                     )
                 } else null
+                // With LLM post-processing for this field, the word replacements run as the very
+                // last step (on the model's text, or on the transcript when the model changes
+                // nothing) instead of in the repository: applied before and after, a rule whose
+                // output contains its own phrase would apply twice.
+                val replacements = textReplacements.value
+                val injectorAtStart = textInjector
+                val deferReplacements = injectorAtStart != null && injectorAtStart.supportsComposing &&
+                        postProcessor?.appliesTo(injectorAtStart.packageName) == true
                 _micLevel.value = 0f
                 var levelChunks = 0
                 repo.transcribe(
@@ -508,7 +519,7 @@ class KeyboardViewModel(
                     ),
                     postprocessingEnabled = postprocessingEnabled.value,
                     formatNumbersAsDigits = formatNumbersAsDigits.value,
-                    replacements = textReplacements.value,
+                    replacements = if (deferReplacements) TextReplacements.NONE else replacements,
                 ).collect { result ->
                     // Stale-session guard: if this job has been superseded (e.g. the field
                     // was cleared and a new session started), discard this result entirely
@@ -543,7 +554,7 @@ class KeyboardViewModel(
                                 _isContinuousMode.value = false
                                 // The recording is complete: let the language model polish
                                 // its text (whitelisted apps only). Cancelled by a new recording.
-                                postProcessRecording()
+                                postProcessRecording(if (deferReplacements) replacements else null)
                                 // An instant-mode session stays in its stopped state until
                                 // the keyboard switches back (finishInstantSession).
                                 _uiState.value = if (instantSwitchBack) KeyboardUiState.Transcribing
@@ -648,15 +659,34 @@ class KeyboardViewModel(
      * is enabled for the focused app. Keeps the text when the model declines, takes longer than
      * [POST_PROCESS_TIMEOUT_MS], or the field changed meanwhile.
      */
-    private suspend fun postProcessRecording() {
-        val host = postProcessor ?: return
-        val injector = textInjector ?: return
-        if (!host.appliesTo(injector.packageName)) return
-        val recording = injector.takeRecordingText() ?: return
+    private suspend fun postProcessRecording(deferredReplacements: TextReplacements?) {
+        val host = postProcessor ?: return Log.i(PP_TAG, "Skipped: service not bound").let { }
+        val injector = textInjector ?: return Log.i(PP_TAG, "Skipped: no text field").let { }
+        // With deferred replacements the decision was made at the start: they must be applied.
+        if (deferredReplacements == null && !host.appliesTo(injector.packageName)) {
+            Log.i(PP_TAG, "Skipped: off, no model, or ${injector.packageName} not in the app list")
+            return
+        }
+        val recording = injector.takeRecordingText() ?: run {
+            Log.w(PP_TAG, "Skipped: the recording's text could not be read back from the field")
+            return
+        }
         _uiState.value = KeyboardUiState.PostProcessing
-        val polished = withTimeoutOrNull(POST_PROCESS_TIMEOUT_MS) { host.process(recording.text.trim()) } ?: return
-        if (textInjector !== injector || !injector.replaceRecordingText(recording, polished)) {
-            Log.d(TAG, "Field changed during post-processing - keeping the transcript")
+        val start = System.currentTimeMillis()
+        val original = recording.text.trim()
+        val polished = withTimeoutOrNull(POST_PROCESS_TIMEOUT_MS) { host.process(original) }
+        val ms = System.currentTimeMillis() - start
+        when {
+            polished == null && ms >= POST_PROCESS_TIMEOUT_MS -> Log.i(PP_TAG, "Kept the transcript: timed out after $ms ms")
+            polished == null -> Log.i(PP_TAG, "Kept the transcript after $ms ms (see PostProcessorHost for why)")
+        }
+        // The word replacements are the last step, also when the model changed nothing.
+        val final = (polished ?: original).let { deferredReplacements?.apply(it) ?: it }
+        if (final == original) return
+        if (textInjector !== injector || !injector.replaceRecordingText(recording, final)) {
+            Log.i(PP_TAG, "Kept the transcript: the field changed during post-processing")
+        } else if (polished != null) {
+            Log.i(PP_TAG, "Replaced the recording's text after $ms ms")
         }
     }
 

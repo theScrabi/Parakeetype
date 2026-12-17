@@ -63,9 +63,12 @@ class PostProcessorHost(context: Context, private val scope: CoroutineScope) {
      * generation stops at the next token).
      */
     suspend fun process(text: String): String? = withContext(Dispatchers.Default) {
-        if (PostProcessPolicy.wordCount(text) > PostProcessPolicy.MAX_WORDS) return@withContext null
+        if (PostProcessPolicy.wordCount(text) > PostProcessPolicy.MAX_WORDS) {
+            Log.i(TAG, "Kept: longer than ${PostProcessPolicy.MAX_WORDS} words")
+            return@withContext null
+        }
         val lang = language(text) ?: run {
-            Log.d(TAG, "Language not supported - keeping the transcript")
+            Log.i(TAG, "Kept: language not supported (forced=${prefs.forcedLanguage.first()}, device=${Locale.getDefault().language}, text=\"${languageDetectionText(text)}\")")
             return@withContext null
         }
         val job = coroutineContext.job
@@ -81,6 +84,8 @@ class PostProcessorHost(context: Context, private val scope: CoroutineScope) {
                             "(${g.cachedTokens} cached, prefill ${g.prefillMs} ms), ${g.newTokens} new tokens " +
                             "(${g.decodeMs} ms), fallback=${outcome.fellBack}"
                 )
+                if (outcome.fellBack) Log.i(TAG, "Kept: the model output failed the guard: \"${g.text}\"")
+                else if (outcome.text == text) Log.i(TAG, "Kept: the model found nothing to change")
                 outcome.text.takeUnless { outcome.fellBack || it == text }
             } catch (e: Exception) {
                 Log.e(TAG, "Post-processing failed", e)
@@ -205,10 +210,10 @@ class PostProcessorHost(context: Context, private val scope: CoroutineScope) {
 
     private suspend fun language(text: String): String? {
         val forced = prefs.forcedLanguage.first()
-        val detected = if (forced == null) {
-            languageDetector.detect(languageDetectionText(text))?.firstOrNull()?.languageTag
-        } else null
-        return PostProcessPolicy.language(forced, detected, Locale.getDefault().language)
+        if (forced != null) return PostProcessPolicy.language(forced, null, null)
+        val hypotheses = languageDetector.detect(languageDetectionText(text)).orEmpty().map { it.languageTag to it.score }
+        Log.d(TAG, "Language hypotheses: $hypotheses")
+        return PostProcessPolicy.detectedLanguage(hypotheses, Locale.getDefault().language)
     }
 
     /** Half the cores, 2–4: Parakeet keeps running on its own 2 threads meanwhile. */

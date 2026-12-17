@@ -353,11 +353,16 @@ class RecognitionSession(
         // The words of every final so far: on the streaming path the session text is the
         // finals joined, so these time the words of the result.
         val words = mutableListOf<WordTiming>()
+        // With LLM post-processing for this client, the word replacements run as the very last
+        // step on the result (see the keyboard's postProcessRecording); applied in the
+        // repository too, a rule whose output contains its own phrase would apply twice.
+        val deferReplacements = !options.segmented && !options.words &&
+                inference.postProcessor()?.appliesTo(clientPackage) == true
         repository.transcribe(
             audio = audio.consumeAsFlow(),
             postprocessingEnabled = postprocessing,
             formatNumbersAsDigits = numbersAsDigits,
-            replacements = replacements,
+            replacements = if (deferReplacements) TextReplacements.NONE else replacements,
             wordTimings = options.words,
         ).collect { result ->
             if (finished) return@collect
@@ -396,7 +401,10 @@ class RecognitionSession(
         } else {
             val text = transcript.text
             if (text.isBlank()) listener.onError(SpeechRecognizer.ERROR_NO_MATCH)
-            else listener.onResult(postProcess(text) ?: text, transcript.confidence, words)
+            else listener.onResult(
+                if (deferReplacements) replacements.apply(postProcess(text) ?: text) else text,
+                transcript.confidence, words,
+            )
         }
     }
 
