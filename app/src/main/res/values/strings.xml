@@ -33,6 +33,8 @@
     <string name="cd_action_go">Go</string>
     <string name="cd_action_next">Next</string>
     <string name="cd_action_enter">Enter</string>
+    <string name="cd_action_send">Send</string>
+    <string name="cd_action_done">Done</string>
     <string name="cd_active_model">Active model</string>
     <string name="cd_delete_model">Delete model</string>
     <string name="cd_delete_replacement">Delete replacement</string>

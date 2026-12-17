@@ -34,6 +34,8 @@
     <string name="cd_action_go">Kör</string>
     <string name="cd_action_next">Nästa</string>
     <string name="cd_action_enter">Retur</string>
+    <string name="cd_action_send">Skicka</string>
+    <string name="cd_action_done">Klar</string>
     <string name="cd_active_model">Aktiv modell</string>
     <string name="cd_delete_model">Radera modell</string>
     <string name="cd_delete_replacement">Ta bort ersättning</string>

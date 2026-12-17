@@ -34,6 +34,8 @@
     <string name="cd_action_go">Ugrás</string>
     <string name="cd_action_next">Tovább</string>
     <string name="cd_action_enter">Enter</string>
+    <string name="cd_action_send">Küldés</string>
+    <string name="cd_action_done">Kész</string>
     <string name="cd_active_model">Aktív modell</string>
     <string name="cd_delete_model">Modell törlése</string>
     <string name="cd_delete_replacement">Csere törlése</string>

@@ -34,6 +34,8 @@
     <string name="cd_action_go">Mur</string>
     <string name="cd_action_next">Li jmiss</string>
     <string name="cd_action_enter">Daħħal</string>
+    <string name="cd_action_send">Ibgħat</string>
+    <string name="cd_action_done">Lest</string>
     <string name="cd_active_model">Mudell attiv</string>
     <string name="cd_delete_model">Ħassar il-mudell</string>
     <string name="cd_delete_replacement">Ħassar is-sostituzzjoni</string>

@@ -34,6 +34,8 @@
     <string name="cd_action_go">Prejsť</string>
     <string name="cd_action_next">Ďalej</string>
     <string name="cd_action_enter">Enter</string>
+    <string name="cd_action_send">Odoslať</string>
+    <string name="cd_action_done">Hotovo</string>
     <string name="cd_active_model">Aktívny model</string>
     <string name="cd_delete_model">Odstrániť model</string>
     <string name="cd_delete_replacement">Odstrániť nahradenie</string>

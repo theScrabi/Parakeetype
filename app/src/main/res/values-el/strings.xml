@@ -34,6 +34,8 @@
     <string name="cd_action_go">Μετάβαση</string>
     <string name="cd_action_next">Επόμενο</string>
     <string name="cd_action_enter">Εισαγωγή</string>
+    <string name="cd_action_send">Αποστολή</string>
+    <string name="cd_action_done">Τέλος</string>
     <string name="cd_active_model">Ενεργό μοντέλο</string>
     <string name="cd_delete_model">Διαγραφή μοντέλου</string>
     <string name="cd_delete_replacement">Διαγραφή αντικατάστασης</string>

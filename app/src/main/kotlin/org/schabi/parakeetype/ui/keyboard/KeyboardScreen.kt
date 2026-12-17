@@ -264,8 +264,8 @@ fun KeyboardScreen(
                             EnterAction.SEARCH -> Icons.Rounded.Search to stringResource(R.string.cd_action_search)
                             EnterAction.GO -> Icons.AutoMirrored.Rounded.ArrowForward to stringResource(R.string.cd_action_go)
                             EnterAction.NEXT -> Icons.AutoMirrored.Rounded.ArrowForward to stringResource(R.string.cd_action_next)
-                            EnterAction.SEND,
-                            EnterAction.DONE,
+                            EnterAction.SEND -> Icons.Rounded.SubdirectoryArrowLeft to stringResource(R.string.cd_action_send)
+                            EnterAction.DONE -> Icons.Rounded.SubdirectoryArrowLeft to stringResource(R.string.cd_action_done)
                             EnterAction.ENTER_KEY,
                             EnterAction.NEWLINE -> Icons.Rounded.SubdirectoryArrowLeft to stringResource(R.string.cd_action_enter)
                         }

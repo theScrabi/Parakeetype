@@ -34,6 +34,8 @@
     <string name="cd_action_go">Aller</string>
     <string name="cd_action_next">Suivant</string>
     <string name="cd_action_enter">Entrée</string>
+    <string name="cd_action_send">Envoyer</string>
+    <string name="cd_action_done">Terminé</string>
     <string name="cd_active_model">Modèle actif</string>
     <string name="cd_delete_model">Supprimer le modèle</string>
     <string name="cd_delete_replacement">Supprimer le remplacement</string>

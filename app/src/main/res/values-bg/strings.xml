@@ -34,6 +34,8 @@
     <string name="cd_action_go">Отиване</string>
     <string name="cd_action_next">Напред</string>
     <string name="cd_action_enter">Въвеждане</string>
+    <string name="cd_action_send">Изпращане</string>
+    <string name="cd_action_done">Готово</string>
     <string name="cd_active_model">Активен модел</string>
     <string name="cd_delete_model">Изтриване на модела</string>
     <string name="cd_delete_replacement">Изтриване на замяната</string>

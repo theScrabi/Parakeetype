@@ -34,6 +34,8 @@
     <string name="cd_action_go">Eiti</string>
     <string name="cd_action_next">Kitas</string>
     <string name="cd_action_enter">Įvesti</string>
+    <string name="cd_action_send">Siųsti</string>
+    <string name="cd_action_done">Atlikta</string>
     <string name="cd_active_model">Aktyvus modelis</string>
     <string name="cd_delete_model">Ištrinti modelį</string>
     <string name="cd_delete_replacement">Ištrinti pakeitimą</string>

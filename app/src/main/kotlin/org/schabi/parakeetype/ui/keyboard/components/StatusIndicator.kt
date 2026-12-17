@@ -16,6 +16,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import org.schabi.parakeetype.R
@@ -70,7 +73,8 @@ fun StatusIndicator(
         // (listening → processing → transcribing …) fade.
         contentKey = { it::class },
         label = "statusIndicatorContent",
-        modifier = modifier,
+        // Screen readers announce status changes (transcribing, errors, loading).
+        modifier = modifier.semantics { liveRegion = LiveRegionMode.Polite },
     ) { state ->
         when (state) {
             is KeyboardUiState.Idle -> IdleIndicator(diagnostics = diagnostics)

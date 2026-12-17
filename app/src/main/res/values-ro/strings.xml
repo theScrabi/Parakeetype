@@ -34,6 +34,8 @@
     <string name="cd_action_go">Accesați</string>
     <string name="cd_action_next">Înainte</string>
     <string name="cd_action_enter">Enter</string>
+    <string name="cd_action_send">Trimite</string>
+    <string name="cd_action_done">Gata</string>
     <string name="cd_active_model">Model activ</string>
     <string name="cd_delete_model">Ștergeți modelul</string>
     <string name="cd_delete_replacement">Ștergeți înlocuirea</string>

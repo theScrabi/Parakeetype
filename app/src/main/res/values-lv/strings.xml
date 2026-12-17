@@ -34,6 +34,8 @@
     <string name="cd_action_go">Aiziet</string>
     <string name="cd_action_next">Tālāk</string>
     <string name="cd_action_enter">Ievadīt</string>
+    <string name="cd_action_send">Sūtīt</string>
+    <string name="cd_action_done">Gatavs</string>
     <string name="cd_active_model">Aktīvais modelis</string>
     <string name="cd_delete_model">Dzēst modeli</string>
     <string name="cd_delete_replacement">Dzēst aizstāšanu</string>

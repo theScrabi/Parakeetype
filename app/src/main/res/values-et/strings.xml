@@ -34,6 +34,8 @@
     <string name="cd_action_go">Mine</string>
     <string name="cd_action_next">Järgmine</string>
     <string name="cd_action_enter">Sisesta</string>
+    <string name="cd_action_send">Saada</string>
+    <string name="cd_action_done">Valmis</string>
     <string name="cd_active_model">Aktiivne mudel</string>
     <string name="cd_delete_model">Kustuta mudel</string>
     <string name="cd_delete_replacement">Kustuta asendus</string>

@@ -34,6 +34,8 @@
     <string name="cd_action_go">Siirry</string>
     <string name="cd_action_next">Seuraava</string>
     <string name="cd_action_enter">Enter</string>
+    <string name="cd_action_send">Lähetä</string>
+    <string name="cd_action_done">Valmis</string>
     <string name="cd_active_model">Aktiivinen malli</string>
     <string name="cd_delete_model">Poista malli</string>
     <string name="cd_delete_replacement">Poista korvaus</string>
