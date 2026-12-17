@@ -15,7 +15,6 @@ object SpeechEngineFactory {
         ModelId.PARAKEET_ULTRA -> ParakeetEngine()
         ModelId.PARAKEET_LITHUANIAN -> ParakeetEngine()
         ModelId.VOXTRAL_MINI -> VoxtralEngine()
-        ModelId.WHISPER_SMALL -> WhisperEngine()
     }
 }
 

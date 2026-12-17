@@ -336,10 +336,10 @@ private val previewModelSmall = ModelInfo(
 )
 
 private val previewModelLarge = ModelInfo(
-    id = ModelId.WHISPER_SMALL,
-    displayName = "Whisper Large-v3 Turbo (INT8)",
-    description = "OpenAI Whisper Large-v3 with a turbo decoder. Multilingual, INT8 (~1.1 GB).",
-    approximateSizeMb = 1_037,
+    id = ModelId.PARAKEET_LITHUANIAN,
+    displayName = "Parakeet Lithuanian",
+    description = "Parakeet TDT v3 fine-tuned for Lithuanian.",
+    approximateSizeMb = 910,
     archiveUrl = "https://example.com/model.zip",
     files = listOf(ModelFile("encoder.onnx"), ModelFile("decoder.onnx")),
 )
@@ -351,7 +351,7 @@ private fun ModelListContentPreview() {
         ModelListContent(
             modelStates = mapOf(
                 ModelId.PARAKEET_ULTRA to ModelState.Ready,
-                ModelId.WHISPER_SMALL to ModelState.NotDownloaded,
+                ModelId.PARAKEET_LITHUANIAN to ModelState.NotDownloaded,
             ),
             selectedModel = ModelId.PARAKEET_ULTRA,
             onImport = { _, _ -> }, onNoBrowser = {}, onCancel = {}, onDelete = {}, onSelect = {},

@@ -2,8 +2,7 @@
 <input-method xmlns:android="http://schemas.android.com/apk/res/android"
               android:settingsActivity="org.schabi.parakeetype.settings.SettingsActivity">
 
-    <!-- Single language-less voice subtype: the model picks the language (Parakeet detects it,
-         Whisper uses the keyboard's LanguageSelector), so per-locale subtypes would only list the
+    <!-- Single language-less voice subtype: the model picks the language (Parakeet detects it), so per-locale subtypes would only list the
          keyboard once per language in the system picker. Not auxiliary — Parakeetype is used as
          a main keyboard, and auxiliary subtypes are skipped when switching to the next IME. -->
     <subtype

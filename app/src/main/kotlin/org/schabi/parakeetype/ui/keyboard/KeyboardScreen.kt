@@ -8,7 +8,6 @@ import androidx.compose.material.icons.rounded.DeleteForever
 import androidx.compose.material.icons.rounded.Keyboard
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.SubdirectoryArrowLeft
-import androidx.compose.animation.Crossfade
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -50,9 +49,8 @@ import org.schabi.parakeetype.ui.theme.ParakeetypeKeyboardTheme
  * Root composable for the keyboard input view.
  *
  * Layout (top → bottom):
- *  1. Top row: a left slot plus the Switch Keyboard button on the right. The left slot shows
- *     the [LanguageSelector] (Whisper models only, while idle) or otherwise the
- *     [StatusIndicator] (listening / processing / transcribing / error / loading).
+ *  1. Top row: the [StatusIndicator] (transcribing / error / loading) plus the Switch
+ *     Keyboard button on the right.
  *  2. Bottom row (left → right):
  *       [Delete All] · [TalkButton] · [Delete Word] · [Enter]
  *     The two delete keys flank the TalkButton; Enter is pinned to the right edge. The
@@ -65,10 +63,6 @@ import org.schabi.parakeetype.ui.theme.ParakeetypeKeyboardTheme
  * @param uiState                Current UI state collected from [KeyboardViewModel.uiState].
  * @param isContinuous           `true` when continuous (locked) recording mode is active.
  * @param triggerMode            `"HOLD"` (default) or `"TAP_TOGGLE"`.
- * @param isWhisperEngine        `true` when the active engine is a Whisper variant - only then
- *                               can the language selector appear.
- * @param whisperLanguage        Currently selected Whisper language tag (`"auto"`, `"en"`, …).
- * @param onWhisperLanguageSelected Called when the user taps a language pill.
  * @param onRecordStart          Callback fired when the user presses the talk button.
  * @param onRecordStop           Callback fired when the user releases / stops recording.
  * @param onContinuousModeEnabled Callback fired when the drag-to-lock threshold is crossed.
@@ -88,9 +82,6 @@ fun KeyboardScreen(
     uiState: KeyboardUiState,
     isContinuous: Boolean,
     triggerMode: String,
-    isWhisperEngine: Boolean,
-    whisperLanguage: String,
-    onWhisperLanguageSelected: (String) -> Unit,
     onRecordStart: () -> Unit,
     onRecordStop: () -> Unit,
     onContinuousModeEnabled: () -> Unit,
@@ -187,26 +178,12 @@ fun KeyboardScreen(
                     Spacer(modifier = Modifier.width(8.dp))
                 }
 
-                // Left slot: the language pills while idle (Whisper models only - Parakeet
-                // never shows them), otherwise the status line.
-                Crossfade(
-                    targetState = isWhisperEngine && uiState is KeyboardUiState.Idle,
-                    label = "topLeftSlot",
-                ) { showLanguageSelector ->
-                    if (showLanguageSelector) {
-                        LanguageSelector(
-                            selectedLanguage = whisperLanguage,
-                            onLanguageSelected = onWhisperLanguageSelected,
-                        )
-                    } else {
-                        StatusIndicator(
-                            uiState = uiState,
-                            diagnostics = diagnostics,
-                            onOpenCompanionApp = onOpenCompanionApp,
-                            onRetry = onRetry ?: onRecordStart,
-                        )
-                    }
-                }
+                StatusIndicator(
+                    uiState = uiState,
+                    diagnostics = diagnostics,
+                    onOpenCompanionApp = onOpenCompanionApp,
+                    onRetry = onRetry ?: onRecordStart,
+                )
                 Spacer(modifier = Modifier.width(8.dp))
 
                 Box(modifier = Modifier.weight(1f)) {
@@ -449,8 +426,6 @@ fun KeyboardScreen(
     val uiState by viewModel.uiState.collectAsState()
     val isContinuous by viewModel.isContinuousMode.collectAsState()
     val triggerMode by viewModel.triggerMode.collectAsState()
-    val isWhisperEngine by viewModel.isWhisperEngine.collectAsState()
-    val whisperLanguage by viewModel.whisperLanguage.collectAsState()
     val rawDiagnostics by viewModel.diagnostics.collectAsState()
     val showPipelineDiagnostics by viewModel.showPipelineDiagnostics.collectAsState()
     val enterAction by viewModel.enterAction.collectAsState()
@@ -467,9 +442,6 @@ fun KeyboardScreen(
         uiState = uiState,
         isContinuous = isContinuous,
         triggerMode = triggerMode,
-        isWhisperEngine = isWhisperEngine,
-        whisperLanguage = whisperLanguage,
-        onWhisperLanguageSelected = viewModel::setWhisperLanguage,
         onRecordStart = viewModel::onTalkPress,
         onRecordStop = viewModel::onRecordStop,
         onContinuousModeEnabled = viewModel::onContinuousModeEnabled,
@@ -495,8 +467,6 @@ fun KeyboardScreen(
 private fun KeyboardScreenPreviewScaffold(
     uiState: KeyboardUiState,
     isContinuous: Boolean = false,
-    isWhisperEngine: Boolean = false,
-    whisperLanguage: String = "auto",
     showLockHint: Boolean = false,
     enterAction: EnterAction = EnterAction.DONE,
     keyboardPosition: String = "CENTER",
@@ -509,9 +479,6 @@ private fun KeyboardScreenPreviewScaffold(
                 uiState = uiState,
                 isContinuous = isContinuous,
                 triggerMode = "HOLD",
-                isWhisperEngine = isWhisperEngine,
-                whisperLanguage = whisperLanguage,
-                onWhisperLanguageSelected = {},
                 onRecordStart = {},
                 onRecordStop = {},
                 onContinuousModeEnabled = {},
@@ -549,17 +516,6 @@ private fun KeyboardScreenLandscapeLeftPreview() {
 @Composable
 private fun KeyboardScreenIdlePreview() {
     KeyboardScreenPreviewScaffold(uiState = KeyboardUiState.Idle, showLockHint = false)
-}
-
-@Preview(showBackground = true, backgroundColor = 0xFF111111)
-@Composable
-private fun KeyboardScreenWhisperIdlePreview() {
-    KeyboardScreenPreviewScaffold(
-        uiState = KeyboardUiState.Idle,
-        isWhisperEngine = true,
-        whisperLanguage = "de",
-        showLockHint = true,
-    )
 }
 
 @Preview(showBackground = true, backgroundColor = 0xFF111111)

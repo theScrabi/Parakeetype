@@ -7,7 +7,7 @@ import java.io.File
  * Abstraction over any on-device speech recognition engine.
  *
  * Implementing this interface allows [InferenceService] and [InferenceRepository] to
- * remain model-agnostic - swapping to Whisper, Moonshine, Canary, etc. requires only
+ * remain model-agnostic - swapping to Moonshine, Canary, etc. requires only
  * a new class that implements this contract, with zero changes to the service layer.
  */
 interface SpeechEngine {
@@ -49,21 +49,6 @@ interface SpeechEngine {
      * Thread-safe; may be called at any time, including between [transcribe] calls.
      */
     fun setLanguage(tag: String) { /* no-op by default */
-    }
-
-    /**
-     * Restricts automatic language detection to a subset of BCP-47 tags.
-     *
-     * When [tags] is non-empty and the active language is `"auto"`, the engine will only
-     * consider these languages during detection instead of the full ~100-language vocabulary.
-     * This dramatically improves reliability when the user only ever speaks 2-4 languages:
-     * the model's cross-attention correctly encodes the language; the constraint just stops
-     * it picking an adjacent token (e.g. Spanish = 50262) over the intended one (English = 50259)
-     * due to a tiny logit difference on short clips.
-     *
-     * No-op for engines that do not support language selection.
-     */
-    fun setLanguageConstraints(tags: List<String>) { /* no-op by default */
     }
 
     /**

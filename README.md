@@ -148,9 +148,9 @@ interface SpeechEngine {
 }
 ```
 
-To add, for example, a Whisper or Moonshine backend:
+To add, for example, a Moonshine backend:
 
-1. Create a new class implementing `SpeechEngine` (e.g. `WhisperEngine`).
+1. Create a new class implementing `SpeechEngine` (e.g. `MoonshineEngine`).
 2. Add a `ModelId` enum value and a `ModelInfo` entry in `ModelRegistry` - this covers display name, the single-file archive URL, the file list with SHA-256 hashes, and size estimate. Build and publish the archive (see `devtools/package-model.sh`).
 3. Add a branch in `SpeechEngineFactory` to instantiate the new engine for that `ModelId`.
 

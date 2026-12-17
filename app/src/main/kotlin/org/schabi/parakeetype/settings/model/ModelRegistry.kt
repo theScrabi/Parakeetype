@@ -60,9 +60,9 @@ data class ModelInfo(
  */
 object ModelRegistry {
 
-    //    val all: List<ModelInfo> = listOf(parakeetUltra, voxtralMini, whisperLargeV3Turbo)
+    //    val all: List<ModelInfo> = listOf(parakeetUltra, voxtralMini)
     val all: List<ModelInfo> =
-        listOf(parakeetUltra, parakeetLithuanian) // for now removed voxtralMini and whisperLargeV3Turbo as I could not get it to run on-device within reasonable resource limits
+        listOf(parakeetUltra, parakeetLithuanian) // for now removed voxtralMini as I could not get it to run on-device within reasonable resource limits
 
     private val byId: Map<ModelId, ModelInfo> = all.associateBy { it.id }
 
@@ -140,27 +140,5 @@ private val voxtralMini = ModelInfo(
         ModelFile("tokenizer.json"),
         ModelFile("tokenizer_config.json"),
         ModelFile("generation_config.json"),
-    ),
-)
-
-// Whisper Large v3 Turbo INT8 - real file sizes (verified via HuggingFace API):
-//   encoder_model_int8.onnx          644 822 094 B ≈ 615 MB
-//   decoder_model_merged_int8.onnx   439 936 716 B ≈ 420 MB  (merged branches + full vocab table)
-//   tokenizer.json                     2 480 617 B ≈   2 MB
-//   Total                                          ≈ 1 037 MB ≈ 1.1 GB
-// Same onnx-community optimum export format → tensor names match WhisperEngine directly.
-// Source: https://huggingface.co/onnx-community/whisper-large-v3-turbo (no archive published).
-@Suppress("unused")
-private val whisperLargeV3Turbo = ModelInfo(
-    id = ModelId.WHISPER_SMALL,   // reuses existing ModelId slot
-    displayName = "Whisper Large-v3 Turbo (INT8)",
-    description = "OpenAI Whisper Large-v3 encoder with a 2-layer turbo decoder. " +
-            "Near-Large-v3 accuracy, multilingual, INT8-quantised (~1.1 GB).",
-    approximateSizeMb = 1_037,
-    archiveUrl = "$MODEL_ARCHIVE_RELEASE/whisper-large-v3-turbo-int8.zip",
-    files = listOf(
-        ModelFile("encoder_model_int8.onnx"),
-        ModelFile("decoder_model_merged_int8.onnx"),
-        ModelFile("tokenizer.json"),
     ),
 )

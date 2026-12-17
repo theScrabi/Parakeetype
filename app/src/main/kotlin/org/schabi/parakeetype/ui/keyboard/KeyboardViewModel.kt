@@ -16,7 +16,6 @@ import org.schabi.parakeetype.inference.TextReplacements
 import org.schabi.parakeetype.inference.TranscriptResult
 import org.schabi.parakeetype.recognition.RecognitionSession
 import org.schabi.parakeetype.settings.preferences.AppPreferences
-import org.schabi.parakeetype.ui.keyboard.components.WHISPER_LANGUAGE_OPTIONS
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.Job
@@ -103,21 +102,6 @@ class KeyboardViewModel(
         .stateIn(viewModelScope, SharingStarted.Eagerly, false)
 
     /**
-     * `true` when the currently selected model is a Whisper variant.
-     * Used to conditionally show the language selector in the keyboard UI.
-     */
-    val isWhisperEngine: StateFlow<Boolean> = appPreferences.selectedModelId
-        .map { it.name.startsWith("WHISPER") }
-        .stateIn(viewModelScope, SharingStarted.Eagerly, false)
-
-    /**
-     * Currently selected Whisper language tag: `"auto"`, `"en"`, `"de"`, or `"nl"`.
-     * Collected eagerly so the selector always reflects the saved value on first draw.
-     */
-    val whisperLanguage: StateFlow<String> = appPreferences.whisperLanguage
-        .stateIn(viewModelScope, SharingStarted.Eagerly, "auto")
-
-    /**
      * The post-processing language used by the cleaning pipeline (filler removal, number
      * normalisation, spurious-period handling). Mirrors [SpeechEngine.currentLanguage] for
      * the active engine: the user's forced language, or `"en"` when set to `"auto"` / unset.
@@ -172,15 +156,6 @@ class KeyboardViewModel(
         .map { TextReplacements(it) }
         .stateIn(viewModelScope, SharingStarted.Eagerly, TextReplacements.NONE)
 
-    /**
-     * Persists [tag] to preferences and immediately forwards it to the loaded engine.
-     * Safe to call at any time - the engine's [setLanguage] is thread-safe.
-     */
-    fun setWhisperLanguage(tag: String) {
-        inferenceRepository?.setLanguage(tag)
-        viewModelScope.launch { appPreferences.setWhisperLanguage(tag) }
-    }
-
     private val _engineState = MutableStateFlow<EngineState>(EngineState.Unloaded)
 
     /** Called by [ParakeetypeInputMethodService] whenever [InferenceService.engineState] changes. */
@@ -218,14 +193,6 @@ class KeyboardViewModel(
     /** Set by [ParakeetypeInputMethodService] when the service binding is established. */
     fun setInferenceRepository(repo: InferenceRepository?) {
         inferenceRepository = repo
-        // Apply the persisted language tag immediately.
-        repo?.setLanguage(whisperLanguage.value)
-        // Constrain auto-detection to only the languages shown in the selector.
-        // "Auto" then means "detect from EN/DE/ES" instead of "any of ~100 languages",
-        // which eliminates false picks like ES (50262) beating EN (50259) by a tiny margin.
-        repo?.setLanguageConstraints(
-            WHISPER_LANGUAGE_OPTIONS.filter { (tag, _) -> tag != "auto" }.map { (tag, _) -> tag }
-        )
         startPendingInstantSession()
     }
 
@@ -688,7 +655,7 @@ class KeyboardViewModel(
         // Stop the microphone - this terminates the upstream audio flow, which causes
         // InferenceRepository to finish collecting audio and run its definitive final
         // inference pass.  We intentionally do NOT cancel captureJob here: slow engines
-        // like Whisper can take 10-20 s to produce the Final result after audio ends,
+        // can take 10-20 s to produce the Final result after audio ends,
         // and cancelling the job before it is collected means commitFinal() is never
         // called and no text is injected.  The job self-terminates once it collects
         // TranscriptResult.Final (or Failure).

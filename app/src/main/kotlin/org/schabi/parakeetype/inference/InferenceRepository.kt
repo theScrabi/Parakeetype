@@ -1274,12 +1274,6 @@ class InferenceRepository(
     fun setLanguage(tag: String) = engine.setLanguage(tag)
 
     /**
-     * Forwards a language constraint set to the underlying engine.
-     * No-op for engines that do not support language selection (Parakeet, Voxtral).
-     */
-    fun setLanguageConstraints(tags: List<String>) = engine.setLanguageConstraints(tags)
-
-    /**
      * Applies grammar correction to [result] if it is a [TranscriptResult.Final].
      *
      * Correction is intentionally skipped for [TranscriptResult.Partial] results — applying
@@ -1724,7 +1718,7 @@ class InferenceRepository(
 
     /**
      * Legacy whole-window re-transcription path. Used when the configured engine is not a
-     * [ParakeetEngine] (the Whisper/Voxtral engines, or test fakes). The Parakeet path
+     * [ParakeetEngine] (the Voxtral engine, or test fakes). The Parakeet path
      * ([transcribe]) uses chunked TDT with decoder-state carry-over; this path re-transcribes
      * the rolling window each stride and trims on a stable prefix.
      */
