@@ -108,8 +108,9 @@ private fun ModelListContent(
     }
 }
 
+/** One model with its install / import / select / delete actions; also used for post-processing models. */
 @Composable
-private fun ModelCard(
+internal fun ModelCard(
     modelInfo: ModelInfo,
     state: ModelState,
     isSelected: Boolean,

@@ -66,10 +66,12 @@ Single Gradle module (app). All Kotlin source lives under app/src/main/kotlin/ (
 | recognition | ParakeetypeRecognitionService, VoiceInputActivity, RecognitionSession, InferenceConnection, TranscriptAccumulator | Speech recognizer for other apps: android.speech RecognitionService and RecognizerIntent.ACTION_RECOGNIZE_SPEECH |
 | settings/model | ModelId, ModelRegistry, ModelImporter, ModelStorageManager, ModelState, ModelViewModel | Model enumeration, single-archive import, SHA-256 verification, on-disk paths |
 | settings/preferences | AppPreferences, PreferencesViewModel | DataStore-backed user preferences |
-| settings/screens | HomeScreen, ModelScreen, PreferencesScreen, ReplacementsScreen, MicCalibrationScreen | Settings Compose UI |
+| settings/screens | HomeScreen, ModelScreen, PreferencesScreen, ReplacementsScreen, MicCalibrationScreen, PostProcessScreens | Settings Compose UI |
 | ui/keyboard | KeyboardViewModel, KeyboardUiState, KeyboardScreen, ImeComposeView | IME Compose hosting, UI state |
 | ui/keyboard/components | TalkButton, StatusIndicator, KeyboardActionButton | Keyboard UI sub-components |
 | ui/theme | ParakeetypeKeyboardTheme | Compose theming |
+| postprocess | BpeTokenizer, LlmPostProcessor, PostProcessorHost, PostProcessPolicy | Optional LLM post-processing (Qwen, ONNX Runtime) of finished transcripts in whitelisted apps |
+| settings/postprocess | PostProcessViewModel | Post-processing settings, model install state, launchable apps |
 | crash | ParakeetypeApplication, CrashReporter, CrashReportDialog, CrashReportFormatter, LogcatReader | Local crash log: JVM uncaught-exception handler + ApplicationExitInfo (native crashes, ANRs), notification, Share dialog |
 
 ---
@@ -191,7 +193,7 @@ Single Gradle module (app). All Kotlin source lives under app/src/main/kotlin/ (
 
 **ModelImporter** installs a model from the ZIP archive the user picked via the system file picker (SAF OpenDocument, no storage permission), verifies SHA-256 of every file and emits ModelState.Importing(progress). Parakeetype itself never downloads anything.
 
-**AppPreferences** (DataStore, store name parakeetype_prefs): trigger_mode (String, default HOLD), instant_mode (Boolean, default false — listen on switching to the keyboard, switch back after the end of speech), delete_button_mode (String, DELETE_ALL | DELETE_LAST_SENTENCE, default DELETE_ALL), vad_sensitivity (Float, default 0.0), selected_model_id (String), postprocessing_enabled (Boolean, default true), show_pipeline_diagnostics (Boolean, default false), forced_language (String?, default null), format_numbers_as_digits (Boolean, default true), keep_model_loaded (Boolean, default true — runs InferenceService as a started foreground service so the model survives keyboard switches), load_model_on_startup (Boolean, default true — with keep_model_loaded, start that service after boot, app updates and restores), keyboard_position_portrait (String, CENTER | LEFT | RIGHT, default CENTER), keyboard_position_landscape (String, LEFT | RIGHT, default RIGHT), left_handed_mode (Boolean, default false — mirrors the keyboard button row: Enter on the left, drag right to lock), raw_mic_capture (Boolean, default false — true captures from AudioSource.UNPROCESSED to bypass AEC, needed for the speakerphone use case), preferredMicId (Int, default 0), text_replacements (String, default absent — the user's word / phrase replacement table, one `from<TAB>to` rule per line, see TextReplacements).
+**AppPreferences** (DataStore, store name parakeetype_prefs): trigger_mode (String, default HOLD), instant_mode (Boolean, default false — listen on switching to the keyboard, switch back after the end of speech), delete_button_mode (String, DELETE_ALL | DELETE_LAST_SENTENCE, default DELETE_ALL), vad_sensitivity (Float, default 0.0), selected_model_id (String), postprocessing_enabled (Boolean, default true), show_pipeline_diagnostics (Boolean, default false), forced_language (String?, default null), format_numbers_as_digits (Boolean, default true), keep_model_loaded (Boolean, default true — runs InferenceService as a started foreground service so the model survives keyboard switches), load_model_on_startup (Boolean, default true — with keep_model_loaded, start that service after boot, app updates and restores), keyboard_position_portrait (String, CENTER | LEFT | RIGHT, default CENTER), keyboard_position_landscape (String, LEFT | RIGHT, default RIGHT), left_handed_mode (Boolean, default false — mirrors the keyboard button row: Enter on the left, drag right to lock), raw_mic_capture (Boolean, default false — true captures from AudioSource.UNPROCESSED to bypass AEC, needed for the speakerphone use case), preferredMicId (Int, default 0), text_replacements (String, default absent — the user's word / phrase replacement table, one `from<TAB>to` rule per line, see TextReplacements), llm_postprocess_enabled (Boolean, default false), llm_postprocess_model (String?, ModelId name, default null = best installed), llm_postprocess_apps (String, newline-separated package names), keep_llm_postprocess_loaded (Boolean, default true).
 
 The home screen's overflow menu exports all settings except preferred_mic_id to a JSON file (`{"parakeetype_settings": 1, "settings": {...}}`) and imports one through the system file picker; an import replaces every exported setting, so settings the file lacks return to their defaults.
 
@@ -209,6 +211,7 @@ The home screen's overflow menu exports all settings except preferred_mic_id to 
 | Listening | Mic open, VAD active |
 | Processing(partial) | Partial transcript available |
 | Transcribing | Final inference running |
+| PostProcessing | The recording's text is typed; the LLM is rewriting it (talk button stays enabled, a new recording cancels it) |
 | EngineLoading(reason) | Engine is being loaded |
 | Error(reason, detail) | Unrecoverable error |
 
@@ -388,6 +391,17 @@ Parakeet Ultra (Moondream's further-trained NVIDIA Parakeet-TDT 0.6B v3, sherpa-
 Voxtral-Mini-4B-Realtime ONNX (~4 GB RAM requirement). Whisper-compatible log-mel preprocessing. Mistral decoder architecture with KV-cache.
 
 ---
+
+## 10a. LLM Post-Processing (optional)
+
+An optional second pass over a *finished* recording, by a small instruction-tuned LLM on ONNX Runtime (no new native dependency): Qwen3 1.7B (recommended, offered from ~7 GB reported RAM, i.e. 8 GB phones) or Qwen2.5 0.5B Instruct (offered on every phone). Both are onnx-community int4 exports, installed like speech models from one archive each (`devtools/package-postprocess-model.sh`, `ModelRegistry.postProcessing`; `ModelId.QWEN3_1_7B` / `QWEN2_5_0_5B`, never selectable as speech models).
+
+- **Scope.** Punctuation, casing, grammar, spelling, numbers as digits; EN/DE/FR/ES/IT only (`PostProcessPolicy.SUPPORTED_LANGUAGES`), at most 150 words. A benchmark (`PostProcessBenchmarkTest`, 150-case corpus) showed filler/self-correction removal and misrecognition fixes are unreliable at this size, so the prompt (`PromptStyle.V4`, two few-shot turns per language) asks for nothing else. Qwen3 runs in non-thinking mode (empty `<think>` block).
+- **Guard.** `LlmPostProcessor.guard` keeps the input when the output is empty, hit the token limit, starts like an explanation, or changes the word count beyond 0.4–1.6x.
+- **Host.** `PostProcessorHost` lives in `InferenceService` (binder `getPostProcessor()`). It loads the resolved model lazily (`PostProcessModels.resolve`: user choice → best offered installed → any installed), unloads it 60 s after use unless `keep_llm_postprocess_loaded`, on memory pressure (before the speech engine) and on `onDestroy`; with keep-loaded it loads as soon as the feature is enabled with at least one app. The language comes from `forced_language`, else `TextClassifier` on the transcript, else the device locale.
+- **Keyboard.** On the recording's last `Final` (not an utterance boundary) `KeyboardViewModel` checks `appliesTo(EditorInfo.packageName)`, reads back the recording's text (`TextInjector.takeRecordingText`: the field text before the cursor captured just before the recording's first write is the prefix; anything after it is the recording), shows `PostProcessing`, runs the model (30 s timeout) and swaps the text only if the field still ends with exactly that text (`replaceRecordingText`, one batch edit). Untracked fields (> 10 000 chars before the cursor, password / non-composing editors) are left alone.
+- **Recognition service / voice-input sheet.** A non-segmented session's result is post-processed before `onResult` when the calling package (`getCallingAttributionSource().packageName`, `getCallingActivity()`) is whitelisted and no word timings were requested.
+- **App whitelist.** Launchable apps only (manifest `<queries>` for MAIN/LAUNCHER, no `QUERY_ALL_PACKAGES`).
 
 ## 11. Service and Lifecycle Management
 

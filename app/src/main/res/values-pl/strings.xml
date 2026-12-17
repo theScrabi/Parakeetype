@@ -215,4 +215,27 @@
     <string name="voice_input_error_permission">Parakeetype potrzebuje dostępu do mikrofonu.</string>
     <string name="voice_input_error_audio">Nie udało się otworzyć mikrofonu.</string>
     <string name="voice_input_error_generic">Rozpoznawanie mowy nie powiodło się.</string>
+    <string name="status_post_processing">Poprawianie tekstu…</string>
+    <string name="nav_title_postprocess">Przetwarzanie końcowe</string>
+    <string name="nav_title_postprocess_model">Model przetwarzania końcowego</string>
+    <string name="nav_title_postprocess_apps">Aplikacje</string>
+    <string name="home_postprocess_on">Przetwarzanie końcowe włączone</string>
+    <string name="home_postprocess_on_subtitle">Model językowy poprawia dyktowany tekst w wybranych aplikacjach.</string>
+    <string name="home_postprocess_off">Przetwarzanie końcowe (opcjonalne)</string>
+    <string name="home_postprocess_off_subtitle">Pozwól modelowi językowemu poprawić interpunkcję, gramatykę i liczby.</string>
+    <string name="pp_intro">Po każdym dyktowaniu mały model językowy na tym telefonie poprawia interpunkcję, wielkość liter, gramatykę i pisownię oraz zapisuje liczby cyframi. Tylko w wybranych aplikacjach, dla angielskiego, niemieckiego, francuskiego, hiszpańskiego i włoskiego. Trwa to kilka sekund i wymaga kilku GB pamięci.</string>
+    <string name="pp_enable">Używaj przetwarzania końcowego</string>
+    <string name="pp_enable_subtitle">Poprawiaj dyktowany tekst w wybranych aplikacjach</string>
+    <string name="pp_section_setup">Konfiguracja</string>
+    <string name="pp_model">Model</string>
+    <string name="pp_model_none">Brak zainstalowanego modelu</string>
+    <string name="pp_apps">Aplikacje</string>
+    <string name="pp_apps_none">Nie wybrano aplikacji</string>
+    <string name="pp_apps_count">Wybrane aplikacje: %1$d</string>
+    <string name="pp_section_memory">Pamięć</string>
+    <string name="pp_keep_loaded">Utrzymuj model w pamięci</string>
+    <string name="pp_keep_loaded_subtitle">Szybciej, ale model nadal zajmuje pamięć. Wyłączone: zwalniany po minucie bezczynności.</string>
+    <string name="pp_model_intro">Ten telefon ma %1$s GB RAM. Zalecany: %2$s. Pobierz archiwum w przeglądarce, a potem zaimportuj je tutaj.</string>
+    <string name="pp_model_small_ram">Większy model wymaga co najmniej 8 GB RAM.</string>
+    <string name="pp_apps_intro">Dyktowanie w tych aplikacjach jest przetwarzane końcowo. Inne aplikacje otrzymują surową transkrypcję.</string>
 </resources>

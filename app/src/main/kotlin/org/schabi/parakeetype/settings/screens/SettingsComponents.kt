@@ -142,6 +142,8 @@ internal fun SettingsItem(
     onClick: (() -> Unit)? = null,
     rowModifier: Modifier = Modifier,
     trailing: (@Composable () -> Unit)? = null,
+    /** Drawn instead of [icon], e.g. an app icon in its own colours. */
+    leading: (@Composable () -> Unit)? = null,
 ) {
     Row(
         modifier = Modifier
@@ -157,7 +159,10 @@ internal fun SettingsItem(
             .padding(horizontal = 16.dp, vertical = 14.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        if (icon != null) {
+        if (leading != null) {
+            leading()
+            Spacer(Modifier.width(16.dp))
+        } else if (icon != null) {
             Icon(
                 imageVector = icon,
                 contentDescription = null,

@@ -27,6 +27,14 @@ configure<ApplicationExtension> {
     }
 
     buildTypes {
+        debug {
+            // `-PdebugSuffix`: installs next to a release build (own app id, own data), e.g. to
+            // test on a phone that has Parakeetype from F-Droid / GitHub.
+            if (project.hasProperty("debugSuffix")) {
+                applicationIdSuffix = ".debug"
+                versionNameSuffix = "-debug"
+            }
+        }
         release {
             isMinifyEnabled = true
             isShrinkResources = true
@@ -184,8 +192,11 @@ dependencies {
     // Real-audio integration tests: JVM ONNX Runtime + Robolectric for android.util.Log shim
     testImplementation("com.microsoft.onnxruntime:onnxruntime:1.32.0")
     testImplementation("org.robolectric:robolectric:4.18.1")
+    // Real org.json for JVM tests (android.jar only has stubs); used by the Qwen tokenizer
+    testImplementation("org.json:json:20250517")
     androidTestImplementation("androidx.test.ext:junit:1.3.0")
     androidTestImplementation("androidx.test.espresso:espresso-core:3.7.0")
+    androidTestImplementation(platform("androidx.compose:compose-bom:2026.12.00"))
     androidTestImplementation("androidx.compose.ui:ui-test-junit4")
     debugImplementation("androidx.compose.ui:ui-tooling")
     debugImplementation("androidx.compose.ui:ui-test-manifest")
@@ -198,4 +209,8 @@ dependencies {
 tasks.withType<Test> {
     maxHeapSize = "2G"
     systemProperty("test.model.dir", project.findProperty("test.model.dir") as String?)
+    // Post-processing benchmark (PostProcessBenchmarkTest): model dir, model list, threads, …
+    for (key in listOf("pp.model.dir", "pp.model", "pp.threads", "pp.prompt", "pp.limit", "pp.lang")) {
+        (project.findProperty(key) as String?)?.let { systemProperty(key, it) }
+    }
 }

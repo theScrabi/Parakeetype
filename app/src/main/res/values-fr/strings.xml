@@ -216,4 +216,27 @@
     <string name="voice_input_error_permission">Parakeetype a besoin d\'accéder au micro.</string>
     <string name="voice_input_error_audio">Impossible d\'ouvrir le micro.</string>
     <string name="voice_input_error_generic">Échec de la reconnaissance vocale.</string>
+    <string name="status_post_processing">Révision du texte…</string>
+    <string name="nav_title_postprocess">Post-traitement</string>
+    <string name="nav_title_postprocess_model">Modèle de post-traitement</string>
+    <string name="nav_title_postprocess_apps">Applications</string>
+    <string name="home_postprocess_on">Post-traitement activé</string>
+    <string name="home_postprocess_on_subtitle">Un modèle de langage révise le texte dicté dans les applications choisies.</string>
+    <string name="home_postprocess_off">Post-traitement (facultatif)</string>
+    <string name="home_postprocess_off_subtitle">Faire réviser la ponctuation, la grammaire et les nombres par un modèle de langage.</string>
+    <string name="pp_intro">Après chaque dictée, un petit modèle de langage sur ce téléphone corrige la ponctuation, les majuscules, la grammaire et l\'orthographe, et écrit les nombres en chiffres. Uniquement dans les applications choisies, en anglais, allemand, français, espagnol et italien. Cela prend quelques secondes et plusieurs Go de mémoire.</string>
+    <string name="pp_enable">Utiliser le post-traitement</string>
+    <string name="pp_enable_subtitle">Réviser le texte dicté dans les applications choisies</string>
+    <string name="pp_section_setup">Configuration</string>
+    <string name="pp_model">Modèle</string>
+    <string name="pp_model_none">Aucun modèle installé</string>
+    <string name="pp_apps">Applications</string>
+    <string name="pp_apps_none">Aucune application choisie</string>
+    <string name="pp_apps_count">Applications choisies : %1$d</string>
+    <string name="pp_section_memory">Mémoire</string>
+    <string name="pp_keep_loaded">Garder le modèle chargé</string>
+    <string name="pp_keep_loaded_subtitle">Plus rapide, mais le modèle continue d\'occuper de la mémoire. Désactivé : déchargé après une minute d\'inactivité.</string>
+    <string name="pp_model_intro">Ce téléphone a %1$s Go de RAM. Recommandé : %2$s. Téléchargez l\'archive dans votre navigateur, puis importez-la ici.</string>
+    <string name="pp_model_small_ram">Le modèle plus grand nécessite au moins 8 Go de RAM.</string>
+    <string name="pp_apps_intro">Les dictées dans ces applications sont post-traitées. Les autres applications reçoivent la transcription brute.</string>
 </resources>

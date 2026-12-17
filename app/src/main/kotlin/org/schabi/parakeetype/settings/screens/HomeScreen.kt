@@ -1,6 +1,7 @@
 package org.schabi.parakeetype.settings.screens
 
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.AutoFixHigh
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.CloudDownload
 import androidx.compose.material.icons.rounded.FileDownload
@@ -40,6 +41,7 @@ import org.schabi.parakeetype.audio.PermissionHelper
 import org.schabi.parakeetype.inference.InferenceService
 import org.schabi.parakeetype.settings.model.ModelRegistry
 import org.schabi.parakeetype.settings.model.ModelStorageManager
+import org.schabi.parakeetype.settings.preferences.AppPreferences
 import org.schabi.parakeetype.settings.preferences.PreferencesViewModel
 import org.schabi.parakeetype.ui.theme.ParakeetypeTheme
 
@@ -51,6 +53,7 @@ import org.schabi.parakeetype.ui.theme.ParakeetypeTheme
  *  2. Microphone permission granted
  *  3. Model installed
  *  4. Parakeetype selected as the system's voice input (optional, for other apps)
+ *  5. LLM post-processing (optional): enabled with an installed model and at least one app
  *
  * All statuses are re-evaluated every time the screen comes into the foreground
  * so that changes made in system Settings or the file system are reflected immediately.
@@ -62,8 +65,13 @@ fun HomeScreen(
     onNavigateToSpeech: () -> Unit,
     onNavigateToTools: () -> Unit,
     onNavigateToReplacements: () -> Unit,
+    onNavigateToPostProcess: () -> Unit,
 ) {
     val context = LocalContext.current
+    val prefs = remember { AppPreferences(context.applicationContext) }
+    val ppEnabled by prefs.llmPostprocessEnabled.collectAsState(initial = false)
+    val ppApps by prefs.llmPostprocessApps.collectAsState(initial = emptySet())
+    var isPostProcessModelReady by remember { mutableStateOf(isPostProcessModelInstalled(context)) }
     val lifecycle = LocalLifecycleOwner.current.lifecycle
 
     // Initialise from the live sources of truth (all checks are
@@ -93,6 +101,7 @@ fun HomeScreen(
                 hasMicPermission = PermissionHelper.hasRecordPermission(context)
                 isModelReady = ModelRegistry.all.any { ModelStorageManager.isModelReady(context, it) }
                 isDefaultRecognizer = isParakeetypeDefaultRecognizer(context)
+                isPostProcessModelReady = isPostProcessModelInstalled(context)
             }
         }
         lifecycle.addObserver(observer)
@@ -104,6 +113,7 @@ fun HomeScreen(
         hasMicPermission = hasMicPermission,
         isModelReady = isModelReady,
         isDefaultRecognizer = isDefaultRecognizer,
+        isPostProcessOn = ppEnabled && ppApps.isNotEmpty() && isPostProcessModelReady,
         onOpenImeSettings = { context.startActivity(Intent(Settings.ACTION_INPUT_METHOD_SETTINGS)) },
         onRequestMicPermission = { micPermissionLauncher.launch(Manifest.permission.RECORD_AUDIO) },
         onOpenVoiceInputSettings = { openVoiceInputSettings(context) },
@@ -112,8 +122,13 @@ fun HomeScreen(
         onNavigateToSpeech = onNavigateToSpeech,
         onNavigateToTools = onNavigateToTools,
         onNavigateToReplacements = onNavigateToReplacements,
+        onNavigateToPostProcess = onNavigateToPostProcess,
     )
 }
+
+/** `true` when any LLM post-processing model is installed. */
+private fun isPostProcessModelInstalled(context: Context): Boolean =
+    ModelRegistry.postProcessing.any { ModelStorageManager.isModelReady(context, it) }
 
 /**
  * Top-bar overflow menu of [HomeScreen]: exports all settings to a file and imports one, both
@@ -179,6 +194,7 @@ private fun HomeScreenContent(
     hasMicPermission: Boolean,
     isModelReady: Boolean,
     isDefaultRecognizer: Boolean,
+    isPostProcessOn: Boolean,
     onOpenImeSettings: () -> Unit,
     onRequestMicPermission: () -> Unit,
     onOpenVoiceInputSettings: () -> Unit,
@@ -187,6 +203,7 @@ private fun HomeScreenContent(
     onNavigateToSpeech: () -> Unit,
     onNavigateToTools: () -> Unit,
     onNavigateToReplacements: () -> Unit,
+    onNavigateToPostProcess: () -> Unit,
 ) {
     SettingsColumn {
         SectionHeader(stringResource(R.string.home_section_setup))
@@ -245,6 +262,19 @@ private fun HomeScreenContent(
                         },
                         onClickLabel = stringResource(R.string.action_open_settings),
                         onClick = if (!isDefaultRecognizer) onOpenVoiceInputSettings else null,
+                        shape = it,
+                    )
+                },
+                // 5. LLM post-processing - optional, always clickable (its settings live there)
+                {
+                    SettingsItem(
+                        icon = Icons.Rounded.AutoFixHigh,
+                        title = if (isPostProcessOn) stringResource(R.string.home_postprocess_on)
+                        else stringResource(R.string.home_postprocess_off),
+                        subtitle = if (isPostProcessOn) stringResource(R.string.home_postprocess_on_subtitle)
+                        else stringResource(R.string.home_postprocess_off_subtitle),
+                        onClickLabel = stringResource(R.string.action_open_settings),
+                        onClick = onNavigateToPostProcess,
                         shape = it,
                     )
                 },
@@ -347,6 +377,7 @@ private fun HomeScreenNothingSetupPreview() {
             hasMicPermission = false,
             isModelReady = false,
             isDefaultRecognizer = false,
+            isPostProcessOn = false,
             onOpenImeSettings = {},
             onRequestMicPermission = {},
             onOpenVoiceInputSettings = {},
@@ -355,6 +386,7 @@ private fun HomeScreenNothingSetupPreview() {
             onNavigateToSpeech = {},
             onNavigateToTools = {},
             onNavigateToReplacements = {},
+            onNavigateToPostProcess = {},
         )
     }
 }
@@ -368,6 +400,7 @@ private fun HomeScreenAllReadyPreview() {
             hasMicPermission = true,
             isModelReady = true,
             isDefaultRecognizer = true,
+            isPostProcessOn = true,
             onOpenImeSettings = {},
             onRequestMicPermission = {},
             onOpenVoiceInputSettings = {},
@@ -376,6 +409,7 @@ private fun HomeScreenAllReadyPreview() {
             onNavigateToSpeech = {},
             onNavigateToTools = {},
             onNavigateToReplacements = {},
+            onNavigateToPostProcess = {},
         )
     }
 }
@@ -389,6 +423,7 @@ private fun HomeScreenPartialSetupPreview() {
             hasMicPermission = false,
             isModelReady = false,
             isDefaultRecognizer = false,
+            isPostProcessOn = false,
             onOpenImeSettings = {},
             onRequestMicPermission = {},
             onOpenVoiceInputSettings = {},
@@ -397,6 +432,7 @@ private fun HomeScreenPartialSetupPreview() {
             onNavigateToSpeech = {},
             onNavigateToTools = {},
             onNavigateToReplacements = {},
+            onNavigateToPostProcess = {},
         )
     }
 }

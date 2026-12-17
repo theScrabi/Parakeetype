@@ -241,4 +241,27 @@
     <string name="voice_input_error_permission">Parakeetype benötigt Zugriff auf das Mikrofon.</string>
     <string name="voice_input_error_audio">Das Mikrofon konnte nicht geöffnet werden.</string>
     <string name="voice_input_error_generic">Spracherkennung fehlgeschlagen.</string>
+    <string name="status_post_processing">Text wird überarbeitet …</string>
+    <string name="nav_title_postprocess">Nachbearbeitung</string>
+    <string name="nav_title_postprocess_model">Nachbearbeitungsmodell</string>
+    <string name="nav_title_postprocess_apps">Apps</string>
+    <string name="home_postprocess_on">Nachbearbeitung an</string>
+    <string name="home_postprocess_on_subtitle">Ein Sprachmodell überarbeitet diktierten Text in den ausgewählten Apps.</string>
+    <string name="home_postprocess_off">Nachbearbeitung (optional)</string>
+    <string name="home_postprocess_off_subtitle">Ein Sprachmodell Zeichensetzung, Grammatik und Zahlen überarbeiten lassen.</string>
+    <string name="pp_intro">Nach jedem Diktat korrigiert ein kleines Sprachmodell auf diesem Telefon Zeichensetzung, Groß- und Kleinschreibung, Grammatik und Rechtschreibung und schreibt Zahlen als Ziffern. Nur in den ausgewählten Apps, für Englisch, Deutsch, Französisch, Spanisch und Italienisch. Das dauert einige Sekunden und braucht mehrere GB Arbeitsspeicher.</string>
+    <string name="pp_enable">Nachbearbeitung verwenden</string>
+    <string name="pp_enable_subtitle">Diktierten Text in den ausgewählten Apps überarbeiten</string>
+    <string name="pp_section_setup">Einrichtung</string>
+    <string name="pp_model">Modell</string>
+    <string name="pp_model_none">Kein Modell installiert</string>
+    <string name="pp_apps">Apps</string>
+    <string name="pp_apps_none">Keine Apps ausgewählt</string>
+    <string name="pp_apps_count">Ausgewählte Apps: %1$d</string>
+    <string name="pp_section_memory">Arbeitsspeicher</string>
+    <string name="pp_keep_loaded">Modell geladen lassen</string>
+    <string name="pp_keep_loaded_subtitle">Schneller, aber das Modell belegt weiter Arbeitsspeicher. Aus: wird nach einer Minute ohne Nutzung entladen.</string>
+    <string name="pp_model_intro">Dieses Telefon hat %1$s GB Arbeitsspeicher. Empfohlen: %2$s. Archiv im Browser herunterladen und hier importieren.</string>
+    <string name="pp_model_small_ram">Das größere Modell braucht mindestens 8 GB Arbeitsspeicher.</string>
+    <string name="pp_apps_intro">Diktate in diese Apps werden nachbearbeitet. Andere Apps erhalten das unveränderte Transkript.</string>
 </resources>

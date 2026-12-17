@@ -7,6 +7,7 @@ import androidx.datastore.preferences.preferencesDataStore
 import org.schabi.parakeetype.inference.TextReplacement
 import org.schabi.parakeetype.inference.TextReplacements
 import org.schabi.parakeetype.settings.model.ModelId
+import org.schabi.parakeetype.settings.model.ModelRegistry
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
@@ -150,8 +151,10 @@ class AppPreferences(private val context: Context) {
      */
     val selectedModelId: Flow<ModelId> = context.dataStore.data.map { prefs ->
         val stored = prefs[keySelectedModelId]
-        if (stored != null) runCatching { ModelId.valueOf(stored) }.getOrDefault(ModelId.DEFAULT)
-        else ModelId.DEFAULT
+        // A post-processing model is never the speech model (e.g. from an edited settings file).
+        stored?.let { runCatching { ModelId.valueOf(it) }.getOrNull() }
+            ?.takeIf { id -> ModelRegistry.postProcessing.none { it.id == id } }
+            ?: ModelId.DEFAULT
     }
 
     suspend fun setSelectedModelId(modelId: ModelId) {
@@ -267,6 +270,72 @@ class AppPreferences(private val context: Context) {
         context.dataStore.edit { prefs -> prefs[keyLoadModelOnStartup] = enabled }
     }
 
+    private val keyLlmPostprocessEnabled = booleanPreferencesKey("llm_postprocess_enabled")
+
+    /**
+     * When `true`, a small language model ([ModelRegistry.postProcessing]) rewrites finished
+     * transcripts for the apps in [llmPostprocessApps]: punctuation, capitalisation, grammar
+     * and numbers. Unrelated to the rule-based [postprocessingEnabled]. Opt-in; defaults to `false`.
+     */
+    val llmPostprocessEnabled: Flow<Boolean> = context.dataStore.data.map { prefs ->
+        prefs[keyLlmPostprocessEnabled] ?: false
+    }
+
+    suspend fun setLlmPostprocessEnabled(enabled: Boolean) {
+        context.dataStore.edit { prefs -> prefs[keyLlmPostprocessEnabled] = enabled }
+    }
+
+    private val keyLlmPostprocessModel = stringPreferencesKey("llm_postprocess_model")
+
+    /**
+     * The [ModelId] name of the post-processing model the user picked, or `null` for the
+     * automatic choice (the best installed model that suits the device's RAM, see
+     * [org.schabi.parakeetype.postprocess.PostProcessModels.resolve]).
+     */
+    val llmPostprocessModel: Flow<String?> = context.dataStore.data.map { prefs ->
+        prefs[keyLlmPostprocessModel]
+    }
+
+    suspend fun setLlmPostprocessModel(modelId: ModelId) {
+        context.dataStore.edit { prefs -> prefs[keyLlmPostprocessModel] = modelId.name }
+    }
+
+    private val keyLlmPostprocessApps = stringPreferencesKey("llm_postprocess_apps")
+
+    /**
+     * Package names of the apps whose dictation is post-processed (the focused editor's app for
+     * the keyboard, the calling app for the speech recognizer). Empty by default: post-processing
+     * applies to no app until the user picks some.
+     */
+    val llmPostprocessApps: Flow<Set<String>> = context.dataStore.data.map { prefs ->
+        prefs[keyLlmPostprocessApps]?.split('\n')?.filter { it.isNotBlank() }?.toSet() ?: emptySet()
+    }
+
+    /** Adds ([enabled]) or removes [packageName] from [llmPostprocessApps], in one atomic edit. */
+    suspend fun setLlmPostprocessApp(packageName: String, enabled: Boolean) {
+        context.dataStore.edit { prefs ->
+            val current = prefs[keyLlmPostprocessApps]?.split('\n')?.filter { it.isNotBlank() }?.toSet() ?: emptySet()
+            val apps = if (enabled) current + packageName else current - packageName
+            if (apps.isEmpty()) prefs.remove(keyLlmPostprocessApps)
+            else prefs[keyLlmPostprocessApps] = apps.sorted().joinToString("\n")
+        }
+    }
+
+    private val keyKeepLlmPostprocessLoaded = booleanPreferencesKey("keep_llm_postprocess_loaded")
+
+    /**
+     * When `true`, the post-processing model stays in RAM between dictations (unloaded only on
+     * critical memory pressure), like [keepModelLoaded] for the speech model. When `false` it is
+     * unloaded about a minute after its last use. Opt-out; defaults to `true`.
+     */
+    val keepLlmPostprocessLoaded: Flow<Boolean> = context.dataStore.data.map { prefs ->
+        prefs[keyKeepLlmPostprocessLoaded] ?: true
+    }
+
+    suspend fun setKeepLlmPostprocessLoaded(enabled: Boolean) {
+        context.dataStore.edit { prefs -> prefs[keyKeepLlmPostprocessLoaded] = enabled }
+    }
+
     private val keyPreferredMicId = intPreferencesKey("preferred_mic_id")
 
     /**
@@ -354,12 +423,12 @@ class AppPreferences(private val context: Context) {
     private val exportedBooleans = listOf(
         keyInstantMode, keyLeftHandedMode, keyRawMicCapture, keyVadEnabled,
         keyPostprocessingEnabled, keyShowPipelineDiagnostics, keyFormatNumbersAsDigits,
-        keyKeepModelLoaded,
+        keyKeepModelLoaded, keyLlmPostprocessEnabled, keyKeepLlmPostprocessLoaded,
     )
     private val exportedStrings = listOf(
         keyTriggerMode, keyDeleteButtonMode, keyKeyboardPositionPortrait,
         keyKeyboardPositionLandscape, keySelectedModelId, keyForcedLanguage,
-        keyTextReplacements,
+        keyTextReplacements, keyLlmPostprocessModel, keyLlmPostprocessApps,
     )
 
     private companion object {

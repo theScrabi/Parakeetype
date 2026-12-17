@@ -9,6 +9,7 @@ import org.schabi.parakeetype.audio.MicrophoneBusyException
 import org.schabi.parakeetype.audio.SpeechEndpointer
 import org.schabi.parakeetype.ime.EnterAction
 import org.schabi.parakeetype.ime.TextInjector
+import org.schabi.parakeetype.postprocess.PostProcessorHost
 import org.schabi.parakeetype.inference.EngineState
 import org.schabi.parakeetype.inference.InferenceRepository
 import org.schabi.parakeetype.inference.PipelineDiagnostics
@@ -21,6 +22,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeoutOrNull
 
 private const val TAG = "KeyboardViewModel"
 
@@ -35,6 +37,9 @@ private const val MIC_BUSY_CLOSE_DELAY_MS = 3_000L
 
 /** Report the microphone level every 3rd 32 ms chunk (~10 updates per second). */
 private const val LEVEL_REPORT_INTERVAL_CHUNKS = 3
+
+/** Longest wait for the post-processing model; the text stays as typed after that. */
+private const val POST_PROCESS_TIMEOUT_MS = 30_000L
 
 /**
  * Bridges the IME lifecycle, audio capture, and inference pipeline into a stream of
@@ -197,6 +202,13 @@ class KeyboardViewModel(
     }
 
     private var textInjector: TextInjector? = null
+
+    private var postProcessor: PostProcessorHost? = null
+
+    /** Set by [ParakeetypeInputMethodService] with the service binding (`null` when unbound). */
+    fun setPostProcessor(host: PostProcessorHost?) {
+        postProcessor = host
+    }
 
     private val _enterAction = MutableStateFlow(EnterAction.DONE)
 
@@ -424,6 +436,9 @@ class KeyboardViewModel(
         }
 
         captureJob?.cancel()
+        // A new recording: forget the previous one's text (also when it ended without
+        // post-processing, e.g. cancelled or with an error).
+        textInjector?.resetRecording()
         _uiState.value = KeyboardUiState.Listening
         _diagnostics.value = PipelineDiagnostics()
 
@@ -526,6 +541,9 @@ class KeyboardViewModel(
                             textInjector?.commitFinal(result.text)
                             if (!result.isUtteranceBoundary) {
                                 _isContinuousMode.value = false
+                                // The recording is complete: let the language model polish
+                                // its text (whitelisted apps only). Cancelled by a new recording.
+                                postProcessRecording()
                                 // An instant-mode session stays in its stopped state until
                                 // the keyboard switches back (finishInstantSession).
                                 _uiState.value = if (instantSwitchBack) KeyboardUiState.Transcribing
@@ -622,6 +640,23 @@ class KeyboardViewModel(
                     detail = e.message,
                 )
             }
+        }
+    }
+
+    /**
+     * Rewrites the text the finished recording typed with the post-processing model, when it
+     * is enabled for the focused app. Keeps the text when the model declines, takes longer than
+     * [POST_PROCESS_TIMEOUT_MS], or the field changed meanwhile.
+     */
+    private suspend fun postProcessRecording() {
+        val host = postProcessor ?: return
+        val injector = textInjector ?: return
+        if (!host.appliesTo(injector.packageName)) return
+        val recording = injector.takeRecordingText() ?: return
+        _uiState.value = KeyboardUiState.PostProcessing
+        val polished = withTimeoutOrNull(POST_PROCESS_TIMEOUT_MS) { host.process(recording.text.trim()) } ?: return
+        if (textInjector !== injector || !injector.replaceRecordingText(recording, polished)) {
+            Log.d(TAG, "Field changed during post-processing - keeping the transcript")
         }
     }
 

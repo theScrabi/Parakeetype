@@ -215,4 +215,27 @@
     <string name="voice_input_error_permission">Parakeetype potrebuje prístup k mikrofónu.</string>
     <string name="voice_input_error_audio">Mikrofón sa nepodarilo otvoriť.</string>
     <string name="voice_input_error_generic">Rozpoznávanie reči zlyhalo.</string>
+    <string name="status_post_processing">Úprava textu…</string>
+    <string name="nav_title_postprocess">Následné spracovanie</string>
+    <string name="nav_title_postprocess_model">Model následného spracovania</string>
+    <string name="nav_title_postprocess_apps">Aplikácie</string>
+    <string name="home_postprocess_on">Následné spracovanie zapnuté</string>
+    <string name="home_postprocess_on_subtitle">Jazykový model upravuje diktovaný text vo vybraných aplikáciách.</string>
+    <string name="home_postprocess_off">Následné spracovanie (voliteľné)</string>
+    <string name="home_postprocess_off_subtitle">Nechajte jazykový model upraviť interpunkciu, gramatiku a čísla.</string>
+    <string name="pp_intro">Po každom diktovaní malý jazykový model v tomto telefóne opraví interpunkciu, veľké písmená, gramatiku a pravopis a zapíše čísla číslicami. Len vo vybraných aplikáciách, pre angličtinu, nemčinu, francúzštinu, španielčinu a taliančinu. Trvá to niekoľko sekúnd a potrebuje niekoľko GB pamäte.</string>
+    <string name="pp_enable">Používať následné spracovanie</string>
+    <string name="pp_enable_subtitle">Upravovať diktovaný text vo vybraných aplikáciách</string>
+    <string name="pp_section_setup">Nastavenie</string>
+    <string name="pp_model">Model</string>
+    <string name="pp_model_none">Nie je nainštalovaný žiadny model</string>
+    <string name="pp_apps">Aplikácie</string>
+    <string name="pp_apps_none">Nie sú vybrané žiadne aplikácie</string>
+    <string name="pp_apps_count">Vybrané aplikácie: %1$d</string>
+    <string name="pp_section_memory">Pamäť</string>
+    <string name="pp_keep_loaded">Ponechať model načítaný</string>
+    <string name="pp_keep_loaded_subtitle">Rýchlejšie, ale model naďalej zaberá pamäť. Vypnuté: uvoľní sa po minúte nečinnosti.</string>
+    <string name="pp_model_intro">Tento telefón má %1$s GB RAM. Odporúčané: %2$s. Stiahnite archív v prehliadači a potom ho importujte tu.</string>
+    <string name="pp_model_small_ram">Väčší model potrebuje aspoň 8 GB RAM.</string>
+    <string name="pp_apps_intro">Diktovanie do týchto aplikácií sa následne spracuje. Ostatné aplikácie dostanú nezmenený prepis.</string>
 </resources>

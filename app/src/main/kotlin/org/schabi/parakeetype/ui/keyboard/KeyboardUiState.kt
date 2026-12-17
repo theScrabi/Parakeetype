@@ -22,6 +22,13 @@ sealed class KeyboardUiState {
     object Transcribing : KeyboardUiState()
 
     /**
+     * The recording's text is typed and the post-processing language model is rewriting it
+     * (punctuation, grammar, numbers). The talk button stays active: a new recording cancels
+     * the rewrite and keeps the text as it is.
+     */
+    object PostProcessing : KeyboardUiState()
+
+    /**
      * The model detected audio but could not resolve a word (e.g. a short utterance whose
      * high-frequency fricatives were too weak). No text was committed; the UI shows a brief
      * "didn't catch that" cue. The talk button stays active so the user can retry.

@@ -15,6 +15,8 @@ object SpeechEngineFactory {
         ModelId.PARAKEET_ULTRA -> ParakeetEngine()
         ModelId.PARAKEET_LITHUANIAN -> ParakeetEngine()
         ModelId.VOXTRAL_MINI -> VoxtralEngine()
+        ModelId.QWEN3_1_7B, ModelId.QWEN2_5_0_5B ->
+            throw IllegalArgumentException("$modelId is a post-processing model, not a speech model")
     }
 }
 

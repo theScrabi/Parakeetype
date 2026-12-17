@@ -215,4 +215,27 @@
     <string name="voice_input_error_permission">Parakeetype potrebuje dostop do mikrofona.</string>
     <string name="voice_input_error_audio">Mikrofona ni bilo mogoče odpreti.</string>
     <string name="voice_input_error_generic">Prepoznavanje govora ni uspelo.</string>
+    <string name="status_post_processing">Izboljševanje besedila…</string>
+    <string name="nav_title_postprocess">Naknadna obdelava</string>
+    <string name="nav_title_postprocess_model">Model za naknadno obdelavo</string>
+    <string name="nav_title_postprocess_apps">Aplikacije</string>
+    <string name="home_postprocess_on">Naknadna obdelava vklopljena</string>
+    <string name="home_postprocess_on_subtitle">Jezikovni model izboljša narekovano besedilo v izbranih aplikacijah.</string>
+    <string name="home_postprocess_off">Naknadna obdelava (izbirno)</string>
+    <string name="home_postprocess_off_subtitle">Naj jezikovni model izboljša ločila, slovnico in številke.</string>
+    <string name="pp_intro">Po vsakem nareku majhen jezikovni model v tem telefonu popravi ločila, velike začetnice, slovnico in črkovanje ter zapiše števila s številkami. Samo v izbranih aplikacijah, za angleščino, nemščino, francoščino, španščino in italijanščino. To traja nekaj sekund in zahteva več GB pomnilnika.</string>
+    <string name="pp_enable">Uporabi naknadno obdelavo</string>
+    <string name="pp_enable_subtitle">Izboljšaj narekovano besedilo v izbranih aplikacijah</string>
+    <string name="pp_section_setup">Nastavitev</string>
+    <string name="pp_model">Model</string>
+    <string name="pp_model_none">Noben model ni nameščen</string>
+    <string name="pp_apps">Aplikacije</string>
+    <string name="pp_apps_none">Nobena aplikacija ni izbrana</string>
+    <string name="pp_apps_count">Izbrane aplikacije: %1$d</string>
+    <string name="pp_section_memory">Pomnilnik</string>
+    <string name="pp_keep_loaded">Ohrani model naložen</string>
+    <string name="pp_keep_loaded_subtitle">Hitreje, a model še naprej zaseda pomnilnik. Izklopljeno: odstrani se po minuti neuporabe.</string>
+    <string name="pp_model_intro">Ta telefon ima %1$s GB RAM-a. Priporočeno: %2$s. Arhiv prenesite v brskalniku in ga nato uvozite tukaj.</string>
+    <string name="pp_model_small_ram">Večji model zahteva vsaj 8 GB RAM-a.</string>
+    <string name="pp_apps_intro">Narek v teh aplikacijah gre skozi naknadno obdelavo. Druge aplikacije prejmejo nespremenjen prepis.</string>
 </resources>

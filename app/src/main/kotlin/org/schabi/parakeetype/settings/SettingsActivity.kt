@@ -39,6 +39,9 @@ import org.schabi.parakeetype.settings.screens.HomeScreen
 import org.schabi.parakeetype.settings.screens.InputPreferencesScreen
 import org.schabi.parakeetype.settings.screens.MicCalibrationScreen
 import org.schabi.parakeetype.settings.screens.ModelScreen
+import org.schabi.parakeetype.settings.screens.PostProcessAppsScreen
+import org.schabi.parakeetype.settings.screens.PostProcessModelScreen
+import org.schabi.parakeetype.settings.screens.PostProcessScreen
 import org.schabi.parakeetype.settings.screens.ReplacementsMenu
 import org.schabi.parakeetype.settings.screens.ReplacementsScreen
 import org.schabi.parakeetype.settings.screens.SpeechPreferencesScreen
@@ -77,6 +80,9 @@ object SettingsRoutes {
     const val PREF_TOOLS = "pref_tools"
     const val REPLACEMENTS = "replacements"
     const val CALIBRATION = "calibration"
+    const val POSTPROCESS = "postprocess"
+    const val POSTPROCESS_MODEL = "postprocess_model"
+    const val POSTPROCESS_APPS = "postprocess_apps"
 }
 
 private const val SCREEN_FADE_MS = 300
@@ -95,6 +101,9 @@ private fun SettingsNavHost(navController: NavHostController) {
         SettingsRoutes.PREF_TOOLS -> stringResource(R.string.nav_title_tools)
         SettingsRoutes.REPLACEMENTS -> stringResource(R.string.nav_title_replacements)
         SettingsRoutes.CALIBRATION -> stringResource(R.string.pref_mic_calibrate)
+        SettingsRoutes.POSTPROCESS -> stringResource(R.string.nav_title_postprocess)
+        SettingsRoutes.POSTPROCESS_MODEL -> stringResource(R.string.nav_title_postprocess_model)
+        SettingsRoutes.POSTPROCESS_APPS -> stringResource(R.string.nav_title_postprocess_apps)
         else -> stringResource(R.string.app_name)
     }
 
@@ -164,6 +173,7 @@ private fun SettingsNavHost(navController: NavHostController) {
                     onNavigateToSpeech = { navController.navigate(SettingsRoutes.PREF_SPEECH) },
                     onNavigateToTools = { navController.navigate(SettingsRoutes.PREF_TOOLS) },
                     onNavigateToReplacements = { navController.navigate(SettingsRoutes.REPLACEMENTS) },
+                    onNavigateToPostProcess = { navController.navigate(SettingsRoutes.POSTPROCESS) },
                 )
             }
             composable(
@@ -190,6 +200,18 @@ private fun SettingsNavHost(navController: NavHostController) {
             }
             composable(route = SettingsRoutes.CALIBRATION) {
                 MicCalibrationScreen()
+            }
+            composable(route = SettingsRoutes.POSTPROCESS) {
+                PostProcessScreen(
+                    onNavigateToModel = { navController.navigate(SettingsRoutes.POSTPROCESS_MODEL) },
+                    onNavigateToApps = { navController.navigate(SettingsRoutes.POSTPROCESS_APPS) },
+                )
+            }
+            composable(route = SettingsRoutes.POSTPROCESS_MODEL) {
+                PostProcessModelScreen()
+            }
+            composable(route = SettingsRoutes.POSTPROCESS_APPS) {
+                PostProcessAppsScreen()
             }
         }
     }

@@ -77,6 +77,7 @@ fun StatusIndicator(
             is KeyboardUiState.Listening -> Unit
             is KeyboardUiState.Processing -> Unit
             is KeyboardUiState.Transcribing -> TranscribingIndicator()
+            is KeyboardUiState.PostProcessing -> PostProcessingIndicator()
             is KeyboardUiState.Error -> {
                 val isTransient = state.reason in setOf(
                     KeyboardUiState.ErrorReason.TranscriptionFailed,
@@ -142,6 +143,17 @@ private fun IdleIndicator(diagnostics: PipelineDiagnostics = PipelineDiagnostics
 private fun TranscribingIndicator() {
     Text(
         text = stringResource(R.string.status_transcribing),
+        style = MaterialTheme.typography.bodyLarge,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        maxLines = 1,
+    )
+}
+
+/** Shown while the post-processing language model rewrites the typed text. */
+@Composable
+private fun PostProcessingIndicator() {
+    Text(
+        text = stringResource(R.string.status_post_processing),
         style = MaterialTheme.typography.bodyLarge,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
         maxLines = 1,

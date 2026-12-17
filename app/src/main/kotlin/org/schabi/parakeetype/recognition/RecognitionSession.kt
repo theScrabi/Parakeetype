@@ -16,6 +16,7 @@ import kotlinx.coroutines.flow.consumeAsFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
 import org.schabi.parakeetype.audio.AudioCaptureManager
 import org.schabi.parakeetype.audio.AudioChunk
 import org.schabi.parakeetype.audio.ClientAudioReader
@@ -44,6 +45,9 @@ private const val LEVEL_REPORT_INTERVAL_CHUNKS = 3
  * waits in the client's file instead of in memory while the model loads or decodes.
  */
 private const val CLIENT_AUDIO_QUEUE_CHUNKS = 128
+
+/** Longest wait for the post-processing model before the unchanged result is delivered. */
+private const val POST_PROCESS_TIMEOUT_MS = 30_000L
 
 /** The [RecognizerIntent] extras a [RecognitionSession] honours. */
 data class RecognitionOptions(
@@ -131,6 +135,8 @@ data class RecognitionOptions(
  * @param clientAudio The client's audio, or `null` to record the microphone.
  * @param languageDetector Guesses the spoken language from the transcript for
  *   [RecognitionOptions.languageDetection].
+ * @param clientPackage The app the result is for; with LLM post-processing enabled for it, a
+ *   non-segmented session's result is polished by the post-processing model.
  * @param scope Scope on the main dispatcher; every [listener] callback runs on it.
  */
 class RecognitionSession(
@@ -141,6 +147,7 @@ class RecognitionSession(
     private val scope: CoroutineScope,
     private val clientAudio: ClientAudioReader? = null,
     private val languageDetector: LanguageDetector? = null,
+    private val clientPackage: String? = null,
 ) {
 
     /**
@@ -331,6 +338,8 @@ class RecognitionSession(
         val repository = when (result) {
             is InferenceConnection.Result.Ready -> {
                 if (modelLoading && !finished) listener.onModelLoading(false)
+                // Load the post-processing model while the user speaks (if enabled for the client).
+                if (!options.segmented && !options.words) inference.postProcessor()?.warmUp(clientPackage)
                 result.repository
             }
             is InferenceConnection.Result.Unavailable -> {
@@ -387,8 +396,19 @@ class RecognitionSession(
         } else {
             val text = transcript.text
             if (text.isBlank()) listener.onError(SpeechRecognizer.ERROR_NO_MATCH)
-            else listener.onResult(text, transcript.confidence, words)
+            else listener.onResult(postProcess(text) ?: text, transcript.confidence, words)
         }
+    }
+
+    /**
+     * [text] polished by the post-processing model when it is enabled for [clientPackage], else
+     * `null`. Not with word timings: they time the words of the unchanged text.
+     */
+    private suspend fun postProcess(text: String): String? {
+        if (options.words) return null
+        val host = inference.postProcessor() ?: return null
+        if (!host.appliesTo(clientPackage)) return null
+        return withTimeoutOrNull(POST_PROCESS_TIMEOUT_MS) { host.process(text) }
     }
 
     /**

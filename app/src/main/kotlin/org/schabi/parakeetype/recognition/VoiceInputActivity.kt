@@ -168,6 +168,8 @@ class VoiceInputActivity : ComponentActivity() {
             options = RecognitionOptions.from(intent).copy(partialResults = false, segmented = false),
             listener = SessionListener(),
             scope = lifecycleScope,
+            // Set when the app started the sheet for a result, as RecognizerIntent requires.
+            clientPackage = callingActivity?.packageName ?: callingPackage,
         ).also { it.start() }
     }
 

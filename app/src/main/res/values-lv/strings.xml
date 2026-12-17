@@ -215,4 +215,27 @@
     <string name="voice_input_error_permission">Lietotnei Parakeetype ir nepieciešama piekļuve mikrofonam.</string>
     <string name="voice_input_error_audio">Mikrofonu neizdevās atvērt.</string>
     <string name="voice_input_error_generic">Runas atpazīšana neizdevās.</string>
+    <string name="status_post_processing">Teksta uzlabošana…</string>
+    <string name="nav_title_postprocess">Pēcapstrāde</string>
+    <string name="nav_title_postprocess_model">Pēcapstrādes modelis</string>
+    <string name="nav_title_postprocess_apps">Lietotnes</string>
+    <string name="home_postprocess_on">Pēcapstrāde ieslēgta</string>
+    <string name="home_postprocess_on_subtitle">Valodas modelis uzlabo diktēto tekstu atlasītajās lietotnēs.</string>
+    <string name="home_postprocess_off">Pēcapstrāde (neobligāta)</string>
+    <string name="home_postprocess_off_subtitle">Ļaut valodas modelim uzlabot pieturzīmes, gramatiku un skaitļus.</string>
+    <string name="pp_intro">Pēc katras diktēšanas neliels valodas modelis šajā tālrunī izlabo pieturzīmes, lielos burtus, gramatiku un pareizrakstību un raksta skaitļus ar cipariem. Tikai atlasītajās lietotnēs, angļu, vācu, franču, spāņu un itāļu valodā. Tas aizņem dažas sekundes un prasa vairākus GB atmiņas.</string>
+    <string name="pp_enable">Izmantot pēcapstrādi</string>
+    <string name="pp_enable_subtitle">Uzlabot diktēto tekstu atlasītajās lietotnēs</string>
+    <string name="pp_section_setup">Iestatīšana</string>
+    <string name="pp_model">Modelis</string>
+    <string name="pp_model_none">Nav instalēts neviens modelis</string>
+    <string name="pp_apps">Lietotnes</string>
+    <string name="pp_apps_none">Nav atlasīta neviena lietotne</string>
+    <string name="pp_apps_count">Atlasītās lietotnes: %1$d</string>
+    <string name="pp_section_memory">Atmiņa</string>
+    <string name="pp_keep_loaded">Paturēt modeli ielādētu</string>
+    <string name="pp_keep_loaded_subtitle">Ātrāk, bet modelis turpina aizņemt atmiņu. Izslēgts: tiek izlādēts pēc minūtes bez lietošanas.</string>
+    <string name="pp_model_intro">Šim tālrunim ir %1$s GB RAM. Ieteicams: %2$s. Lejupielādējiet arhīvu pārlūkā un pēc tam importējiet to šeit.</string>
+    <string name="pp_model_small_ram">Lielākajam modelim nepieciešami vismaz 8 GB RAM.</string>
+    <string name="pp_apps_intro">Diktētais teksts šajās lietotnēs tiek pēcapstrādāts. Citas lietotnes saņem nemainītu atšifrējumu.</string>
 </resources>

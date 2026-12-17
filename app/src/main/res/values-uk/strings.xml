@@ -215,4 +215,27 @@
     <string name="voice_input_error_permission">Застосунку Parakeetype потрібен доступ до мікрофона.</string>
     <string name="voice_input_error_audio">Не вдалося відкрити мікрофон.</string>
     <string name="voice_input_error_generic">Помилка розпізнавання мовлення.</string>
+    <string name="status_post_processing">Обробка тексту…</string>
+    <string name="nav_title_postprocess">Постобробка</string>
+    <string name="nav_title_postprocess_model">Модель постобробки</string>
+    <string name="nav_title_postprocess_apps">Застосунки</string>
+    <string name="home_postprocess_on">Постобробку ввімкнено</string>
+    <string name="home_postprocess_on_subtitle">Мовна модель покращує надиктований текст у вибраних застосунках.</string>
+    <string name="home_postprocess_off">Постобробка (необов\'язково)</string>
+    <string name="home_postprocess_off_subtitle">Нехай мовна модель виправляє пунктуацію, граматику й числа.</string>
+    <string name="pp_intro">Після кожного диктування невелика мовна модель на цьому телефоні виправляє пунктуацію, регістр літер, граматику й орфографію та записує числа цифрами. Лише у вибраних застосунках, для англійської, німецької, французької, іспанської та італійської. Це триває кілька секунд і потребує кількох ГБ пам\'яті.</string>
+    <string name="pp_enable">Використовувати постобробку</string>
+    <string name="pp_enable_subtitle">Покращувати надиктований текст у вибраних застосунках</string>
+    <string name="pp_section_setup">Налаштування</string>
+    <string name="pp_model">Модель</string>
+    <string name="pp_model_none">Модель не встановлено</string>
+    <string name="pp_apps">Застосунки</string>
+    <string name="pp_apps_none">Застосунки не вибрано</string>
+    <string name="pp_apps_count">Вибрано застосунків: %1$d</string>
+    <string name="pp_section_memory">Пам\'ять</string>
+    <string name="pp_keep_loaded">Тримати модель завантаженою</string>
+    <string name="pp_keep_loaded_subtitle">Швидше, але модель і далі займає пам\'ять. Вимк.: вивантажується після хвилини простою.</string>
+    <string name="pp_model_intro">Цей телефон має %1$s ГБ ОЗП. Рекомендовано: %2$s. Завантажте архів у браузері, а потім імпортуйте його тут.</string>
+    <string name="pp_model_small_ram">Більшій моделі потрібно 8 ГБ ОЗП або більше.</string>
+    <string name="pp_apps_intro">Диктування в цих застосунках проходить постобробку. Інші застосунки отримують вихідну розшифровку.</string>
 </resources>

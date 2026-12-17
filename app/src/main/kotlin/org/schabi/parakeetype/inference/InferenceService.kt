@@ -18,6 +18,7 @@ import androidx.core.content.ContextCompat
 import androidx.lifecycle.LifecycleService
 import androidx.lifecycle.lifecycleScope
 import org.schabi.parakeetype.R
+import org.schabi.parakeetype.postprocess.PostProcessorHost
 import org.schabi.parakeetype.settings.model.ModelId
 import org.schabi.parakeetype.settings.model.ModelRegistry
 import org.schabi.parakeetype.settings.model.ModelStorageManager
@@ -28,6 +29,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
@@ -61,6 +63,9 @@ private const val NOTIFICATION_ID = 1001
  *  - Cleanly close the engine on [onDestroy]
  */
 class InferenceService : LifecycleService() {
+
+    /** The optional LLM post-processing model, shared by all bound clients. Created in [onCreate]. */
+    private lateinit var postProcessor: PostProcessorHost
 
     /** Currently active grammar corrector. Tied to the service lifecycle. */
     private val grammarCorrector: GrammarCorrector = NoOpGrammarCorrector
@@ -120,6 +125,9 @@ class InferenceService : LifecycleService() {
         fun getRepository(): InferenceRepository? = currentRepository
         fun getEngineState(): StateFlow<EngineState> = engineState
 
+        /** The LLM post-processing host (whether it applies is decided per target app). */
+        fun getPostProcessor(): PostProcessorHost = postProcessor
+
         /**
          * Reload the previously-selected model if it was closed under memory pressure.
          *
@@ -163,6 +171,7 @@ class InferenceService : LifecycleService() {
         super.onCreate()
 
         createNotificationChannel()
+        postProcessor = PostProcessorHost(applicationContext, lifecycleScope)
         try {
             ServiceCompat.startForeground(
                 this,
@@ -224,6 +233,18 @@ class InferenceService : LifecycleService() {
                     stopSelf()
                 }
             }
+        }
+
+        // Kept-loaded post-processing model: load it with the service (and again when its
+        // settings change) instead of on the first dictation.
+        lifecycleScope.launch {
+            val prefs = AppPreferences(applicationContext)
+            combine(
+                prefs.llmPostprocessEnabled, prefs.keepLlmPostprocessLoaded,
+                prefs.llmPostprocessApps, prefs.llmPostprocessModel,
+            ) { enabled, keep, apps, model -> if (enabled && keep && apps.isNotEmpty()) model ?: "" else null }
+                .distinctUntilChanged()
+                .collect { if (it != null) postProcessor.onModelsChanged() }
         }
 
         // Keep the model warm across keyboard hide/show and brief app
@@ -342,6 +363,8 @@ class InferenceService : LifecycleService() {
      * unloaded). Serialized with [reloadForModel] via [engineLoadMutex].
      */
     private fun unloadDueToMemoryPressure(level: Int) {
+        // The post-processing model is the bigger one and the less important: always release it.
+        postProcessor.unload()
         if (currentEngine == null || _engineState.value != EngineState.Ready) return
         Log.w(TAG, "Memory pressure (level=$level) - cooperatively closing engine to free RAM")
         lifecycleScope.launch(Dispatchers.Default) {
@@ -365,6 +388,7 @@ class InferenceService : LifecycleService() {
         memoryCallback?.let { applicationContext.unregisterComponentCallbacks(it) }
         memoryCallback = null
         super.onDestroy()
+        postProcessor.close()
         currentEngine?.close()
         currentEngine = null
         currentRepository = null
@@ -491,6 +515,8 @@ class InferenceService : LifecycleService() {
     private fun onModelDirectoryChanged() {
         lifecycleScope.launch(Dispatchers.Default) {
             val context = applicationContext
+            // A post-processing model was imported or deleted (no-op for speech-model changes).
+            postProcessor.onModelsChanged()
             val selectedModelId = AppPreferences(context).selectedModelId.first()
             val isReady = ModelStorageManager.isModelReady(context, selectedModelId)
             val currentState = _engineState.value

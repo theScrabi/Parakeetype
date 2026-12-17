@@ -75,6 +75,15 @@ private const val FIELD_SCAN_CHARS = 800
 private const val TRIM_COMPOSING_DROP_TAIL = 2
 
 /**
+ * [TextInjector.takeRecordingText] only tracks recordings in fields with less text than this
+ * before the cursor (read in one [InputConnection.getTextBeforeCursor] call).
+ */
+private const val RECORDING_PREFIX_LIMIT = 10_000
+
+/** Longest recording text [TextInjector.takeRecordingText] reads back. */
+private const val RECORDING_MAX_CHARS = 4_000
+
+/**
  * Thin wrapper around [InputConnection] that writes transcribed text into the focused
  * text field, handling the composing-text lifecycle correctly.
  *
@@ -198,6 +207,75 @@ class TextInjector(
     var alignmentRecoveryCount: Int = 0
         private set
 
+    /** The package name of the app that owns the focused editor, if the editor reports it. */
+    val packageName: String? get() = editorInfo.packageName
+
+    /**
+     * Text before the cursor just before the current *recording* (one or more sessions until a
+     * final [commitFinal] that the caller follows with [takeRecordingText]) wrote its first text;
+     * `null` while no recording is tracked. Used to read back and rewrite the recording's text
+     * (LLM post-processing).
+     */
+    private var recordingPrefix: String? = null
+
+    /** The current recording's prefix was too long to track (or unreadable). */
+    private var recordingUntracked: Boolean = false
+
+    /** Starts a new recording: forgets the previous one's prefix. */
+    fun resetRecording() {
+        recordingPrefix = null
+        recordingUntracked = false
+    }
+
+    /** What a finished recording added to the field: [text] directly after [prefix]. */
+    data class RecordingText(val prefix: String, val text: String)
+
+    private fun markRecordingStart() {
+        if (recordingPrefix != null || recordingUntracked) return
+        val prefix = inputConnection.getTextBeforeCursor(RECORDING_PREFIX_LIMIT, 0)?.toString()
+        if (prefix == null || prefix.length >= RECORDING_PREFIX_LIMIT) recordingUntracked = true
+        else recordingPrefix = prefix
+    }
+
+    /**
+     * Ends the tracked recording and returns the text it added before the cursor (including a
+     * separator space it inserted), or `null` when that is unknown: nothing tracked, the field
+     * changed before the recording's text, or the field is too long. Call after the recording's
+     * last [commitFinal].
+     */
+    fun takeRecordingText(): RecordingText? {
+        val prefix = recordingPrefix
+        val untracked = recordingUntracked
+        recordingPrefix = null
+        recordingUntracked = false
+        if (prefix == null || untracked) return null
+        val now = inputConnection.getTextBeforeCursor(prefix.length + RECORDING_MAX_CHARS, 0)?.toString() ?: return null
+        if (!now.startsWith(prefix) || now.length >= prefix.length + RECORDING_MAX_CHARS) return null
+        val text = now.substring(prefix.length)
+        return if (text.isBlank()) null else RecordingText(prefix, text)
+    }
+
+    /**
+     * Replaces [recording]'s text with [replacement] (keeping its leading / trailing whitespace)
+     * if the field still ends exactly with it at the cursor — `false` (and nothing changed) when
+     * the user typed, moved the cursor or selected text since.
+     */
+    fun replaceRecordingText(recording: RecordingText, replacement: String): Boolean {
+        val expected = recording.prefix + recording.text
+        val now = inputConnection.getTextBeforeCursor(expected.length + 1, 0)?.toString() ?: return false
+        if (now != expected || hasActiveSelection()) return false
+        val lead = recording.text.takeWhile { it.isWhitespace() }
+        val trail = recording.text.takeLastWhile { it.isWhitespace() }
+        inputConnection.beginBatchEdit()
+        try {
+            inputConnection.deleteSurroundingText(recording.text.length, 0)
+            inputConnection.commitText(lead + replacement.trim() + trail, 1)
+        } finally {
+            inputConnection.endBatchEdit()
+        }
+        return true
+    }
+
     /**
      * Applies [displayCleanFn] to a word list joined by spaces.
      * Use this at every [InputConnection.commitText] and [InputConnection.setComposingText]
@@ -228,6 +306,7 @@ class TextInjector(
      */
     private fun ensureSessionSeparator() {
         if (sessionStarted || !supportsComposing) return
+        markRecordingStart()
         sessionStarted = true
         val preceding = inputConnection.getTextBeforeCursor(1, 0)
         if (!preceding.isNullOrEmpty() && !preceding.last().isWhitespace()) {
@@ -626,6 +705,7 @@ class TextInjector(
             remaining.isNotEmpty() -> {
                 val remainingText = displayClean(remaining, isSentenceStartAfter(savedCommitted))
                 if (!wasSessionStarted && remainingText.isNotEmpty() && supportsComposing) {
+                    markRecordingStart()
                     // No partials were shown; inject the separator here if needed.
                     val preceding = inputConnection.getTextBeforeCursor(1, 0)
                     val prefix = if (!preceding.isNullOrEmpty() && !preceding.last().isWhitespace()) " " else ""
@@ -924,6 +1004,8 @@ class TextInjector(
         composingIsSentenceStart = false
         sessionStarted = false
         alignmentRecoveryCount = 0
+        recordingPrefix = null
+        recordingUntracked = false
         inputConnection.finishComposingText()
     }
 

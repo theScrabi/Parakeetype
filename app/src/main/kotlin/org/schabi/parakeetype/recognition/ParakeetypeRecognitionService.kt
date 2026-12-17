@@ -118,6 +118,7 @@ class ParakeetypeRecognitionService : RecognitionService() {
             scope = scope,
             clientAudio = clientAudio,
             languageDetector = TextClassifierLanguageDetector(this),
+            clientPackage = listener.callingAttributionSource.packageName,
         ).also { it.start() }
     }
 

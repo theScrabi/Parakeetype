@@ -215,4 +215,27 @@
     <string name="voice_input_error_permission">Το Parakeetype χρειάζεται πρόσβαση στο μικρόφωνο.</string>
     <string name="voice_input_error_audio">Δεν ήταν δυνατό το άνοιγμα του μικροφώνου.</string>
     <string name="voice_input_error_generic">Η αναγνώριση ομιλίας απέτυχε.</string>
+    <string name="status_post_processing">Βελτίωση κειμένου…</string>
+    <string name="nav_title_postprocess">Μεταεπεξεργασία</string>
+    <string name="nav_title_postprocess_model">Μοντέλο μεταεπεξεργασίας</string>
+    <string name="nav_title_postprocess_apps">Εφαρμογές</string>
+    <string name="home_postprocess_on">Μεταεπεξεργασία ενεργή</string>
+    <string name="home_postprocess_on_subtitle">Ένα γλωσσικό μοντέλο βελτιώνει το υπαγορευμένο κείμενο στις επιλεγμένες εφαρμογές.</string>
+    <string name="home_postprocess_off">Μεταεπεξεργασία (προαιρετική)</string>
+    <string name="home_postprocess_off_subtitle">Αφήστε ένα γλωσσικό μοντέλο να βελτιώσει στίξη, γραμματική και αριθμούς.</string>
+    <string name="pp_intro">Μετά από κάθε υπαγόρευση, ένα μικρό γλωσσικό μοντέλο σε αυτό το τηλέφωνο διορθώνει στίξη, κεφαλαία, γραμματική και ορθογραφία και γράφει τους αριθμούς με ψηφία. Μόνο στις επιλεγμένες εφαρμογές, για αγγλικά, γερμανικά, γαλλικά, ισπανικά και ιταλικά. Χρειάζεται λίγα δευτερόλεπτα και αρκετά GB μνήμης.</string>
+    <string name="pp_enable">Χρήση μεταεπεξεργασίας</string>
+    <string name="pp_enable_subtitle">Βελτίωση υπαγορευμένου κειμένου στις επιλεγμένες εφαρμογές</string>
+    <string name="pp_section_setup">Ρύθμιση</string>
+    <string name="pp_model">Μοντέλο</string>
+    <string name="pp_model_none">Δεν έχει εγκατασταθεί μοντέλο</string>
+    <string name="pp_apps">Εφαρμογές</string>
+    <string name="pp_apps_none">Δεν επιλέχθηκαν εφαρμογές</string>
+    <string name="pp_apps_count">Επιλεγμένες εφαρμογές: %1$d</string>
+    <string name="pp_section_memory">Μνήμη</string>
+    <string name="pp_keep_loaded">Διατήρηση φορτωμένου μοντέλου</string>
+    <string name="pp_keep_loaded_subtitle">Ταχύτερο, αλλά το μοντέλο συνεχίζει να καταλαμβάνει μνήμη. Ανενεργό: αποφορτώνεται μετά από ένα λεπτό αδράνειας.</string>
+    <string name="pp_model_intro">Αυτό το τηλέφωνο έχει %1$s GB RAM. Προτείνεται: %2$s. Κατεβάστε το αρχείο στο πρόγραμμα περιήγησης και εισαγάγετέ το εδώ.</string>
+    <string name="pp_model_small_ram">Το μεγαλύτερο μοντέλο χρειάζεται τουλάχιστον 8 GB RAM.</string>
+    <string name="pp_apps_intro">Οι υπαγορεύσεις σε αυτές τις εφαρμογές υφίστανται μεταεπεξεργασία. Οι άλλες εφαρμογές λαμβάνουν την αρχική απομαγνητοφώνηση.</string>
 </resources>

@@ -112,12 +112,15 @@ class ParakeetypeInputMethodService :
         engineStateCollector = null
         inferenceBinder = null
         keyboardViewModel.setInferenceRepository(null)
+        keyboardViewModel.setPostProcessor(null)
     }
 
     private val inferenceServiceConnection: ServiceConnection = object : ServiceConnection {
         override fun onServiceConnected(name: ComponentName, binder: IBinder) {
             val b = binder as InferenceService.InferenceBinder
             inferenceBinder = b
+            keyboardViewModel.setPostProcessor(b.getPostProcessor())
+            currentInputEditorInfo?.packageName?.let { b.getPostProcessor().warmUp(it) }
 
             // Replace any previous collector (e.g. left over from a rebind after
             // onServiceDisconnected) so only one collector ever drives the VM.
@@ -463,6 +466,8 @@ class ParakeetypeInputMethodService :
 
     override fun onStartInputView(editorInfo: EditorInfo?, restarting: Boolean) {
         super.onStartInputView(editorInfo, restarting)
+        // Load the post-processing model while the user starts dictating (whitelisted apps only).
+        editorInfo?.packageName?.let { inferenceBinder?.getPostProcessor()?.warmUp(it) }
         if (firstInputView) {
             firstInputView = false
             if (SystemClock.elapsedRealtime() - createdAtMs < INSTANT_SWITCH_WINDOW_MS) {

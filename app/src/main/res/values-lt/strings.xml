@@ -215,4 +215,27 @@
     <string name="voice_input_error_permission">Programai Parakeetype reikia prieigos prie mikrofono.</string>
     <string name="voice_input_error_audio">Nepavyko atidaryti mikrofono.</string>
     <string name="voice_input_error_generic">Kalbos atpažinti nepavyko.</string>
+    <string name="status_post_processing">Tekstas tobulinamas…</string>
+    <string name="nav_title_postprocess">Papildomas apdorojimas</string>
+    <string name="nav_title_postprocess_model">Papildomo apdorojimo modelis</string>
+    <string name="nav_title_postprocess_apps">Programos</string>
+    <string name="home_postprocess_on">Papildomas apdorojimas įjungtas</string>
+    <string name="home_postprocess_on_subtitle">Kalbos modelis tobulina padiktuotą tekstą pasirinktose programose.</string>
+    <string name="home_postprocess_off">Papildomas apdorojimas (nebūtinas)</string>
+    <string name="home_postprocess_off_subtitle">Leisti kalbos modeliui tobulinti skyrybą, gramatiką ir skaičius.</string>
+    <string name="pp_intro">Po kiekvieno diktavimo nedidelis kalbos modelis šiame telefone ištaiso skyrybą, didžiąsias raides, gramatiką ir rašybą ir rašo skaičius skaitmenimis. Tik pasirinktose programose, anglų, vokiečių, prancūzų, ispanų ir italų kalbomis. Tai užtrunka kelias sekundes ir reikalauja kelių GB atminties.</string>
+    <string name="pp_enable">Naudoti papildomą apdorojimą</string>
+    <string name="pp_enable_subtitle">Tobulinti padiktuotą tekstą pasirinktose programose</string>
+    <string name="pp_section_setup">Sąranka</string>
+    <string name="pp_model">Modelis</string>
+    <string name="pp_model_none">Neįdiegtas joks modelis</string>
+    <string name="pp_apps">Programos</string>
+    <string name="pp_apps_none">Nepasirinkta jokių programų</string>
+    <string name="pp_apps_count">Pasirinktos programos: %1$d</string>
+    <string name="pp_section_memory">Atmintis</string>
+    <string name="pp_keep_loaded">Laikyti modelį įkeltą</string>
+    <string name="pp_keep_loaded_subtitle">Greičiau, bet modelis toliau užima atmintį. Išjungta: iškeliamas po minutės nenaudojimo.</string>
+    <string name="pp_model_intro">Šis telefonas turi %1$s GB RAM. Rekomenduojama: %2$s. Atsisiųskite archyvą naršyklėje ir importuokite jį čia.</string>
+    <string name="pp_model_small_ram">Didesniam modeliui reikia bent 8 GB RAM.</string>
+    <string name="pp_apps_intro">Į šias programas padiktuotas tekstas papildomai apdorojamas. Kitos programos gauna nepakeistą transkripciją.</string>
 </resources>

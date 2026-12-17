@@ -215,4 +215,27 @@
     <string name="voice_input_error_permission">Parakeetype се нуждае от достъп до микрофона.</string>
     <string name="voice_input_error_audio">Микрофонът не можа да бъде отворен.</string>
     <string name="voice_input_error_generic">Разпознаването на говор не бе успешно.</string>
+    <string name="status_post_processing">Обработка на текста…</string>
+    <string name="nav_title_postprocess">Последваща обработка</string>
+    <string name="nav_title_postprocess_model">Модел за последваща обработка</string>
+    <string name="nav_title_postprocess_apps">Приложения</string>
+    <string name="home_postprocess_on">Последващата обработка е включена</string>
+    <string name="home_postprocess_on_subtitle">Езиков модел подобрява диктувания текст в избраните приложения.</string>
+    <string name="home_postprocess_off">Последваща обработка (по избор)</string>
+    <string name="home_postprocess_off_subtitle">Езиков модел да подобрява пунктуацията, граматиката и числата.</string>
+    <string name="pp_intro">След всяко диктуване малък езиков модел на този телефон поправя пунктуацията, главните букви, граматиката и правописа и изписва числата с цифри. Само в избраните приложения, за английски, немски, френски, испански и италиански. Отнема няколко секунди и изисква няколко ГБ памет.</string>
+    <string name="pp_enable">Използване на последваща обработка</string>
+    <string name="pp_enable_subtitle">Подобряване на диктувания текст в избраните приложения</string>
+    <string name="pp_section_setup">Настройка</string>
+    <string name="pp_model">Модел</string>
+    <string name="pp_model_none">Няма инсталиран модел</string>
+    <string name="pp_apps">Приложения</string>
+    <string name="pp_apps_none">Няма избрани приложения</string>
+    <string name="pp_apps_count">Избрани приложения: %1$d</string>
+    <string name="pp_section_memory">Памет</string>
+    <string name="pp_keep_loaded">Моделът да остава зареден</string>
+    <string name="pp_keep_loaded_subtitle">По-бързо, но моделът продължава да заема памет. Изкл.: освобождава се след минута без използване.</string>
+    <string name="pp_model_intro">Този телефон има %1$s ГБ RAM. Препоръчва се: %2$s. Изтеглете архива в браузъра и след това го импортирайте тук.</string>
+    <string name="pp_model_small_ram">По-големият модел изисква поне 8 ГБ RAM.</string>
+    <string name="pp_apps_intro">Диктуването в тези приложения минава през последваща обработка. Другите приложения получават необработения текст.</string>
 </resources>

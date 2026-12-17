@@ -215,4 +215,27 @@
     <string name="voice_input_error_permission">Parakeetype behöver åtkomst till mikrofonen.</string>
     <string name="voice_input_error_audio">Det gick inte att öppna mikrofonen.</string>
     <string name="voice_input_error_generic">Taligenkänningen misslyckades.</string>
+    <string name="status_post_processing">Putsar texten…</string>
+    <string name="nav_title_postprocess">Efterbearbetning</string>
+    <string name="nav_title_postprocess_model">Modell för efterbearbetning</string>
+    <string name="nav_title_postprocess_apps">Appar</string>
+    <string name="home_postprocess_on">Efterbearbetning på</string>
+    <string name="home_postprocess_on_subtitle">En språkmodell putsar dikterad text i de valda apparna.</string>
+    <string name="home_postprocess_off">Efterbearbetning (valfri)</string>
+    <string name="home_postprocess_off_subtitle">Låt en språkmodell putsa skiljetecken, grammatik och tal.</string>
+    <string name="pp_intro">Efter varje diktering rättar en liten språkmodell på den här telefonen skiljetecken, versaler, grammatik och stavning och skriver tal med siffror. Bara i de valda apparna, på engelska, tyska, franska, spanska och italienska. Det tar några sekunder och kräver flera GB minne.</string>
+    <string name="pp_enable">Använd efterbearbetning</string>
+    <string name="pp_enable_subtitle">Putsa dikterad text i de valda apparna</string>
+    <string name="pp_section_setup">Konfiguration</string>
+    <string name="pp_model">Modell</string>
+    <string name="pp_model_none">Ingen modell installerad</string>
+    <string name="pp_apps">Appar</string>
+    <string name="pp_apps_none">Inga appar valda</string>
+    <string name="pp_apps_count">Valda appar: %1$d</string>
+    <string name="pp_section_memory">Minne</string>
+    <string name="pp_keep_loaded">Håll modellen inläst</string>
+    <string name="pp_keep_loaded_subtitle">Snabbare, men modellen fortsätter att använda minne. Av: tas bort efter en minut utan användning.</string>
+    <string name="pp_model_intro">Den här telefonen har %1$s GB RAM. Rekommenderas: %2$s. Ladda ned arkivet i webbläsaren och importera det sedan här.</string>
+    <string name="pp_model_small_ram">Den större modellen kräver minst 8 GB RAM.</string>
+    <string name="pp_apps_intro">Dikteringar i de här apparna efterbearbetas. Andra appar får den oförändrade transkriptionen.</string>
 </resources>

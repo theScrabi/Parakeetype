@@ -583,5 +583,59 @@ class TextInjectorTest {
         injector.deleteLastSentence()
         assertThat(ic.fieldText).isEmpty()
     }
-}
 
+    // --- Recording read-back / replacement (LLM post-processing) ---
+
+    @Test
+    fun `takeRecordingText returns what the recording added after existing text`() {
+        ic.commitText("Hello.", 1)
+        injector.setPartial("this is a test")
+        injector.commitFinal("this is a test")
+
+        val recording = injector.takeRecordingText()
+        assertThat(recording).isNotNull
+        assertThat(recording!!.prefix).isEqualTo("Hello.")
+        assertThat(recording.text.trim()).isEqualTo("this is a test")
+        assertThat(recording.prefix + recording.text).isEqualTo(ic.fieldText)
+    }
+
+    @Test
+    fun `replaceRecordingText swaps only the recording and keeps the separator`() {
+        ic.commitText("Hello.", 1)
+        injector.setPartial("this is a test")
+        injector.commitFinal("this is a test")
+        val recording = injector.takeRecordingText()!!
+
+        assertThat(injector.replaceRecordingText(recording, "This is a test.")).isTrue()
+        assertThat(ic.fieldText.trimEnd()).isEqualTo("Hello. This is a test.")
+    }
+
+    @Test
+    fun `recording without partials is tracked too`() {
+        injector.commitFinal("just a final")
+        val recording = injector.takeRecordingText()!!
+        assertThat(recording.prefix).isEmpty()
+        assertThat(injector.replaceRecordingText(recording, "Just a final.")).isTrue()
+        assertThat(ic.fieldText.trim()).isEqualTo("Just a final.")
+    }
+
+    @Test
+    fun `replaceRecordingText refuses when the field changed meanwhile`() {
+        injector.setPartial("first words")
+        injector.commitFinal("first words")
+        val recording = injector.takeRecordingText()!!
+        ic.commitText(" typed", 1)
+
+        assertThat(injector.replaceRecordingText(recording, "First words.")).isFalse()
+        assertThat(ic.fieldText.trim()).isEqualTo("first words typed")
+    }
+
+    @Test
+    fun `takeRecordingText is null without a recording and after reset`() {
+        assertThat(injector.takeRecordingText()).isNull()
+        injector.setPartial("some words")
+        injector.commitFinal("some words")
+        injector.resetRecording()
+        assertThat(injector.takeRecordingText()).isNull()
+    }
+}

@@ -215,4 +215,27 @@
     <string name="voice_input_error_permission">A Parakeetype alkalmazásnak mikrofon-hozzáférésre van szüksége.</string>
     <string name="voice_input_error_audio">Nem sikerült megnyitni a mikrofont.</string>
     <string name="voice_input_error_generic">A beszédfelismerés sikertelen.</string>
+    <string name="status_post_processing">Szöveg csiszolása…</string>
+    <string name="nav_title_postprocess">Utófeldolgozás</string>
+    <string name="nav_title_postprocess_model">Utófeldolgozó modell</string>
+    <string name="nav_title_postprocess_apps">Alkalmazások</string>
+    <string name="home_postprocess_on">Utófeldolgozás bekapcsolva</string>
+    <string name="home_postprocess_on_subtitle">Egy nyelvi modell csiszolja a diktált szöveget a kiválasztott alkalmazásokban.</string>
+    <string name="home_postprocess_off">Utófeldolgozás (nem kötelező)</string>
+    <string name="home_postprocess_off_subtitle">Egy nyelvi modell csiszolja az írásjeleket, a nyelvtant és a számokat.</string>
+    <string name="pp_intro">Minden diktálás után egy kis nyelvi modell a telefonon kijavítja az írásjeleket, a kis- és nagybetűket, a nyelvtant és a helyesírást, a számokat pedig számjegyekkel írja. Csak a kiválasztott alkalmazásokban, angol, német, francia, spanyol és olasz nyelven. Néhány másodpercig tart, és több GB memóriát igényel.</string>
+    <string name="pp_enable">Utófeldolgozás használata</string>
+    <string name="pp_enable_subtitle">Diktált szöveg csiszolása a kiválasztott alkalmazásokban</string>
+    <string name="pp_section_setup">Beállítás</string>
+    <string name="pp_model">Modell</string>
+    <string name="pp_model_none">Nincs telepített modell</string>
+    <string name="pp_apps">Alkalmazások</string>
+    <string name="pp_apps_none">Nincs kiválasztott alkalmazás</string>
+    <string name="pp_apps_count">Kiválasztott alkalmazások: %1$d</string>
+    <string name="pp_section_memory">Memória</string>
+    <string name="pp_keep_loaded">Modell betöltve tartása</string>
+    <string name="pp_keep_loaded_subtitle">Gyorsabb, de a modell továbbra is memóriát foglal. Ki: egy perc használaton kívüli idő után felszabadul.</string>
+    <string name="pp_model_intro">Ennek a telefonnak %1$s GB RAM-ja van. Ajánlott: %2$s. Töltse le az archívumot a böngészőben, majd importálja itt.</string>
+    <string name="pp_model_small_ram">A nagyobb modellhez legalább 8 GB RAM kell.</string>
+    <string name="pp_apps_intro">Az ezekbe az alkalmazásokba diktált szöveg utófeldolgozáson megy át. A többi alkalmazás a nyers átiratot kapja.</string>
 </resources>

@@ -215,4 +215,27 @@
     <string name="voice_input_error_permission">Parakeetype heeft toegang tot de microfoon nodig.</string>
     <string name="voice_input_error_audio">De microfoon kan niet worden geopend.</string>
     <string name="voice_input_error_generic">Spraakherkenning mislukt.</string>
+    <string name="status_post_processing">Tekst wordt verfijnd…</string>
+    <string name="nav_title_postprocess">Nabewerking</string>
+    <string name="nav_title_postprocess_model">Nabewerkingsmodel</string>
+    <string name="nav_title_postprocess_apps">Apps</string>
+    <string name="home_postprocess_on">Nabewerking aan</string>
+    <string name="home_postprocess_on_subtitle">Een taalmodel verfijnt gedicteerde tekst in de gekozen apps.</string>
+    <string name="home_postprocess_off">Nabewerking (optioneel)</string>
+    <string name="home_postprocess_off_subtitle">Laat een taalmodel interpunctie, grammatica en getallen verfijnen.</string>
+    <string name="pp_intro">Na elk dictaat corrigeert een klein taalmodel op deze telefoon interpunctie, hoofdletters, grammatica en spelling, en schrijft getallen als cijfers. Alleen in de gekozen apps, voor Engels, Duits, Frans, Spaans en Italiaans. Dit duurt enkele seconden en vraagt meerdere GB geheugen.</string>
+    <string name="pp_enable">Nabewerking gebruiken</string>
+    <string name="pp_enable_subtitle">Gedicteerde tekst in de gekozen apps verfijnen</string>
+    <string name="pp_section_setup">Instellen</string>
+    <string name="pp_model">Model</string>
+    <string name="pp_model_none">Geen model geïnstalleerd</string>
+    <string name="pp_apps">Apps</string>
+    <string name="pp_apps_none">Geen apps gekozen</string>
+    <string name="pp_apps_count">Gekozen apps: %1$d</string>
+    <string name="pp_section_memory">Geheugen</string>
+    <string name="pp_keep_loaded">Model geladen houden</string>
+    <string name="pp_keep_loaded_subtitle">Sneller, maar het model blijft geheugen gebruiken. Uit: wordt na een minuut zonder gebruik ontladen.</string>
+    <string name="pp_model_intro">Deze telefoon heeft %1$s GB RAM. Aanbevolen: %2$s. Download het archief in je browser en importeer het hier.</string>
+    <string name="pp_model_small_ram">Het grotere model heeft 8 GB RAM of meer nodig.</string>
+    <string name="pp_apps_intro">Dictaten in deze apps worden nabewerkt. Andere apps krijgen het onbewerkte transcript.</string>
 </resources>

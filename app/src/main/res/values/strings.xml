@@ -237,4 +237,27 @@
     <string name="voice_input_error_permission">Parakeetype needs microphone access.</string>
     <string name="voice_input_error_audio">The microphone could not be opened.</string>
     <string name="voice_input_error_generic">Speech recognition failed.</string>
+    <string name="status_post_processing">Polishing text…</string>
+    <string name="nav_title_postprocess">Post-processing</string>
+    <string name="nav_title_postprocess_model">Post-processing model</string>
+    <string name="nav_title_postprocess_apps">Apps</string>
+    <string name="home_postprocess_on">Post-processing on</string>
+    <string name="home_postprocess_on_subtitle">A language model polishes dictated text in the selected apps.</string>
+    <string name="home_postprocess_off">Post-processing (optional)</string>
+    <string name="home_postprocess_off_subtitle">Let a language model polish punctuation, grammar and numbers.</string>
+    <string name="pp_intro">After each dictation, a small language model on this phone corrects punctuation, capitalization, grammar and spelling, and writes numbers as digits. Only in the selected apps, for English, German, French, Spanish and Italian. It takes a few seconds and several GB of memory.</string>
+    <string name="pp_enable">Use post-processing</string>
+    <string name="pp_enable_subtitle">Polish dictated text in the selected apps</string>
+    <string name="pp_section_setup">Setup</string>
+    <string name="pp_model">Model</string>
+    <string name="pp_model_none">No model installed</string>
+    <string name="pp_apps">Apps</string>
+    <string name="pp_apps_none">No apps selected</string>
+    <string name="pp_apps_count">Selected apps: %1$d</string>
+    <string name="pp_section_memory">Memory</string>
+    <string name="pp_keep_loaded">Keep model loaded</string>
+    <string name="pp_keep_loaded_subtitle">Faster, but the model keeps using memory. Off: unloaded after one minute without use.</string>
+    <string name="pp_model_intro">This phone has %1$s GB of RAM. Recommended: %2$s. Download the archive in your browser, then import it here.</string>
+    <string name="pp_model_small_ram">The larger model needs 8 GB of RAM or more.</string>
+    <string name="pp_apps_intro">Dictations into these apps are post-processed. Other apps get the plain transcript.</string>
 </resources>

@@ -216,4 +216,27 @@
     <string name="voice_input_error_permission">Parakeetype ha bisogno dell\'accesso al microfono.</string>
     <string name="voice_input_error_audio">Impossibile aprire il microfono.</string>
     <string name="voice_input_error_generic">Riconoscimento vocale non riuscito.</string>
+    <string name="status_post_processing">Revisione del testo…</string>
+    <string name="nav_title_postprocess">Post-elaborazione</string>
+    <string name="nav_title_postprocess_model">Modello di post-elaborazione</string>
+    <string name="nav_title_postprocess_apps">App</string>
+    <string name="home_postprocess_on">Post-elaborazione attiva</string>
+    <string name="home_postprocess_on_subtitle">Un modello linguistico rifinisce il testo dettato nelle app selezionate.</string>
+    <string name="home_postprocess_off">Post-elaborazione (facoltativa)</string>
+    <string name="home_postprocess_off_subtitle">Fai rifinire punteggiatura, grammatica e numeri da un modello linguistico.</string>
+    <string name="pp_intro">Dopo ogni dettatura, un piccolo modello linguistico su questo telefono corregge punteggiatura, maiuscole, grammatica e ortografia e scrive i numeri in cifre. Solo nelle app selezionate, in inglese, tedesco, francese, spagnolo e italiano. Richiede qualche secondo e diversi GB di memoria.</string>
+    <string name="pp_enable">Usa la post-elaborazione</string>
+    <string name="pp_enable_subtitle">Rifinisci il testo dettato nelle app selezionate</string>
+    <string name="pp_section_setup">Configurazione</string>
+    <string name="pp_model">Modello</string>
+    <string name="pp_model_none">Nessun modello installato</string>
+    <string name="pp_apps">App</string>
+    <string name="pp_apps_none">Nessuna app selezionata</string>
+    <string name="pp_apps_count">App selezionate: %1$d</string>
+    <string name="pp_section_memory">Memoria</string>
+    <string name="pp_keep_loaded">Mantieni il modello caricato</string>
+    <string name="pp_keep_loaded_subtitle">Più veloce, ma il modello continua a occupare memoria. Disattivato: viene scaricato dopo un minuto di inattività.</string>
+    <string name="pp_model_intro">Questo telefono ha %1$s GB di RAM. Consigliato: %2$s. Scarica l\'archivio nel browser, poi importalo qui.</string>
+    <string name="pp_model_small_ram">Il modello più grande richiede almeno 8 GB di RAM.</string>
+    <string name="pp_apps_intro">Le dettature in queste app vengono post-elaborate. Le altre app ricevono la trascrizione originale.</string>
 </resources>

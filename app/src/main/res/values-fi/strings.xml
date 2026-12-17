@@ -215,4 +215,27 @@
     <string name="voice_input_error_permission">Parakeetype tarvitsee mikrofonin käyttöoikeuden.</string>
     <string name="voice_input_error_audio">Mikrofonia ei voitu avata.</string>
     <string name="voice_input_error_generic">Puheentunnistus epäonnistui.</string>
+    <string name="status_post_processing">Viimeistellään tekstiä…</string>
+    <string name="nav_title_postprocess">Jälkikäsittely</string>
+    <string name="nav_title_postprocess_model">Jälkikäsittelymalli</string>
+    <string name="nav_title_postprocess_apps">Sovellukset</string>
+    <string name="home_postprocess_on">Jälkikäsittely päällä</string>
+    <string name="home_postprocess_on_subtitle">Kielimalli viimeistelee sanellun tekstin valituissa sovelluksissa.</string>
+    <string name="home_postprocess_off">Jälkikäsittely (valinnainen)</string>
+    <string name="home_postprocess_off_subtitle">Anna kielimallin viimeistellä välimerkit, kielioppi ja luvut.</string>
+    <string name="pp_intro">Jokaisen sanelun jälkeen pieni kielimalli tässä puhelimessa korjaa välimerkit, isot kirjaimet, kieliopin ja oikeinkirjoituksen ja kirjoittaa luvut numeroina. Vain valituissa sovelluksissa, englanniksi, saksaksi, ranskaksi, espanjaksi ja italiaksi. Se kestää muutaman sekunnin ja vaatii useita gigatavuja muistia.</string>
+    <string name="pp_enable">Käytä jälkikäsittelyä</string>
+    <string name="pp_enable_subtitle">Viimeistele sanellut tekstit valituissa sovelluksissa</string>
+    <string name="pp_section_setup">Käyttöönotto</string>
+    <string name="pp_model">Malli</string>
+    <string name="pp_model_none">Mallia ei ole asennettu</string>
+    <string name="pp_apps">Sovellukset</string>
+    <string name="pp_apps_none">Sovelluksia ei ole valittu</string>
+    <string name="pp_apps_count">Valitut sovellukset: %1$d</string>
+    <string name="pp_section_memory">Muisti</string>
+    <string name="pp_keep_loaded">Pidä malli ladattuna</string>
+    <string name="pp_keep_loaded_subtitle">Nopeampi, mutta malli varaa edelleen muistia. Pois: poistetaan muistista minuutin käyttämättömyyden jälkeen.</string>
+    <string name="pp_model_intro">Tässä puhelimessa on %1$s Gt RAM-muistia. Suositus: %2$s. Lataa arkisto selaimessa ja tuo se sitten tänne.</string>
+    <string name="pp_model_small_ram">Suurempi malli vaatii vähintään 8 Gt RAM-muistia.</string>
+    <string name="pp_apps_intro">Näihin sovelluksiin sanellut tekstit jälkikäsitellään. Muut sovellukset saavat muuttamattoman litteroinnin.</string>
 </resources>

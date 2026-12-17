@@ -5,6 +5,7 @@ import android.content.Context
 import android.content.Intent
 import android.content.ServiceConnection
 import android.os.IBinder
+import org.schabi.parakeetype.postprocess.PostProcessorHost
 import android.speech.SpeechRecognizer
 import android.util.Log
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -110,6 +111,9 @@ class InferenceConnection(private val context: Context) {
             }
         } ?: Result.Unavailable(SpeechRecognizer.ERROR_SERVER, "timed out waiting for the engine to load")
     }
+
+    /** The service's LLM post-processing host, or `null` while not bound. */
+    fun postProcessor(): PostProcessorHost? = binder.value?.getPostProcessor()
 
     private suspend fun isSelectedModelInstalled(): Boolean {
         val modelId = AppPreferences(context.applicationContext).selectedModelId.first()

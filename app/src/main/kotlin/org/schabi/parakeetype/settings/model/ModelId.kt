@@ -13,6 +13,10 @@ enum class ModelId(val storageDirName: String) {
     PARAKEET_ULTRA("parakeet-ultra"),
     PARAKEET_LITHUANIAN("parakeet-lithuanian"),
     VOXTRAL_MINI("voxtral-mini-4b"),
+
+    // Post-processing language models (not speech models: see ModelRegistry.postProcessing).
+    QWEN3_1_7B("qwen3-1.7b"),
+    QWEN2_5_0_5B("qwen2.5-0.5b"),
     ;
 
     companion object {

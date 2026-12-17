@@ -13,6 +13,13 @@ private const val PARAKEET_ULTRA_ARCHIVE =
     "https://github.com/theScrabi/Parakeetype/releases/download/v0.6.0/parakeetype_models.zip"
 
 /**
+ * The release that will host the post-processing model archives (built with
+ * devtools/package-postprocess-model.sh). Like the speech models, only the user's browser opens it.
+ */
+private const val POSTPROCESS_ARCHIVE_RELEASE =
+    "https://github.com/theScrabi/Parakeetype/releases/download/v0.8.0"
+
+/**
  * The Silero VAD v6 model. It ships in the model archive (not in the APK), so it lives in the
  * installed model's directory; see [ModelStorageManager.findVadModel].
  */
@@ -64,7 +71,14 @@ object ModelRegistry {
     val all: List<ModelInfo> =
         listOf(parakeetUltra, parakeetLithuanian) // for now removed voxtralMini as I could not get it to run on-device within reasonable resource limits
 
-    private val byId: Map<ModelId, ModelInfo> = all.associateBy { it.id }
+    /**
+     * The language models of the optional LLM post-processing, best first. Kept out of [all]:
+     * they are no speech models (the model screen, the VAD lookup and the engine factory only
+     * know [all]). Installed like speech models, into `models/<storageDirName>/`.
+     */
+    val postProcessing: List<ModelInfo> = listOf(qwen3, qwen25)
+
+    private val byId: Map<ModelId, ModelInfo> = (all + postProcessing).associateBy { it.id }
 
     /** Returns the [ModelInfo] for [id], throwing if the ID is not registered. */
     operator fun get(id: ModelId): ModelInfo =
@@ -140,5 +154,38 @@ private val voxtralMini = ModelInfo(
         ModelFile("tokenizer.json"),
         ModelFile("tokenizer_config.json"),
         ModelFile("generation_config.json"),
+    ),
+)
+
+// Post-processing models: onnx-community int4 exports of Qwen 3 1.7B and Qwen 2.5 0.5B Instruct
+// (Apache 2.0). Archives built by devtools/package-postprocess-model.sh; the benchmark that
+// chose them is PostProcessBenchmarkTest (Qwen 2.5 1.5B was dropped: no better than 1.7B).
+private val qwen3 = ModelInfo(
+    id = ModelId.QWEN3_1_7B,
+    displayName = "Qwen 3 1.7B",
+    description = "Alibaba's Qwen 3 (1.7B parameters, 4-bit). Fixes punctuation, capitalisation, " +
+            "grammar and numbers reliably and leaves correct text alone. Needs about 3.5 GB of RAM " +
+            "while loaded - for phones with 8 GB of RAM or more.",
+    approximateSizeMb = 2_160,
+    archiveUrl = "$POSTPROCESS_ARCHIVE_RELEASE/qwen3-1.7b-postprocess.zip",
+    files = listOf(
+        ModelFile("model.onnx", "3763020b62164be3d9c31dc6b15aa042052f5a9da846e991f6c45e0f1a6dced7"),
+        ModelFile("tokenizer.json", "e7a95fce95bf5b0946d0ddb3f9d7caa030b7e850bbe92b0edb26bcf563e9f3d5"),
+        ModelFile("config.json", "d443f9cfc878a105bd075083230394623e477574e47061784744534361214d00"),
+    ),
+)
+
+private val qwen25 = ModelInfo(
+    id = ModelId.QWEN2_5_0_5B,
+    displayName = "Qwen 2.5 0.5B",
+    description = "Alibaba's Qwen 2.5 Instruct (0.5B parameters, 4-bit). Small and fast, but " +
+            "less accurate: it fixes most punctuation, yet now and then changes a word. Needs about " +
+            "1.9 GB of RAM while loaded - for phones with less than 8 GB of RAM.",
+    approximateSizeMb = 800,
+    archiveUrl = "$POSTPROCESS_ARCHIVE_RELEASE/qwen2.5-0.5b-postprocess.zip",
+    files = listOf(
+        ModelFile("model.onnx", "09235a3b1c135cd04ef570e5053b5c079e028078a2cc5f76ba6a251e91bf3296"),
+        ModelFile("tokenizer.json", "a8506e7111b80c6d8635951a02eab0f4e1a8e4e5772da83846579e97b16f61bf"),
+        ModelFile("config.json", "777e01f0fbb3346eb229cb6fb278ed6533c1e4dcb9ebf4bed0f6e94ef17fa1b5"),
     ),
 )

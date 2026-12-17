@@ -215,4 +215,27 @@
     <string name="voice_input_error_permission">Приложению Parakeetype нужен доступ к микрофону.</string>
     <string name="voice_input_error_audio">Не удалось открыть микрофон.</string>
     <string name="voice_input_error_generic">Ошибка распознавания речи.</string>
+    <string name="status_post_processing">Обработка текста…</string>
+    <string name="nav_title_postprocess">Постобработка</string>
+    <string name="nav_title_postprocess_model">Модель постобработки</string>
+    <string name="nav_title_postprocess_apps">Приложения</string>
+    <string name="home_postprocess_on">Постобработка включена</string>
+    <string name="home_postprocess_on_subtitle">Языковая модель улучшает надиктованный текст в выбранных приложениях.</string>
+    <string name="home_postprocess_off">Постобработка (необязательно)</string>
+    <string name="home_postprocess_off_subtitle">Пусть языковая модель исправляет пунктуацию, грамматику и числа.</string>
+    <string name="pp_intro">После каждой диктовки небольшая языковая модель на этом телефоне исправляет пунктуацию, регистр букв, грамматику и орфографию и записывает числа цифрами. Только в выбранных приложениях, для английского, немецкого, французского, испанского и итальянского. Это занимает несколько секунд и требует нескольких ГБ памяти.</string>
+    <string name="pp_enable">Использовать постобработку</string>
+    <string name="pp_enable_subtitle">Улучшать надиктованный текст в выбранных приложениях</string>
+    <string name="pp_section_setup">Настройка</string>
+    <string name="pp_model">Модель</string>
+    <string name="pp_model_none">Модель не установлена</string>
+    <string name="pp_apps">Приложения</string>
+    <string name="pp_apps_none">Приложения не выбраны</string>
+    <string name="pp_apps_count">Выбрано приложений: %1$d</string>
+    <string name="pp_section_memory">Память</string>
+    <string name="pp_keep_loaded">Держать модель загруженной</string>
+    <string name="pp_keep_loaded_subtitle">Быстрее, но модель продолжает занимать память. Выкл.: выгружается после минуты простоя.</string>
+    <string name="pp_model_intro">У этого телефона %1$s ГБ ОЗУ. Рекомендуется: %2$s. Скачайте архив в браузере и импортируйте его здесь.</string>
+    <string name="pp_model_small_ram">Для большей модели нужно 8 ГБ ОЗУ или больше.</string>
+    <string name="pp_apps_intro">Диктовка в этих приложениях проходит постобработку. Остальные приложения получают исходную расшифровку.</string>
 </resources>

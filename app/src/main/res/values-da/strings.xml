@@ -215,4 +215,27 @@
     <string name="voice_input_error_permission">Parakeetype skal have adgang til mikrofonen.</string>
     <string name="voice_input_error_audio">Mikrofonen kunne ikke åbnes.</string>
     <string name="voice_input_error_generic">Talegenkendelsen mislykkedes.</string>
+    <string name="status_post_processing">Finpudser tekst…</string>
+    <string name="nav_title_postprocess">Efterbehandling</string>
+    <string name="nav_title_postprocess_model">Model til efterbehandling</string>
+    <string name="nav_title_postprocess_apps">Apps</string>
+    <string name="home_postprocess_on">Efterbehandling til</string>
+    <string name="home_postprocess_on_subtitle">En sprogmodel finpudser dikteret tekst i de valgte apps.</string>
+    <string name="home_postprocess_off">Efterbehandling (valgfri)</string>
+    <string name="home_postprocess_off_subtitle">Lad en sprogmodel finpudse tegnsætning, grammatik og tal.</string>
+    <string name="pp_intro">Efter hver diktering retter en lille sprogmodel på denne telefon tegnsætning, store og små bogstaver, grammatik og stavning og skriver tal med cifre. Kun i de valgte apps, på engelsk, tysk, fransk, spansk og italiensk. Det tager nogle sekunder og kræver flere GB hukommelse.</string>
+    <string name="pp_enable">Brug efterbehandling</string>
+    <string name="pp_enable_subtitle">Finpuds dikteret tekst i de valgte apps</string>
+    <string name="pp_section_setup">Opsætning</string>
+    <string name="pp_model">Model</string>
+    <string name="pp_model_none">Ingen model installeret</string>
+    <string name="pp_apps">Apps</string>
+    <string name="pp_apps_none">Ingen apps valgt</string>
+    <string name="pp_apps_count">Valgte apps: %1$d</string>
+    <string name="pp_section_memory">Hukommelse</string>
+    <string name="pp_keep_loaded">Hold modellen indlæst</string>
+    <string name="pp_keep_loaded_subtitle">Hurtigere, men modellen bliver ved med at bruge hukommelse. Fra: fjernes efter et minut uden brug.</string>
+    <string name="pp_model_intro">Denne telefon har %1$s GB RAM. Anbefalet: %2$s. Download arkivet i din browser, og importér det så her.</string>
+    <string name="pp_model_small_ram">Den større model kræver mindst 8 GB RAM.</string>
+    <string name="pp_apps_intro">Dikteringer i disse apps efterbehandles. Andre apps får den uændrede transskription.</string>
 </resources>
