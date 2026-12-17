@@ -220,12 +220,12 @@
     <string name="nav_title_postprocess_model">Utófeldolgozó modell</string>
     <string name="nav_title_postprocess_apps">Alkalmazások</string>
     <string name="home_postprocess_on">Utófeldolgozás bekapcsolva</string>
-    <string name="home_postprocess_on_subtitle">Egy nyelvi modell csiszolja a diktált szöveget a kiválasztott alkalmazásokban.</string>
+    <string name="home_postprocess_on_subtitle">Egy nyelvi modell eltávolítja a kimondott önjavításaidat a kiválasztott alkalmazásokban.</string>
     <string name="home_postprocess_off">Utófeldolgozás (nem kötelező)</string>
-    <string name="home_postprocess_off_subtitle">Egy nyelvi modell csiszolja az írásjeleket, a nyelvtant és a számokat.</string>
-    <string name="pp_intro">Minden diktálás után egy kis nyelvi modell a telefonon kijavítja az írásjeleket, a kis- és nagybetűket, a nyelvtant és a helyesírást, a számokat pedig számjegyekkel írja. Csak a kiválasztott alkalmazásokban, angol, német, francia, spanyol és olasz nyelven. Néhány másodpercig tart, és több GB memóriát igényel.</string>
+    <string name="home_postprocess_off_subtitle">Hagyd, hogy egy nyelvi modell eltávolítsa a kimondott önjavításokat.</string>
+    <string name="pp_intro">Minden diktálás után egy kis nyelvi modell ezen a telefonon eltávolítja, amit beszéd közben kijavítottál: „kenyér, tej, méz? Jaj várj, méz nem, hanem cseresznye” ebből lesz: „kenyér, tej és cseresznye”. Minden más úgy marad, ahogy diktáltad. Csak a kiválasztott alkalmazásokban, angol, német, francia, spanyol és olasz nyelven. Néhány másodpercig tart, és legfeljebb 2 GB memóriát használ.</string>
     <string name="pp_enable">Utófeldolgozás használata</string>
-    <string name="pp_enable_subtitle">Diktált szöveg csiszolása a kiválasztott alkalmazásokban</string>
+    <string name="pp_enable_subtitle">Kimondott önjavítások eltávolítása a kiválasztott alkalmazásokban</string>
     <string name="pp_section_setup">Beállítás</string>
     <string name="pp_model">Modell</string>
     <string name="pp_model_none">Nincs telepített modell</string>

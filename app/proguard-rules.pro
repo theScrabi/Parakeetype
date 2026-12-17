@@ -28,3 +28,11 @@
 # ---------------------------------------------------------------------------
 -keep class ai.onnxruntime.** { *; }
 -keepclassmembers class ai.onnxruntime.** { *; }
+
+# ---------------------------------------------------------------------------
+# llama.cpp (post-processing LLM): the JNI functions bind by name, and the
+# native code calls LlamaNative.Cancel.cancelled() through JNI.
+# ---------------------------------------------------------------------------
+-keepclasseswithmembernames class org.schabi.parakeetype.postprocess.LlamaNative { native <methods>; }
+-keep interface org.schabi.parakeetype.postprocess.LlamaNative$Cancel { *; }
+-keepclassmembers class * implements org.schabi.parakeetype.postprocess.LlamaNative$Cancel { boolean cancelled(); }

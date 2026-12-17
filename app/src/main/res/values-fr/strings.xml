@@ -221,12 +221,12 @@
     <string name="nav_title_postprocess_model">Modèle de post-traitement</string>
     <string name="nav_title_postprocess_apps">Applications</string>
     <string name="home_postprocess_on">Post-traitement activé</string>
-    <string name="home_postprocess_on_subtitle">Un modèle de langage révise le texte dicté dans les applications choisies.</string>
+    <string name="home_postprocess_on_subtitle">Un modèle de langage supprime vos autocorrections orales dans les applis sélectionnées.</string>
     <string name="home_postprocess_off">Post-traitement (facultatif)</string>
-    <string name="home_postprocess_off_subtitle">Faire réviser la ponctuation, la grammaire et les nombres par un modèle de langage.</string>
-    <string name="pp_intro">Après chaque dictée, un petit modèle de langage sur ce téléphone corrige la ponctuation, les majuscules, la grammaire et l\'orthographe, et écrit les nombres en chiffres. Uniquement dans les applications choisies, en anglais, allemand, français, espagnol et italien. Cela prend quelques secondes et plusieurs Go de mémoire.</string>
+    <string name="home_postprocess_off_subtitle">Laissez un modèle de langage supprimer les autocorrections orales.</string>
+    <string name="pp_intro">Après chaque dictée, un petit modèle de langage sur ce téléphone supprime ce que vous avez corrigé en parlant : « pain, lait, miel ? Ah non, pas de miel, plutôt des cerises » devient « pain, lait et cerises ». Le reste est conservé tel que dicté. Uniquement dans les applis sélectionnées, en anglais, allemand, français, espagnol et italien. Cela prend quelques secondes et jusqu\'à 2 Go de mémoire.</string>
     <string name="pp_enable">Utiliser le post-traitement</string>
-    <string name="pp_enable_subtitle">Réviser le texte dicté dans les applications choisies</string>
+    <string name="pp_enable_subtitle">Supprimer les autocorrections orales dans les applis sélectionnées</string>
     <string name="pp_section_setup">Configuration</string>
     <string name="pp_model">Modèle</string>
     <string name="pp_model_none">Aucun modèle installé</string>

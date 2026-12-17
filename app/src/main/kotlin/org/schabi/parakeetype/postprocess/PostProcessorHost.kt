@@ -13,13 +13,10 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
-import org.schabi.parakeetype.recognition.TextClassifierLanguageDetector
-import org.schabi.parakeetype.recognition.languageDetectionText
 import org.schabi.parakeetype.settings.model.ModelId
 import org.schabi.parakeetype.settings.model.ModelRegistry
 import org.schabi.parakeetype.settings.model.ModelStorageManager
 import org.schabi.parakeetype.settings.preferences.AppPreferences
-import java.util.Locale
 
 private const val TAG = "PostProcessorHost"
 
@@ -41,7 +38,6 @@ class PostProcessorHost(context: Context, private val scope: CoroutineScope) {
     private val app = context.applicationContext
     private val prefs = AppPreferences(app)
     private val mutex = Mutex()
-    private val languageDetector = TextClassifierLanguageDetector(app)
     private val totalRam: Long = ActivityManager.MemoryInfo()
         .also { app.getSystemService(ActivityManager::class.java)?.getMemoryInfo(it) }.totalMem
 
@@ -58,8 +54,8 @@ class PostProcessorHost(context: Context, private val scope: CoroutineScope) {
                 resolveModel() != null
 
     /**
-     * Rewrites [text] and returns the result, or `null` to keep [text]: unsupported language,
-     * too long, no model, the model output failed its guard, or the caller was cancelled (the
+     * Folds the self-corrections in [text] back in and returns the result, or `null` to keep
+     * [text]: no correction word in it ([SelfCorrection.hasCue], the model is not run), too long, no model, the model output failed its guard, or the caller was cancelled (the
      * generation stops at the next token).
      */
     suspend fun process(text: String): String? = withContext(Dispatchers.Default) {
@@ -67,8 +63,8 @@ class PostProcessorHost(context: Context, private val scope: CoroutineScope) {
             Log.i(TAG, "Kept: longer than ${PostProcessPolicy.MAX_WORDS} words")
             return@withContext null
         }
-        val lang = language(text) ?: run {
-            Log.i(TAG, "Kept: language not supported (forced=${prefs.forcedLanguage.first()}, device=${Locale.getDefault().language}, text=\"${languageDetectionText(text)}\")")
+        if (!SelfCorrection.hasCue(text)) {
+            Log.i(TAG, "Kept: no self-correction word")
             return@withContext null
         }
         val job = coroutineContext.job
@@ -77,7 +73,7 @@ class PostProcessorHost(context: Context, private val scope: CoroutineScope) {
             try {
                 val pp = ensureLoaded() ?: return@withLock null
                 val start = System.currentTimeMillis()
-                val outcome = pp.process(text, lang, cancelled = { !job.isActive || closed })
+                val outcome = pp.process(text, cancelled = { !job.isActive || closed })
                 val g = outcome.generation
                 Log.i(
                     TAG, "Post-processed in ${System.currentTimeMillis() - start} ms: prompt ${g.promptTokens} tokens " +
@@ -109,13 +105,11 @@ class PostProcessorHost(context: Context, private val scope: CoroutineScope) {
                 idleUnload?.cancel()
                 try {
                     val pp = ensureLoaded()
-                    // Precompute the fixed prompt part for the likely language, so the first
-                    // dictation only pays for its own words.
-                    val lang = PostProcessPolicy.language(prefs.forcedLanguage.first(), null, Locale.getDefault().language)
-                    if (pp != null && lang != null) {
+                    // Precompute the fixed prompt part, so the first dictation only pays for its own words.
+                    if (pp != null) {
                         val start = System.currentTimeMillis()
-                        pp.warmPrefix(lang)
-                        Log.i(TAG, "Prompt prefix for $lang ready in ${System.currentTimeMillis() - start} ms")
+                        pp.warmPrefix()
+                        Log.i(TAG, "Prompt prefix ready in ${System.currentTimeMillis() - start} ms")
                     }
                 } catch (e: Exception) {
                     Log.e(TAG, "Loading the post-processing model failed", e)
@@ -162,6 +156,7 @@ class PostProcessorHost(context: Context, private val scope: CoroutineScope) {
     }
 
     private suspend fun resolveModel(): ModelId? {
+        if (!LlamaNative.isSupported) return null
         val installed = ModelRegistry.postProcessing.filter { ModelStorageManager.isModelReady(app, it) }.map { it.id }.toSet()
         return PostProcessModels.resolve(prefs.llmPostprocessModel.first(), installed, totalRam)
     }
@@ -173,7 +168,7 @@ class PostProcessorHost(context: Context, private val scope: CoroutineScope) {
         processor?.let { if (loadedId == id) return it }
         unloadLocked()
         val start = System.currentTimeMillis()
-        val pp = LlmPostProcessor(ModelStorageManager.getModelDir(app, id), threads = inferenceThreads())
+        val pp = LlmPostProcessor(ModelStorageManager.getModelDir(app, id), app.applicationInfo.nativeLibraryDir, inferenceThreads())
         try {
             pp.load()
         } catch (e: Throwable) {
@@ -206,14 +201,6 @@ class PostProcessorHost(context: Context, private val scope: CoroutineScope) {
         }
         processor = null
         loadedId = null
-    }
-
-    private suspend fun language(text: String): String? {
-        val forced = prefs.forcedLanguage.first()
-        if (forced != null) return PostProcessPolicy.language(forced, null, null)
-        val hypotheses = languageDetector.detect(languageDetectionText(text)).orEmpty().map { it.languageTag to it.score }
-        Log.d(TAG, "Language hypotheses: $hypotheses")
-        return PostProcessPolicy.detectedLanguage(hypotheses, Locale.getDefault().language)
     }
 
     /** Half the cores, 2–4: Parakeet keeps running on its own 2 threads meanwhile. */

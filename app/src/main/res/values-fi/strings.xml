@@ -220,12 +220,12 @@
     <string name="nav_title_postprocess_model">Jälkikäsittelymalli</string>
     <string name="nav_title_postprocess_apps">Sovellukset</string>
     <string name="home_postprocess_on">Jälkikäsittely päällä</string>
-    <string name="home_postprocess_on_subtitle">Kielimalli viimeistelee sanellun tekstin valituissa sovelluksissa.</string>
+    <string name="home_postprocess_on_subtitle">Kielimalli poistaa puhutut itsekorjauksesi valituissa sovelluksissa.</string>
     <string name="home_postprocess_off">Jälkikäsittely (valinnainen)</string>
-    <string name="home_postprocess_off_subtitle">Anna kielimallin viimeistellä välimerkit, kielioppi ja luvut.</string>
-    <string name="pp_intro">Jokaisen sanelun jälkeen pieni kielimalli tässä puhelimessa korjaa välimerkit, isot kirjaimet, kieliopin ja oikeinkirjoituksen ja kirjoittaa luvut numeroina. Vain valituissa sovelluksissa, englanniksi, saksaksi, ranskaksi, espanjaksi ja italiaksi. Se kestää muutaman sekunnin ja vaatii useita gigatavuja muistia.</string>
+    <string name="home_postprocess_off_subtitle">Anna kielimallin poistaa puhutut itsekorjaukset.</string>
+    <string name="pp_intro">Jokaisen sanelun jälkeen pieni kielimalli tässä puhelimessa poistaa sen, minkä korjasit puhuessasi: ”leipää, maitoa, hunajaa? Ei kun, ei hunajaa vaan kirsikoita” muuttuu muotoon ”leipää, maitoa ja kirsikoita”. Muu teksti säilyy sanellun mukaisena. Vain valituissa sovelluksissa, englanniksi, saksaksi, ranskaksi, espanjaksi ja italiaksi. Se kestää muutaman sekunnin ja vie enintään 2 Gt muistia.</string>
     <string name="pp_enable">Käytä jälkikäsittelyä</string>
-    <string name="pp_enable_subtitle">Viimeistele sanellut tekstit valituissa sovelluksissa</string>
+    <string name="pp_enable_subtitle">Poista puhutut itsekorjaukset valituissa sovelluksissa</string>
     <string name="pp_section_setup">Käyttöönotto</string>
     <string name="pp_model">Malli</string>
     <string name="pp_model_none">Mallia ei ole asennettu</string>

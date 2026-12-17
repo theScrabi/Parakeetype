@@ -221,12 +221,12 @@
     <string name="nav_title_postprocess_model">Modello di post-elaborazione</string>
     <string name="nav_title_postprocess_apps">App</string>
     <string name="home_postprocess_on">Post-elaborazione attiva</string>
-    <string name="home_postprocess_on_subtitle">Un modello linguistico rifinisce il testo dettato nelle app selezionate.</string>
+    <string name="home_postprocess_on_subtitle">Un modello linguistico rimuove le tue autocorrezioni parlate nelle app selezionate.</string>
     <string name="home_postprocess_off">Post-elaborazione (facoltativa)</string>
-    <string name="home_postprocess_off_subtitle">Fai rifinire punteggiatura, grammatica e numeri da un modello linguistico.</string>
-    <string name="pp_intro">Dopo ogni dettatura, un piccolo modello linguistico su questo telefono corregge punteggiatura, maiuscole, grammatica e ortografia e scrive i numeri in cifre. Solo nelle app selezionate, in inglese, tedesco, francese, spagnolo e italiano. Richiede qualche secondo e diversi GB di memoria.</string>
+    <string name="home_postprocess_off_subtitle">Lascia che un modello linguistico rimuova le autocorrezioni parlate.</string>
+    <string name="pp_intro">Dopo ogni dettatura, un piccolo modello linguistico su questo telefono rimuove ciò che hai corretto parlando: «pane, latte, miele? Anzi no, niente miele, ma ciliegie» diventa «pane, latte e ciliegie». Il resto rimane come dettato. Solo nelle app selezionate, in inglese, tedesco, francese, spagnolo e italiano. Richiede qualche secondo e fino a 2 GB di memoria.</string>
     <string name="pp_enable">Usa la post-elaborazione</string>
-    <string name="pp_enable_subtitle">Rifinisci il testo dettato nelle app selezionate</string>
+    <string name="pp_enable_subtitle">Rimuovi le autocorrezioni parlate nelle app selezionate</string>
     <string name="pp_section_setup">Configurazione</string>
     <string name="pp_model">Modello</string>
     <string name="pp_model_none">Nessun modello installato</string>

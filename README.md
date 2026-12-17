@@ -31,7 +31,7 @@ It uses [Parakeet Ultra](https://huggingface.co/moondream/parakeet-ultra), Moond
 - **One-handed layout** - in landscape the keyboard controls are docked to the right (or left, for left-handed use); in portrait they can optionally be docked left or right too (useful on tablets); an opt-in left-handed mode mirrors the buttons (Enter on the left, drag right to lock)
 - **Keep model loaded** - keeps the ~630 MB model in RAM via a foreground service while you use another keyboard, so switching back to Parakeetype needs no reload. On by default; can be turned off in the settings.
 - **Load model on startup** - with *Keep model loaded*, loads the model in the background after a reboot, an app update or a backup, so it is ready before you open the keyboard. On by default; can be turned off in the settings.
-- **Optional LLM post-processing** - a small on-device language model (Qwen3 1.7B on phones with 8 GB of RAM or more, Qwen2.5 0.5B on others) fixes punctuation, capitalisation, grammar and numbers after each dictation, only in the apps you select (English, German, French, Spanish, Italian); installed from a separate archive
+- **Optional LLM post-processing** - a small on-device language model (Qwen3 1.7B on phones with 8 GB of RAM or more, Qwen2.5 0.5B on others) removes what you corrected while speaking ("bread, milk, honey? Oh wait, no honey, but cherries" → "bread, milk and cherries") after each dictation, only in the apps you select (English, German, French, Spanish, Italian; 64-bit phones), run by llama.cpp; installed from a separate archive
 - **Optional microphone calibration** - a settings screen that records a short reference clip on each available microphone, ranks them by capture fidelity, and selects the best one for dictation. Opt-in; off by default.
 - **Localized UI** - the app is translated into the 25 languages Parakeet-TDT v3 transcribes (Bulgarian, Croatian, Czech, Danish, Dutch, English, Estonian, Finnish, French, German, Greek, Hungarian, Italian, Latvian, Lithuanian, Maltese, Polish, Portuguese, Romanian, Russian, Slovak, Slovenian, Spanish, Swedish, Ukrainian); on Android 13+ the language can be chosen per app in the system settings
 - **No Google Play Services, no telemetry, no analytics**
@@ -44,7 +44,7 @@ It uses [Parakeet Ultra](https://huggingface.co/moondream/parakeet-ultra), Moond
 |---|------------------------------------------------------------------------|
 | Android version | 12 (API 31)                                                            |
 | RAM | 4 GB recommended                                                       |
-| Free storage | ~750 MB (for ASR model files); +0.8 / 2.2 GB for the optional post-processing model |
+| Free storage | ~750 MB (for ASR model files); +0.5 / 1.3 GB for the optional post-processing model |
 | Permissions | `RECORD_AUDIO`, `POST_NOTIFICATIONS` (no `INTERNET`) |
 
 > Parakeetype has **no network access**. You download the model archive once in your browser and import it into the app; the keyboard itself never goes online.

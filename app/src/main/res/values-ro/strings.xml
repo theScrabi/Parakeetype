@@ -221,12 +221,12 @@
     <string name="nav_title_postprocess_model">Model de post-procesare</string>
     <string name="nav_title_postprocess_apps">Aplicații</string>
     <string name="home_postprocess_on">Post-procesare activată</string>
-    <string name="home_postprocess_on_subtitle">Un model lingvistic îmbunătățește textul dictat în aplicațiile selectate.</string>
+    <string name="home_postprocess_on_subtitle">Un model lingvistic elimină autocorecturile tale rostite în aplicațiile selectate.</string>
     <string name="home_postprocess_off">Post-procesare (opțională)</string>
-    <string name="home_postprocess_off_subtitle">Lasă un model lingvistic să îmbunătățească punctuația, gramatica și numerele.</string>
-    <string name="pp_intro">După fiecare dictare, un mic model lingvistic de pe acest telefon corectează punctuația, majusculele, gramatica și ortografia și scrie numerele cu cifre. Doar în aplicațiile selectate, pentru engleză, germană, franceză, spaniolă și italiană. Durează câteva secunde și necesită câțiva GB de memorie.</string>
+    <string name="home_postprocess_off_subtitle">Lasă un model lingvistic să elimine autocorecturile rostite.</string>
+    <string name="pp_intro">După fiecare dictare, un mic model lingvistic de pe acest telefon elimină ce ai corectat în timp ce vorbeai: „pâine, lapte, miere? A nu, stai, fără miere, ci cireșe” devine „pâine, lapte și cireșe”. Restul rămâne așa cum a fost dictat. Doar în aplicațiile selectate, în engleză, germană, franceză, spaniolă și italiană. Durează câteva secunde și folosește până la 2 GB de memorie.</string>
     <string name="pp_enable">Folosește post-procesarea</string>
-    <string name="pp_enable_subtitle">Îmbunătățește textul dictat în aplicațiile selectate</string>
+    <string name="pp_enable_subtitle">Elimină autocorecturile rostite în aplicațiile selectate</string>
     <string name="pp_section_setup">Configurare</string>
     <string name="pp_model">Model</string>
     <string name="pp_model_none">Niciun model instalat</string>

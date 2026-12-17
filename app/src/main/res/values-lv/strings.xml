@@ -220,12 +220,12 @@
     <string name="nav_title_postprocess_model">Pēcapstrādes modelis</string>
     <string name="nav_title_postprocess_apps">Lietotnes</string>
     <string name="home_postprocess_on">Pēcapstrāde ieslēgta</string>
-    <string name="home_postprocess_on_subtitle">Valodas modelis uzlabo diktēto tekstu atlasītajās lietotnēs.</string>
+    <string name="home_postprocess_on_subtitle">Valodas modelis atlasītajās lietotnēs noņem jūsu runātos paššlabojumus.</string>
     <string name="home_postprocess_off">Pēcapstrāde (neobligāta)</string>
-    <string name="home_postprocess_off_subtitle">Ļaut valodas modelim uzlabot pieturzīmes, gramatiku un skaitļus.</string>
-    <string name="pp_intro">Pēc katras diktēšanas neliels valodas modelis šajā tālrunī izlabo pieturzīmes, lielos burtus, gramatiku un pareizrakstību un raksta skaitļus ar cipariem. Tikai atlasītajās lietotnēs, angļu, vācu, franču, spāņu un itāļu valodā. Tas aizņem dažas sekundes un prasa vairākus GB atmiņas.</string>
+    <string name="home_postprocess_off_subtitle">Ļaujiet valodas modelim noņemt runātos paššlabojumus.</string>
+    <string name="pp_intro">Pēc katras diktēšanas neliels valodas modelis šajā tālrunī noņem to, ko izlabojāt runājot: “maize, piens, medus? Nē, pagaidi, ne medu, bet ķiršus” kļūst par “maize, piens un ķirši”. Viss pārējais paliek, kā diktēts. Tikai atlasītajās lietotnēs angļu, vācu, franču, spāņu un itāļu valodā. Tas aizņem dažas sekundes un līdz 2 GB atmiņas.</string>
     <string name="pp_enable">Izmantot pēcapstrādi</string>
-    <string name="pp_enable_subtitle">Uzlabot diktēto tekstu atlasītajās lietotnēs</string>
+    <string name="pp_enable_subtitle">Noņemt runātos paššlabojumus atlasītajās lietotnēs</string>
     <string name="pp_section_setup">Iestatīšana</string>
     <string name="pp_model">Modelis</string>
     <string name="pp_model_none">Nav instalēts neviens modelis</string>

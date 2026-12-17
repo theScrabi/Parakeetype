@@ -220,12 +220,12 @@
     <string name="nav_title_postprocess_model">Model til efterbehandling</string>
     <string name="nav_title_postprocess_apps">Apps</string>
     <string name="home_postprocess_on">Efterbehandling til</string>
-    <string name="home_postprocess_on_subtitle">En sprogmodel finpudser dikteret tekst i de valgte apps.</string>
+    <string name="home_postprocess_on_subtitle">En sprogmodel fjerner dine talte selvrettelser i de valgte apps.</string>
     <string name="home_postprocess_off">Efterbehandling (valgfri)</string>
-    <string name="home_postprocess_off_subtitle">Lad en sprogmodel finpudse tegnsætning, grammatik og tal.</string>
-    <string name="pp_intro">Efter hver diktering retter en lille sprogmodel på denne telefon tegnsætning, store og små bogstaver, grammatik og stavning og skriver tal med cifre. Kun i de valgte apps, på engelsk, tysk, fransk, spansk og italiensk. Det tager nogle sekunder og kræver flere GB hukommelse.</string>
+    <string name="home_postprocess_off_subtitle">Lad en sprogmodel fjerne talte selvrettelser.</string>
+    <string name="pp_intro">Efter hver diktering fjerner en lille sprogmodel på denne telefon det, du rettede, mens du talte: »brød, mælk, honning? Nej vent, ingen honning, men kirsebær« bliver til »brød, mælk og kirsebær«. Resten forbliver som dikteret. Kun i de valgte apps, på engelsk, tysk, fransk, spansk og italiensk. Det tager et par sekunder og op til 2 GB hukommelse.</string>
     <string name="pp_enable">Brug efterbehandling</string>
-    <string name="pp_enable_subtitle">Finpuds dikteret tekst i de valgte apps</string>
+    <string name="pp_enable_subtitle">Fjern talte selvrettelser i de valgte apps</string>
     <string name="pp_section_setup">Opsætning</string>
     <string name="pp_model">Model</string>
     <string name="pp_model_none">Ingen model installeret</string>

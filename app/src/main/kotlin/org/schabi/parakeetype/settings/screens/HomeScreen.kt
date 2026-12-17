@@ -28,6 +28,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
@@ -37,6 +38,7 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.viewmodel.compose.viewModel
 import kotlinx.coroutines.launch
 import org.schabi.parakeetype.R
+import org.schabi.parakeetype.postprocess.LlamaNative
 import org.schabi.parakeetype.audio.PermissionHelper
 import org.schabi.parakeetype.inference.InferenceService
 import org.schabi.parakeetype.settings.model.ModelRegistry
@@ -208,7 +210,7 @@ private fun HomeScreenContent(
     SettingsColumn {
         SectionHeader(stringResource(R.string.home_section_setup))
         SettingsGroup(
-            listOf(
+            listOf<@Composable (Shape) -> Unit>(
                 // 1. IME enabled
                 {
                     SettingsItem(
@@ -265,7 +267,9 @@ private fun HomeScreenContent(
                         shape = it,
                     )
                 },
-                // 5. LLM post-processing - optional, always clickable (its settings live there)
+                // 5. LLM post-processing - optional, always clickable (its settings live there);
+                // only where llama.cpp is built for the device (64-bit)
+            ) + if (!LlamaNative.isSupported) emptyList() else listOf<@Composable (Shape) -> Unit>(
                 {
                     SettingsItem(
                         icon = Icons.Rounded.AutoFixHigh,

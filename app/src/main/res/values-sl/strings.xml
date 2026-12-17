@@ -220,12 +220,12 @@
     <string name="nav_title_postprocess_model">Model za naknadno obdelavo</string>
     <string name="nav_title_postprocess_apps">Aplikacije</string>
     <string name="home_postprocess_on">Naknadna obdelava vklopljena</string>
-    <string name="home_postprocess_on_subtitle">Jezikovni model izboljša narekovano besedilo v izbranih aplikacijah.</string>
+    <string name="home_postprocess_on_subtitle">Jezikovni model v izbranih aplikacijah odstrani vaše izgovorjene popravke.</string>
     <string name="home_postprocess_off">Naknadna obdelava (izbirno)</string>
-    <string name="home_postprocess_off_subtitle">Naj jezikovni model izboljša ločila, slovnico in številke.</string>
-    <string name="pp_intro">Po vsakem nareku majhen jezikovni model v tem telefonu popravi ločila, velike začetnice, slovnico in črkovanje ter zapiše števila s številkami. Samo v izbranih aplikacijah, za angleščino, nemščino, francoščino, španščino in italijanščino. To traja nekaj sekund in zahteva več GB pomnilnika.</string>
+    <string name="home_postprocess_off_subtitle">Naj jezikovni model odstrani izgovorjene popravke.</string>
+    <string name="pp_intro">Po vsakem nareku majhen jezikovni model v tem telefonu odstrani, kar ste med govorjenjem popravili: »kruh, mleko, med? Ne, čakaj, brez medu, ampak češnje« postane »kruh, mleko in češnje«. Vse drugo ostane, kot je bilo narekovano. Samo v izbranih aplikacijah, v angleščini, nemščini, francoščini, španščini in italijanščini. Traja nekaj sekund in porabi do 2 GB pomnilnika.</string>
     <string name="pp_enable">Uporabi naknadno obdelavo</string>
-    <string name="pp_enable_subtitle">Izboljšaj narekovano besedilo v izbranih aplikacijah</string>
+    <string name="pp_enable_subtitle">Odstrani izgovorjene popravke v izbranih aplikacijah</string>
     <string name="pp_section_setup">Nastavitev</string>
     <string name="pp_model">Model</string>
     <string name="pp_model_none">Noben model ni nameščen</string>

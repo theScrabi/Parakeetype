@@ -220,12 +220,12 @@
     <string name="nav_title_postprocess_model">Model przetwarzania końcowego</string>
     <string name="nav_title_postprocess_apps">Aplikacje</string>
     <string name="home_postprocess_on">Przetwarzanie końcowe włączone</string>
-    <string name="home_postprocess_on_subtitle">Model językowy poprawia dyktowany tekst w wybranych aplikacjach.</string>
+    <string name="home_postprocess_on_subtitle">Model językowy usuwa Twoje wypowiedziane autopoprawki w wybranych aplikacjach.</string>
     <string name="home_postprocess_off">Przetwarzanie końcowe (opcjonalne)</string>
-    <string name="home_postprocess_off_subtitle">Pozwól modelowi językowemu poprawić interpunkcję, gramatykę i liczby.</string>
-    <string name="pp_intro">Po każdym dyktowaniu mały model językowy na tym telefonie poprawia interpunkcję, wielkość liter, gramatykę i pisownię oraz zapisuje liczby cyframi. Tylko w wybranych aplikacjach, dla angielskiego, niemieckiego, francuskiego, hiszpańskiego i włoskiego. Trwa to kilka sekund i wymaga kilku GB pamięci.</string>
+    <string name="home_postprocess_off_subtitle">Pozwól modelowi językowemu usuwać wypowiedziane autopoprawki.</string>
+    <string name="pp_intro">Po każdym dyktowaniu mały model językowy na tym telefonie usuwa to, co poprawiłeś w trakcie mówienia: „chleb, mleko, miód? Nie, czekaj, bez miodu, tylko wiśnie” zmienia się w „chleb, mleko i wiśnie”. Reszta pozostaje tak, jak podyktowano. Tylko w wybranych aplikacjach, po angielsku, niemiecku, francusku, hiszpańsku i włosku. Trwa to kilka sekund i zajmuje do 2 GB pamięci.</string>
     <string name="pp_enable">Używaj przetwarzania końcowego</string>
-    <string name="pp_enable_subtitle">Poprawiaj dyktowany tekst w wybranych aplikacjach</string>
+    <string name="pp_enable_subtitle">Usuwaj wypowiedziane autopoprawki w wybranych aplikacjach</string>
     <string name="pp_section_setup">Konfiguracja</string>
     <string name="pp_model">Model</string>
     <string name="pp_model_none">Brak zainstalowanego modelu</string>

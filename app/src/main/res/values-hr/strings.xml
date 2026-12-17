@@ -220,12 +220,12 @@
     <string name="nav_title_postprocess_model">Model naknadne obrade</string>
     <string name="nav_title_postprocess_apps">Aplikacije</string>
     <string name="home_postprocess_on">Naknadna obrada uključena</string>
-    <string name="home_postprocess_on_subtitle">Jezični model dorađuje izdiktirani tekst u odabranim aplikacijama.</string>
+    <string name="home_postprocess_on_subtitle">Jezični model u odabranim aplikacijama uklanja vaše izgovorene ispravke.</string>
     <string name="home_postprocess_off">Naknadna obrada (neobavezno)</string>
-    <string name="home_postprocess_off_subtitle">Neka jezični model doradi interpunkciju, gramatiku i brojeve.</string>
-    <string name="pp_intro">Nakon svakog diktiranja mali jezični model na ovom telefonu ispravlja interpunkciju, velika slova, gramatiku i pravopis te piše brojeve znamenkama. Samo u odabranim aplikacijama, za engleski, njemački, francuski, španjolski i talijanski. To traje nekoliko sekundi i zahtijeva nekoliko GB memorije.</string>
+    <string name="home_postprocess_off_subtitle">Neka jezični model ukloni izgovorene ispravke.</string>
+    <string name="pp_intro">Nakon svakog diktiranja mali jezični model na ovom telefonu uklanja ono što ste ispravili dok ste govorili: „kruh, mlijeko, med? Ne, čekaj, bez meda, nego trešnje” postaje „kruh, mlijeko i trešnje”. Sve ostalo ostaje kako je izdiktirano. Samo u odabranim aplikacijama, na engleskom, njemačkom, francuskom, španjolskom i talijanskom. Traje nekoliko sekundi i zauzima do 2 GB memorije.</string>
     <string name="pp_enable">Koristi naknadnu obradu</string>
-    <string name="pp_enable_subtitle">Dorađuj izdiktirani tekst u odabranim aplikacijama</string>
+    <string name="pp_enable_subtitle">Ukloni izgovorene ispravke u odabranim aplikacijama</string>
     <string name="pp_section_setup">Postavljanje</string>
     <string name="pp_model">Model</string>
     <string name="pp_model_none">Nijedan model nije instaliran</string>

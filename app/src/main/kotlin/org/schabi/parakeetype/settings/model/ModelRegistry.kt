@@ -157,35 +157,32 @@ private val voxtralMini = ModelInfo(
     ),
 )
 
-// Post-processing models: onnx-community int4 exports of Qwen 3 1.7B and Qwen 2.5 0.5B Instruct
-// (Apache 2.0). Archives built by devtools/package-postprocess-model.sh; the benchmark that
-// chose them is PostProcessBenchmarkTest (Qwen 2.5 1.5B was dropped: no better than 1.7B).
+// Post-processing models: Q4_K_M GGUF builds of Qwen 3 1.7B (ggml-org, the llama.cpp project)
+// and Qwen 2.5 0.5B Instruct (Qwen), both Apache 2.0, run by llama.cpp. Archives built by
+// devtools/package-postprocess-model.sh. The onnx-community ONNX exports were dropped: on the
+// self-correction task they resolved about 1 of 8 cases where the GGUF build resolves 6-7.
 private val qwen3 = ModelInfo(
     id = ModelId.QWEN3_1_7B,
     displayName = "Qwen 3 1.7B",
-    description = "Alibaba's Qwen 3 (1.7B parameters, 4-bit). Fixes punctuation, capitalisation, " +
-            "grammar and numbers reliably and leaves correct text alone. Needs about 3.5 GB of RAM " +
-            "while loaded - for phones with 8 GB of RAM or more.",
-    approximateSizeMb = 2_160,
+    description = "Alibaba's Qwen 3 (1.7B parameters, 4-bit). Resolves most spoken self-corrections " +
+            "and leaves other text alone. Needs about 2 GB of RAM while loaded - for phones with 8 GB " +
+            "of RAM or more.",
+    approximateSizeMb = 1_280,
     archiveUrl = "$POSTPROCESS_ARCHIVE_RELEASE/qwen3-1.7b-postprocess.zip",
     files = listOf(
-        ModelFile("model.onnx", "3763020b62164be3d9c31dc6b15aa042052f5a9da846e991f6c45e0f1a6dced7"),
-        ModelFile("tokenizer.json", "e7a95fce95bf5b0946d0ddb3f9d7caa030b7e850bbe92b0edb26bcf563e9f3d5"),
-        ModelFile("config.json", "d443f9cfc878a105bd075083230394623e477574e47061784744534361214d00"),
+        ModelFile("model.gguf", "d2387ca2dbfee2ffabce7120d3770dadca0b293052bc2f0e138fdc940d9bc7b5"),
     ),
 )
 
 private val qwen25 = ModelInfo(
     id = ModelId.QWEN2_5_0_5B,
     displayName = "Qwen 2.5 0.5B",
-    description = "Alibaba's Qwen 2.5 Instruct (0.5B parameters, 4-bit). Small and fast, but " +
-            "less accurate: it fixes most punctuation, yet now and then changes a word. Needs about " +
-            "1.9 GB of RAM while loaded - for phones with less than 8 GB of RAM.",
-    approximateSizeMb = 800,
+    description = "Alibaba's Qwen 2.5 Instruct (0.5B parameters, 4-bit). Small and fast, but resolves " +
+            "far fewer self-corrections. Needs about 0.8 GB of RAM while loaded - for phones with less " +
+            "than 8 GB of RAM.",
+    approximateSizeMb = 490,
     archiveUrl = "$POSTPROCESS_ARCHIVE_RELEASE/qwen2.5-0.5b-postprocess.zip",
     files = listOf(
-        ModelFile("model.onnx", "09235a3b1c135cd04ef570e5053b5c079e028078a2cc5f76ba6a251e91bf3296"),
-        ModelFile("tokenizer.json", "a8506e7111b80c6d8635951a02eab0f4e1a8e4e5772da83846579e97b16f61bf"),
-        ModelFile("config.json", "777e01f0fbb3346eb229cb6fb278ed6533c1e4dcb9ebf4bed0f6e94ef17fa1b5"),
+        ModelFile("model.gguf", "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db"),
     ),
 )

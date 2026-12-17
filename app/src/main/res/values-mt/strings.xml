@@ -220,12 +220,12 @@
     <string name="nav_title_postprocess_model">Mudell tal-proċessar ta\' wara</string>
     <string name="nav_title_postprocess_apps">Applikazzjonijiet</string>
     <string name="home_postprocess_on">Proċessar ta\' wara mixgħul</string>
-    <string name="home_postprocess_on_subtitle">Mudell tal-lingwa jirfina t-test iddettat fl-applikazzjonijiet magħżula.</string>
+    <string name="home_postprocess_on_subtitle">Mudell tal-lingwa jneħħi l-awtokorrezzjonijiet mitkellma tiegħek fl-apps magħżula.</string>
     <string name="home_postprocess_off">Proċessar ta\' wara (mhux obbligatorju)</string>
-    <string name="home_postprocess_off_subtitle">Ħalli mudell tal-lingwa jirfina l-punteġġjatura, il-grammatika u n-numri.</string>
-    <string name="pp_intro">Wara kull dettatura, mudell żgħir tal-lingwa fuq dan it-telefon jikkoreġi l-punteġġjatura, l-ittri kbar, il-grammatika u l-ortografija, u jikteb in-numri biċ-ċifri. Fl-applikazzjonijiet magħżula biss, għall-Ingliż, il-Ġermaniż, il-Franċiż, l-Ispanjol u t-Taljan. Jieħu ftit sekondi u jeħtieġ diversi GB ta\' memorja.</string>
+    <string name="home_postprocess_off_subtitle">Ħalli mudell tal-lingwa jneħħi l-awtokorrezzjonijiet mitkellma.</string>
+    <string name="pp_intro">Wara kull dettatura, mudell żgħir tal-lingwa fuq dan it-telefon ineħħi dak li kkoreġejt waqt li kont qed titkellem: “ħobż, ħalib, għasel? Le stenna, mhux għasel, imma ċirasa” isir “ħobż, ħalib u ċirasa”. Il-bqija jibqa’ kif iddettajt. Fl-apps magħżula biss, bl-Ingliż, il-Ġermaniż, il-Franċiż, l-Ispanjol u t-Taljan. Jieħu ftit sekondi u sa 2 GB ta’ memorja.</string>
     <string name="pp_enable">Uża l-proċessar ta\' wara</string>
-    <string name="pp_enable_subtitle">Irfina t-test iddettat fl-applikazzjonijiet magħżula</string>
+    <string name="pp_enable_subtitle">Neħħi l-awtokorrezzjonijiet mitkellma fl-apps magħżula</string>
     <string name="pp_section_setup">Konfigurazzjoni</string>
     <string name="pp_model">Mudell</string>
     <string name="pp_model_none">L-ebda mudell installat</string>

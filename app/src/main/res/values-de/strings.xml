@@ -246,12 +246,12 @@
     <string name="nav_title_postprocess_model">Nachbearbeitungsmodell</string>
     <string name="nav_title_postprocess_apps">Apps</string>
     <string name="home_postprocess_on">Nachbearbeitung an</string>
-    <string name="home_postprocess_on_subtitle">Ein Sprachmodell überarbeitet diktierten Text in den ausgewählten Apps.</string>
+    <string name="home_postprocess_on_subtitle">Ein Sprachmodell entfernt deine gesprochenen Selbstkorrekturen in den ausgewählten Apps.</string>
     <string name="home_postprocess_off">Nachbearbeitung (optional)</string>
-    <string name="home_postprocess_off_subtitle">Ein Sprachmodell Zeichensetzung, Grammatik und Zahlen überarbeiten lassen.</string>
-    <string name="pp_intro">Nach jedem Diktat korrigiert ein kleines Sprachmodell auf diesem Telefon Zeichensetzung, Groß- und Kleinschreibung, Grammatik und Rechtschreibung und schreibt Zahlen als Ziffern. Nur in den ausgewählten Apps, für Englisch, Deutsch, Französisch, Spanisch und Italienisch. Das dauert einige Sekunden und braucht mehrere GB Arbeitsspeicher.</string>
+    <string name="home_postprocess_off_subtitle">Lass ein Sprachmodell gesprochene Selbstkorrekturen entfernen.</string>
+    <string name="pp_intro">Nach jedem Diktat entfernt ein kleines Sprachmodell auf diesem Telefon, was du beim Sprechen korrigiert hast: „Brot, Milch, Honig? Oh warte, kein Honig, sondern Kirschen“ wird zu „Brot, Milch und Kirschen“. Alles andere bleibt wie diktiert. Nur in den ausgewählten Apps, für Englisch, Deutsch, Französisch, Spanisch und Italienisch. Es dauert einige Sekunden und braucht bis zu 2 GB Speicher.</string>
     <string name="pp_enable">Nachbearbeitung verwenden</string>
-    <string name="pp_enable_subtitle">Diktierten Text in den ausgewählten Apps überarbeiten</string>
+    <string name="pp_enable_subtitle">Gesprochene Selbstkorrekturen in den ausgewählten Apps entfernen</string>
     <string name="pp_section_setup">Einrichtung</string>
     <string name="pp_model">Modell</string>
     <string name="pp_model_none">Kein Modell installiert</string>

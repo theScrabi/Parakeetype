@@ -220,12 +220,12 @@
     <string name="nav_title_postprocess_model">Nabewerkingsmodel</string>
     <string name="nav_title_postprocess_apps">Apps</string>
     <string name="home_postprocess_on">Nabewerking aan</string>
-    <string name="home_postprocess_on_subtitle">Een taalmodel verfijnt gedicteerde tekst in de gekozen apps.</string>
+    <string name="home_postprocess_on_subtitle">Een taalmodel verwijdert je gesproken zelfcorrecties in de geselecteerde apps.</string>
     <string name="home_postprocess_off">Nabewerking (optioneel)</string>
-    <string name="home_postprocess_off_subtitle">Laat een taalmodel interpunctie, grammatica en getallen verfijnen.</string>
-    <string name="pp_intro">Na elk dictaat corrigeert een klein taalmodel op deze telefoon interpunctie, hoofdletters, grammatica en spelling, en schrijft getallen als cijfers. Alleen in de gekozen apps, voor Engels, Duits, Frans, Spaans en Italiaans. Dit duurt enkele seconden en vraagt meerdere GB geheugen.</string>
+    <string name="home_postprocess_off_subtitle">Laat een taalmodel gesproken zelfcorrecties verwijderen.</string>
+    <string name="pp_intro">Na elk dictaat verwijdert een klein taalmodel op deze telefoon wat je tijdens het spreken hebt gecorrigeerd: ‘brood, melk, honing? O wacht, geen honing, maar kersen’ wordt ‘brood, melk en kersen’. De rest blijft zoals gedicteerd. Alleen in de geselecteerde apps, voor Engels, Duits, Frans, Spaans en Italiaans. Het duurt een paar seconden en gebruikt tot 2 GB geheugen.</string>
     <string name="pp_enable">Nabewerking gebruiken</string>
-    <string name="pp_enable_subtitle">Gedicteerde tekst in de gekozen apps verfijnen</string>
+    <string name="pp_enable_subtitle">Gesproken zelfcorrecties verwijderen in de geselecteerde apps</string>
     <string name="pp_section_setup">Instellen</string>
     <string name="pp_model">Model</string>
     <string name="pp_model_none">Geen model geïnstalleerd</string>

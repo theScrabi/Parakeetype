@@ -242,12 +242,12 @@
     <string name="nav_title_postprocess_model">Post-processing model</string>
     <string name="nav_title_postprocess_apps">Apps</string>
     <string name="home_postprocess_on">Post-processing on</string>
-    <string name="home_postprocess_on_subtitle">A language model polishes dictated text in the selected apps.</string>
+    <string name="home_postprocess_on_subtitle">A language model removes your spoken self-corrections in the selected apps.</string>
     <string name="home_postprocess_off">Post-processing (optional)</string>
-    <string name="home_postprocess_off_subtitle">Let a language model polish punctuation, grammar and numbers.</string>
-    <string name="pp_intro">After each dictation, a small language model on this phone corrects punctuation, capitalization, grammar and spelling, and writes numbers as digits. Only in the selected apps, for English, German, French, Spanish and Italian. It takes a few seconds and several GB of memory.</string>
+    <string name="home_postprocess_off_subtitle">Let a language model remove spoken self-corrections.</string>
+    <string name="pp_intro">After each dictation, a small language model on this phone removes what you corrected while speaking: “bread, milk, honey? Oh wait, no honey, but cherries” becomes “bread, milk and cherries”. Everything else stays as dictated. Only in the selected apps, for English, German, French, Spanish and Italian. It takes a few seconds and up to 2 GB of memory.</string>
     <string name="pp_enable">Use post-processing</string>
-    <string name="pp_enable_subtitle">Polish dictated text in the selected apps</string>
+    <string name="pp_enable_subtitle">Remove spoken self-corrections in the selected apps</string>
     <string name="pp_section_setup">Setup</string>
     <string name="pp_model">Model</string>
     <string name="pp_model_none">No model installed</string>

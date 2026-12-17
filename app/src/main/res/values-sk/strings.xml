@@ -220,12 +220,12 @@
     <string name="nav_title_postprocess_model">Model následného spracovania</string>
     <string name="nav_title_postprocess_apps">Aplikácie</string>
     <string name="home_postprocess_on">Následné spracovanie zapnuté</string>
-    <string name="home_postprocess_on_subtitle">Jazykový model upravuje diktovaný text vo vybraných aplikáciách.</string>
+    <string name="home_postprocess_on_subtitle">Jazykový model vo vybraných aplikáciách odstráni vaše vyslovené opravy.</string>
     <string name="home_postprocess_off">Následné spracovanie (voliteľné)</string>
-    <string name="home_postprocess_off_subtitle">Nechajte jazykový model upraviť interpunkciu, gramatiku a čísla.</string>
-    <string name="pp_intro">Po každom diktovaní malý jazykový model v tomto telefóne opraví interpunkciu, veľké písmená, gramatiku a pravopis a zapíše čísla číslicami. Len vo vybraných aplikáciách, pre angličtinu, nemčinu, francúzštinu, španielčinu a taliančinu. Trvá to niekoľko sekúnd a potrebuje niekoľko GB pamäte.</string>
+    <string name="home_postprocess_off_subtitle">Nechajte jazykový model odstrániť vyslovené opravy.</string>
+    <string name="pp_intro">Po každom diktovaní malý jazykový model v tomto telefóne odstráni to, čo ste počas hovorenia opravili: „chlieb, mlieko, med? Nie počkaj, med nie, ale čerešne“ sa zmení na „chlieb, mlieko a čerešne“. Všetko ostatné zostane, ako bolo nadiktované. Len vo vybraných aplikáciách, v angličtine, nemčine, francúzštine, španielčine a taliančine. Trvá to niekoľko sekúnd a zaberie až 2 GB pamäte.</string>
     <string name="pp_enable">Používať následné spracovanie</string>
-    <string name="pp_enable_subtitle">Upravovať diktovaný text vo vybraných aplikáciách</string>
+    <string name="pp_enable_subtitle">Odstraňovať vyslovené opravy vo vybraných aplikáciách</string>
     <string name="pp_section_setup">Nastavenie</string>
     <string name="pp_model">Model</string>
     <string name="pp_model_none">Nie je nainštalovaný žiadny model</string>

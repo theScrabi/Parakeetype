@@ -44,29 +44,6 @@ class PostProcessPolicyTest {
         assertThat(PostProcessPolicy.appliesTo(true, apps, null)).isFalse()
     }
 
-    @Test
-    fun `language uses the first known source and skips unsupported ones`() {
-        assertThat(PostProcessPolicy.language("de", "en", "fr")).isEqualTo("de")
-        assertThat(PostProcessPolicy.language(null, "fr-CA", "en")).isEqualTo("fr")
-        assertThat(PostProcessPolicy.language(null, null, "it_IT")).isEqualTo("it")
-        assertThat(PostProcessPolicy.language(null, "pl", "en")).isNull()
-        assertThat(PostProcessPolicy.language(null, null, null)).isNull()
-    }
-
-    @Test
-    fun `detected language tolerates a wrong top guess but not a confident unsupported one`() {
-        val p = PostProcessPolicy
-        assertThat(p.detectedLanguage(listOf("de-DE" to 0.9f), "en")).isEqualTo("de")
-        // Short German ranked as Dutch, German close behind.
-        assertThat(p.detectedLanguage(listOf("nl" to 0.45f, "de" to 0.4f), "en")).isEqualTo("de")
-        // Unsure and nothing supported: the device language.
-        assertThat(p.detectedLanguage(listOf("af" to 0.3f, "nl" to 0.2f), "de")).isEqualTo("de")
-        assertThat(p.detectedLanguage(emptyList(), "it")).isEqualTo("it")
-        // Confidently Polish: skip rather than translate.
-        assertThat(p.detectedLanguage(listOf("pl" to 0.95f, "de" to 0.02f), "de")).isNull()
-        assertThat(p.detectedLanguage(listOf("af" to 0.3f), "pl")).isNull()
-    }
-
     private fun gen(text: String, hitLimit: Boolean = false) =
         LlmPostProcessor.Generation(text, 0, 0, hitLimit, 0, 0)
 
@@ -75,8 +52,6 @@ class PostProcessPolicyTest {
         val input = "ich habe morgen um drei uhr einen termin beim arzt"
         assertThat(LlmPostProcessor.guard(input, gen("Ich habe morgen um 3 Uhr einen Termin beim Arzt.")))
             .isEqualTo("Ich habe morgen um 3 Uhr einen Termin beim Arzt.")
-        assertThat(LlmPostProcessor.guard("hello there", gen("<transcript>\nHello there.\n</transcript>")))
-            .isEqualTo("Hello there.")
         assertThat(LlmPostProcessor.guard("hello there", gen("\"Hello there.\""))).isEqualTo("Hello there.")
     }
 

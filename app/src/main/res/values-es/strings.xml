@@ -221,12 +221,12 @@
     <string name="nav_title_postprocess_model">Modelo de posprocesamiento</string>
     <string name="nav_title_postprocess_apps">Aplicaciones</string>
     <string name="home_postprocess_on">Posprocesamiento activado</string>
-    <string name="home_postprocess_on_subtitle">Un modelo de lenguaje pule el texto dictado en las aplicaciones elegidas.</string>
+    <string name="home_postprocess_on_subtitle">Un modelo de lenguaje elimina tus autocorrecciones habladas en las apps seleccionadas.</string>
     <string name="home_postprocess_off">Posprocesamiento (opcional)</string>
-    <string name="home_postprocess_off_subtitle">Deja que un modelo de lenguaje pula la puntuación, la gramática y los números.</string>
-    <string name="pp_intro">Tras cada dictado, un pequeño modelo de lenguaje en este teléfono corrige la puntuación, las mayúsculas, la gramática y la ortografía, y escribe los números en cifras. Solo en las aplicaciones elegidas, en inglés, alemán, francés, español e italiano. Tarda unos segundos y necesita varios GB de memoria.</string>
+    <string name="home_postprocess_off_subtitle">Deja que un modelo de lenguaje elimine las autocorrecciones habladas.</string>
+    <string name="pp_intro">Después de cada dictado, un pequeño modelo de lenguaje en este teléfono elimina lo que corregiste al hablar: «pan, leche, miel? Ah no, nada de miel, mejor cerezas» se convierte en «pan, leche y cerezas». Todo lo demás queda tal como lo dictaste. Solo en las apps seleccionadas, en inglés, alemán, francés, español e italiano. Tarda unos segundos y usa hasta 2 GB de memoria.</string>
     <string name="pp_enable">Usar posprocesamiento</string>
-    <string name="pp_enable_subtitle">Pulir el texto dictado en las aplicaciones elegidas</string>
+    <string name="pp_enable_subtitle">Eliminar autocorrecciones habladas en las apps seleccionadas</string>
     <string name="pp_section_setup">Configuración</string>
     <string name="pp_model">Modelo</string>
     <string name="pp_model_none">Ningún modelo instalado</string>

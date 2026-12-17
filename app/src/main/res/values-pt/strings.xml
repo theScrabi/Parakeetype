@@ -221,12 +221,12 @@
     <string name="nav_title_postprocess_model">Modelo de pós-processamento</string>
     <string name="nav_title_postprocess_apps">Apps</string>
     <string name="home_postprocess_on">Pós-processamento ativado</string>
-    <string name="home_postprocess_on_subtitle">Um modelo de linguagem aperfeiçoa o texto ditado nas apps selecionadas.</string>
+    <string name="home_postprocess_on_subtitle">Um modelo de linguagem remove as tuas autocorreções faladas nas apps selecionadas.</string>
     <string name="home_postprocess_off">Pós-processamento (opcional)</string>
-    <string name="home_postprocess_off_subtitle">Deixe um modelo de linguagem aperfeiçoar a pontuação, a gramática e os números.</string>
-    <string name="pp_intro">Após cada ditado, um pequeno modelo de linguagem neste telefone corrige a pontuação, as maiúsculas, a gramática e a ortografia, e escreve os números em algarismos. Só nas apps selecionadas, em inglês, alemão, francês, espanhol e italiano. Demora alguns segundos e precisa de vários GB de memória.</string>
+    <string name="home_postprocess_off_subtitle">Deixa um modelo de linguagem remover autocorreções faladas.</string>
+    <string name="pp_intro">Após cada ditado, um pequeno modelo de linguagem neste telemóvel remove o que corrigiste ao falar: «pão, leite, mel? Ah, espera, mel não, mas cerejas» passa a «pão, leite e cerejas». O resto fica como foi ditado. Apenas nas apps selecionadas, em inglês, alemão, francês, espanhol e italiano. Demora alguns segundos e usa até 2 GB de memória.</string>
     <string name="pp_enable">Usar pós-processamento</string>
-    <string name="pp_enable_subtitle">Aperfeiçoar o texto ditado nas apps selecionadas</string>
+    <string name="pp_enable_subtitle">Remover autocorreções faladas nas apps selecionadas</string>
     <string name="pp_section_setup">Configuração</string>
     <string name="pp_model">Modelo</string>
     <string name="pp_model_none">Nenhum modelo instalado</string>

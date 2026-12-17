@@ -12,6 +12,7 @@ plugins {
 
 configure<ApplicationExtension> {
     namespace = "org.schabi.parakeetype"
+    ndkVersion = "30.0.16248370"
     compileSdk {
         version = release(37) { minorApiLevel = 1 }
     }
@@ -24,6 +25,22 @@ configure<ApplicationExtension> {
         versionName = "0.7.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+
+        externalNativeBuild {
+            cmake {
+                // llama.cpp for the post-processing LLM: 64-bit only (phones that can hold the
+                // model are arm64; x86_64 for the emulator). Other ABIs simply lack the feature.
+                abiFilters += listOf("arm64-v8a", "x86_64")
+                // Optimised in debug builds too: an unoptimised ggml is unusably slow.
+                arguments += "-DCMAKE_BUILD_TYPE=Release"
+            }
+        }
+    }
+    externalNativeBuild {
+        cmake {
+            path = file("src/main/cpp/CMakeLists.txt")
+            version = "4.1.2"
+        }
     }
 
     buildTypes {
@@ -192,7 +209,7 @@ dependencies {
     // Real-audio integration tests: JVM ONNX Runtime + Robolectric for android.util.Log shim
     testImplementation("com.microsoft.onnxruntime:onnxruntime:1.32.0")
     testImplementation("org.robolectric:robolectric:4.18.1")
-    // Real org.json for JVM tests (android.jar only has stubs); used by the Qwen tokenizer
+    // Real org.json for JVM tests (android.jar only has stubs)
     testImplementation("org.json:json:20250517")
     androidTestImplementation("androidx.test.ext:junit:1.3.0")
     androidTestImplementation("androidx.test.espresso:espresso-core:3.7.0")
@@ -209,8 +226,4 @@ dependencies {
 tasks.withType<Test> {
     maxHeapSize = "2G"
     systemProperty("test.model.dir", project.findProperty("test.model.dir") as String?)
-    // Post-processing benchmark (PostProcessBenchmarkTest): model dir, model list, threads, …
-    for (key in listOf("pp.model.dir", "pp.model", "pp.threads", "pp.prompt", "pp.limit", "pp.lang")) {
-        (project.findProperty(key) as String?)?.let { systemProperty(key, it) }
-    }
 }

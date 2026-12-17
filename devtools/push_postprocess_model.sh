@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# Streams one post-processing benchmark model (see fetch-postprocess-models.sh) plus the
+# Streams one post-processing benchmark model (a directory with model.gguf) plus the
 # benchmark corpus into the DEBUG app's internal storage (files/pp-models/<model>/), for
 # PostProcessDeviceBenchmark. Streams through run-as, so no staging copy on the device
-# (the 1.7B model is >2 GB). Emulator only: set ANDROID_SERIAL=emulator-….
+# (the 1.7B model is >1 GB). Emulator only: set ANDROID_SERIAL=emulator-….
 #
-#   ANDROID_SERIAL=emulator-5554 devtools/push_postprocess_model.sh qwen25-05b
-#   ANDROID_SERIAL=emulator-5554 devtools/push_postprocess_model.sh --remove qwen25-05b
+#   ANDROID_SERIAL=emulator-5554 devtools/push_postprocess_model.sh qwen3-17b
+#   ANDROID_SERIAL=emulator-5554 devtools/push_postprocess_model.sh --remove qwen3-17b
 set -euo pipefail
 
 PACKAGE="org.schabi.parakeetype"
@@ -31,7 +31,7 @@ push() { # <local> <remote, relative to the app dir>
 name="$1"
 src="$PP_MODEL_DIR/$name"
 adb shell "run-as $PACKAGE mkdir -p files/pp-models/$name"
-for f in model.onnx tokenizer.json config.json; do
+for f in model.gguf; do
   echo "→ $name/$f ($(du -h "$src/$f" | cut -f1))"
   push "$src/$f" "files/pp-models/$name/$f"
 done

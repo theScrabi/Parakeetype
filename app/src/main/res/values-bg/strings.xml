@@ -220,12 +220,12 @@
     <string name="nav_title_postprocess_model">Модел за последваща обработка</string>
     <string name="nav_title_postprocess_apps">Приложения</string>
     <string name="home_postprocess_on">Последващата обработка е включена</string>
-    <string name="home_postprocess_on_subtitle">Езиков модел подобрява диктувания текст в избраните приложения.</string>
+    <string name="home_postprocess_on_subtitle">Езиков модел премахва изговорените ви самопоправки в избраните приложения.</string>
     <string name="home_postprocess_off">Последваща обработка (по избор)</string>
-    <string name="home_postprocess_off_subtitle">Езиков модел да подобрява пунктуацията, граматиката и числата.</string>
-    <string name="pp_intro">След всяко диктуване малък езиков модел на този телефон поправя пунктуацията, главните букви, граматиката и правописа и изписва числата с цифри. Само в избраните приложения, за английски, немски, френски, испански и италиански. Отнема няколко секунди и изисква няколко ГБ памет.</string>
+    <string name="home_postprocess_off_subtitle">Оставете езиков модел да премахва изговорените самопоправки.</string>
+    <string name="pp_intro">След всяка диктовка малък езиков модел на този телефон премахва това, което сте поправили, докато говорите: „хляб, мляко, мед? А не, чакай, без мед, а череши“ става „хляб, мляко и череши“. Всичко останало остава както е продиктувано. Само в избраните приложения, на английски, немски, френски, испански и италиански. Отнема няколко секунди и до 2 GB памет.</string>
     <string name="pp_enable">Използване на последваща обработка</string>
-    <string name="pp_enable_subtitle">Подобряване на диктувания текст в избраните приложения</string>
+    <string name="pp_enable_subtitle">Премахване на изговорените самопоправки в избраните приложения</string>
     <string name="pp_section_setup">Настройка</string>
     <string name="pp_model">Модел</string>
     <string name="pp_model_none">Няма инсталиран модел</string>

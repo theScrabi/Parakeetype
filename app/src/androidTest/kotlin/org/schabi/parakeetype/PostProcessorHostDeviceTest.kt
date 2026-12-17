@@ -9,9 +9,8 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
-import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
-import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Assume.assumeTrue
 import org.junit.Test
@@ -23,8 +22,8 @@ import org.schabi.parakeetype.settings.preferences.AppPreferences
 
 /**
  * End-to-end check of [PostProcessorHost] with an installed post-processing model (skipped
- * without one): whitelist, model resolution and load, language detection, generation and the
- * guard. Run with the app stopped (it uses the app's DataStore from the test process):
+ * without one): whitelist, cue filter, model resolution and load, generation and the
+ * self-correction guard. Run with the app stopped (it uses the app's DataStore from the test process):
  *
  *   adb -s emulator-5554 shell am force-stop org.schabi.parakeetype
  *   ANDROID_SERIAL=emulator-5554 ./gradlew connectedDebugAndroidTest \
@@ -34,7 +33,7 @@ import org.schabi.parakeetype.settings.preferences.AppPreferences
 class PostProcessorHostDeviceTest {
 
     @Test
-    fun polishesTranscriptForWhitelistedAppOnly() = runBlocking {
+    fun foldsSelfCorrectionForWhitelistedAppOnly() = runBlocking {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
         assumeTrue(ModelRegistry.postProcessing.any { ModelStorageManager.isModelReady(context, it) })
         val prefs = AppPreferences(context)
@@ -48,13 +47,15 @@ class PostProcessorHostDeviceTest {
             assertTrue(host.appliesTo(TEST_PACKAGE))
             assertFalse(host.appliesTo("org.example.other"))
 
-            val input = "i have a meeting with the doctor tomorrow at three pm can you remind me"
+            // No correction word: kept without running the model.
+            assertNull(host.process("I have a meeting with the doctor tomorrow at three. Can you remind me?"))
+
+            val input = "Let's meet on Tuesday, no wait, Wednesday at noon."
             val start = System.currentTimeMillis()
             val output = host.process(input)
             Log.i(TAG, "\"$input\" -> \"$output\" in ${System.currentTimeMillis() - start} ms")
-            assertNotNull("the model left an unpunctuated sentence unchanged", output)
-            // Same words, only punctuation / casing / digits may change.
-            assertEquals(input.split(' ').size.toDouble(), output!!.split(' ').size.toDouble(), 3.0)
+            // The small model may fail (then the guard keeps the transcript), but never keeps the earlier version.
+            if (output != null) assertFalse(output, "Tuesday" in output)
         } finally {
             host.close()
             scope.cancel()

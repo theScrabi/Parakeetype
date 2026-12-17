@@ -220,12 +220,12 @@
     <string name="nav_title_postprocess_model">Järeltöötluse mudel</string>
     <string name="nav_title_postprocess_apps">Rakendused</string>
     <string name="home_postprocess_on">Järeltöötlus sees</string>
-    <string name="home_postprocess_on_subtitle">Keelemudel viimistleb dikteeritud teksti valitud rakendustes.</string>
+    <string name="home_postprocess_on_subtitle">Keelemudel eemaldab valitud rakendustes sinu suulised enesparandused.</string>
     <string name="home_postprocess_off">Järeltöötlus (valikuline)</string>
-    <string name="home_postprocess_off_subtitle">Lase keelemudelil viimistleda kirjavahemärke, grammatikat ja numbreid.</string>
-    <string name="pp_intro">Pärast iga dikteerimist parandab väike keelemudel selles telefonis kirjavahemärgid, suurtähed, grammatika ja õigekirja ning kirjutab arvud numbritega. Ainult valitud rakendustes, inglise, saksa, prantsuse, hispaania ja itaalia keeles. See võtab mõne sekundi ja vajab mitu GB mälu.</string>
+    <string name="home_postprocess_off_subtitle">Lase keelemudelil eemaldada suulised enesparandused.</string>
+    <string name="pp_intro">Pärast iga dikteerimist eemaldab väike keelemudel selles telefonis selle, mille rääkides parandasid: „leib, piim, mesi? Ei oota, mett mitte, vaid kirsid“ muutub „leib, piim ja kirsid“. Kõik muu jääb dikteeritud kujule. Ainult valitud rakendustes, inglise, saksa, prantsuse, hispaania ja itaalia keeles. See võtab mõne sekundi ja kuni 2 GB mälu.</string>
     <string name="pp_enable">Kasuta järeltöötlust</string>
-    <string name="pp_enable_subtitle">Viimistle dikteeritud teksti valitud rakendustes</string>
+    <string name="pp_enable_subtitle">Eemalda valitud rakendustes suulised enesparandused</string>
     <string name="pp_section_setup">Seadistamine</string>
     <string name="pp_model">Mudel</string>
     <string name="pp_model_none">Mudelit pole installitud</string>
