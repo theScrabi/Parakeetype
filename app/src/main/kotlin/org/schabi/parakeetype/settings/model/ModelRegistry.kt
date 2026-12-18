@@ -15,6 +15,10 @@ private const val MODEL_ARCHIVE_RELEASE =
 private const val PARAKEET_ULTRA_ARCHIVE =
     "https://github.com/theScrabi/Parakeetype/releases/download/v0.6.0/parakeetype_models.zip"
 
+/** Direct download link of the Parakeet Lithuanian archive (a release asset of the v0.7.0 release). */
+private const val PARAKEET_LITHUANIAN_ARCHIVE =
+    "https://github.com/theScrabi/Parakeetype/releases/download/v0.7.0/parakeet-lt-kmynas-int8.zip"
+
 /**
  * Direct download link of the Cohere Transcribe 2 Nano GGUF on Hugging Face (handy-computer's
  * Q4_K_M conversion, pinned revision). Not an archive: [ModelImporter] takes the bare file of a
@@ -150,7 +154,7 @@ private val parakeetLithuanian = ModelInfo(
             "for other languages use Parakeet Ultra.",
     approximateSizeMb = 910,
     // Converted from https://huggingface.co/kristijonas/kmynas-parakeet-lt-v4; the archive's NOTICE.txt lists the changes.
-    archiveUrl = MODEL_ARCHIVE_RELEASE,
+    archiveUrl = PARAKEET_LITHUANIAN_ARCHIVE,
     files = listOf(
         ModelFile("encoder.int8.onnx", "8f4dafb7d62ae117dc5f1133d44457b6ae8d4f91e6d899588581a519f14319dc"),
         ModelFile("decoder.int8.onnx", "78246a6d979ddecf47b3c66b2c332a32cb60abef75b019692b78f2bcb3d9aad2"),
