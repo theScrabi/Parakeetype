@@ -135,7 +135,7 @@
     <string name="model_active_label">Aktiv modell</string>
     <string name="dialog_delete_title">Bekräfta radering</string>
     <string name="dialog_delete_message">Vill du radera den här modellen? Det går inte att ångra.</string>
-    <string name="model_install_explanation">1. Ladda ned modellfilen (~%d MB, ett ZIP-arkiv) i webbläsaren.\n2. Tryck på ”Importera modellfil” och välj det nedladdade arkivet.\nEfter importen kan du radera arkivet från mappen Nedladdningar.</string>
+    <string name="model_install_explanation">1. Ladda ned modellfilen (~%d MB) i webbläsaren.\n2. Tryck på ”Importera modellfil” och välj det nedladdade arkivet.\nEfter importen kan du radera arkivet från mappen Nedladdningar.</string>
     <string name="action_download_in_browser">Ladda ned i webbläsaren</string>
     <string name="action_import_model_file">Importera modellfil</string>
     <string name="model_importing_format">Importerar… %d%%</string>
@@ -145,6 +145,21 @@
     <string name="model_import_missing_files">Arkivet är ofullständigt. Saknas: %s</string>
     <string name="model_import_corrupted">Arkivet är skadat (kontrollsumman stämmer inte): %s. Ladda ned det igen.</string>
     <string name="model_import_io_error">Importen misslyckades: %s</string>
+    <string name="nav_title_model_helper">Välj en modell</string>
+    <string name="model_helper_entry">Vilken modell passar mig?</string>
+    <string name="model_helper_entry_summary">Modellförslag för de språk du talar</string>
+    <string name="model_helper_intro">Ange de språk du dikterar på. Parakeetype föreslår den modell som känner igen dem bäst.</string>
+    <string name="model_helper_section_languages">Dina språk</string>
+    <string name="model_helper_primary">Huvudspråk</string>
+    <string name="model_helper_additional">Andra språk</string>
+    <string name="model_helper_additional_none">Inga</string>
+    <string name="model_helper_section_suggestions">Föreslagna modeller</string>
+    <string name="model_helper_recommended">Rekommenderas</string>
+    <string name="model_helper_alternative">Alternativ</string>
+    <string name="model_helper_unsupported">Känner inte igen %s.</string>
+    <string name="model_helper_better_overall">Ändå det bästa valet: den är mer exakt överlag. Modellen nedan känner igen %s.</string>
+    <string name="model_helper_no_primary">Känner inte igen ditt huvudspråk.</string>
+    <string name="model_helper_no_model">Ingen modell känner igen %s.</string>
 
     <!-- Inference service notifications -->
     <string name="notif_channel_name">Parakeetype rösttranskribering</string>

@@ -135,7 +135,7 @@
     <string name="model_active_label">Ενεργό μοντέλο</string>
     <string name="dialog_delete_title">Επιβεβαίωση διαγραφής</string>
     <string name="dialog_delete_message">Θέλετε σίγουρα να διαγράψετε αυτό το μοντέλο; Αυτή η ενέργεια δεν μπορεί να αναιρεθεί.</string>
-    <string name="model_install_explanation">1. Κατεβάστε το αρχείο του μοντέλου (~%d MB, ένα αρχείο ZIP) στο πρόγραμμα περιήγησης.\n2. Πατήστε «Εισαγωγή αρχείου μοντέλου» και επιλέξτε το αρχείο που κατεβάσατε.\nΜετά την εισαγωγή μπορείτε να διαγράψετε το αρχείο από τον φάκελο «Λήψεις».</string>
+    <string name="model_install_explanation">1. Κατεβάστε το αρχείο του μοντέλου (~%d MB) στο πρόγραμμα περιήγησης.\n2. Πατήστε «Εισαγωγή αρχείου μοντέλου» και επιλέξτε το αρχείο που κατεβάσατε.\nΜετά την εισαγωγή μπορείτε να διαγράψετε το αρχείο από τον φάκελο «Λήψεις».</string>
     <string name="action_download_in_browser">Λήψη στο πρόγραμμα περιήγησης</string>
     <string name="action_import_model_file">Εισαγωγή αρχείου μοντέλου</string>
     <string name="model_importing_format">Εισαγωγή… %d%%</string>
@@ -145,6 +145,21 @@
     <string name="model_import_missing_files">Το αρχείο είναι ελλιπές. Λείπουν: %s</string>
     <string name="model_import_corrupted">Το αρχείο είναι κατεστραμμένο (αναντιστοιχία αθροίσματος ελέγχου): %s. Κατεβάστε το ξανά.</string>
     <string name="model_import_io_error">Η εισαγωγή απέτυχε: %s</string>
+    <string name="nav_title_model_helper">Επιλογή μοντέλου</string>
+    <string name="model_helper_entry">Ποιο μοντέλο μού ταιριάζει;</string>
+    <string name="model_helper_entry_summary">Πρόταση μοντέλου για τις γλώσσες που μιλάτε</string>
+    <string name="model_helper_intro">Εισαγάγετε τις γλώσσες στις οποίες υπαγορεύετε. Το Parakeetype προτείνει το μοντέλο που τις αναγνωρίζει καλύτερα.</string>
+    <string name="model_helper_section_languages">Οι γλώσσες σας</string>
+    <string name="model_helper_primary">Κύρια γλώσσα</string>
+    <string name="model_helper_additional">Άλλες γλώσσες</string>
+    <string name="model_helper_additional_none">Καμία</string>
+    <string name="model_helper_section_suggestions">Προτεινόμενα μοντέλα</string>
+    <string name="model_helper_recommended">Προτείνεται</string>
+    <string name="model_helper_alternative">Εναλλακτική</string>
+    <string name="model_helper_unsupported">Δεν αναγνωρίζει: %s.</string>
+    <string name="model_helper_better_overall">Παραμένει η καλύτερη επιλογή: είναι συνολικά πιο ακριβές. Το παρακάτω μοντέλο αναγνωρίζει: %s.</string>
+    <string name="model_helper_no_primary">Δεν αναγνωρίζει την κύρια γλώσσα σας.</string>
+    <string name="model_helper_no_model">Κανένα μοντέλο δεν αναγνωρίζει: %s.</string>
 
     <!-- Inference service notifications -->
     <string name="notif_channel_name">Φωνητική μεταγραφή Parakeetype</string>

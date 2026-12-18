@@ -52,6 +52,13 @@ interface SpeechEngine {
     }
 
     /**
+     * `true` when the engine only writes Latin, Cyrillic and Greek script, so other scripts in
+     * its output are hallucinations that [InferenceRepository] strips. Engines that recognise
+     * e.g. Chinese or Arabic return `false`.
+     */
+    val restrictsScripts: Boolean get() = true
+
+    /**
      * Releases all native ONNX sessions and frees memory.
      * Safe to call even if [load] was never invoked.
      */

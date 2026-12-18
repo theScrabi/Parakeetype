@@ -135,7 +135,7 @@
     <string name="model_active_label">Actief model</string>
     <string name="dialog_delete_title">Verwijderen bevestigen</string>
     <string name="dialog_delete_message">Weet je zeker dat je dit model wilt verwijderen? Dit kan niet ongedaan worden gemaakt.</string>
-    <string name="model_install_explanation">1. Download het modelbestand (~%d MB, één ZIP-archief) in je browser.\n2. Tik op ‘Modelbestand importeren’ en kies het gedownloade archief.\nNa het importeren kun je het archief uit je map Downloads verwijderen.</string>
+    <string name="model_install_explanation">1. Download het modelbestand (~%d MB) in je browser.\n2. Tik op ‘Modelbestand importeren’ en kies het gedownloade archief.\nNa het importeren kun je het archief uit je map Downloads verwijderen.</string>
     <string name="action_download_in_browser">Downloaden in browser</string>
     <string name="action_import_model_file">Modelbestand importeren</string>
     <string name="model_importing_format">Importeren… %d%%</string>
@@ -145,6 +145,21 @@
     <string name="model_import_missing_files">Het archief is onvolledig. Ontbreekt: %s</string>
     <string name="model_import_corrupted">Het archief is beschadigd (checksum komt niet overeen): %s. Download het opnieuw.</string>
     <string name="model_import_io_error">Importeren mislukt: %s</string>
+    <string name="nav_title_model_helper">Kies een model</string>
+    <string name="model_helper_entry">Welk model past bij mij?</string>
+    <string name="model_helper_entry_summary">Modelsuggestie voor de talen die je spreekt</string>
+    <string name="model_helper_intro">Geef de talen op waarin je dicteert. Parakeetype stelt het model voor dat ze het best herkent.</string>
+    <string name="model_helper_section_languages">Jouw talen</string>
+    <string name="model_helper_primary">Hoofdtaal</string>
+    <string name="model_helper_additional">Andere talen</string>
+    <string name="model_helper_additional_none">Geen</string>
+    <string name="model_helper_section_suggestions">Voorgestelde modellen</string>
+    <string name="model_helper_recommended">Aanbevolen</string>
+    <string name="model_helper_alternative">Alternatief</string>
+    <string name="model_helper_unsupported">Herkent geen %s.</string>
+    <string name="model_helper_better_overall">Toch de beste keuze: over het geheel nauwkeuriger. Het model hieronder herkent %s.</string>
+    <string name="model_helper_no_primary">Herkent je hoofdtaal niet.</string>
+    <string name="model_helper_no_model">Geen enkel model herkent %s.</string>
 
     <!-- Inference service notifications -->
     <string name="notif_channel_name">Parakeetype spraaktranscriptie</string>

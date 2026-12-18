@@ -1273,6 +1273,10 @@ class InferenceRepository(
      */
     fun setLanguage(tag: String) = engine.setLanguage(tag)
 
+    /** [isScriptHallucination], for engines whose output is limited to the checked scripts. */
+    private fun scriptHallucination(text: String): Boolean =
+        engine.restrictsScripts && isScriptHallucination(text, engine.currentLanguage)
+
     /**
      * Applies grammar correction to [result] if it is a [TranscriptResult.Final].
      *
@@ -1304,9 +1308,10 @@ class InferenceRepository(
      *   model output is emitted as-is.  Useful for debugging whether cleaning causes drops.
      *   Defaults to `true` (post-processing active).
      * @param replacements The user's word / phrase replacements, applied with the other
-     *   post-processing (not when [postprocessingEnabled] is `false`). Only the chunked-TDT
-     *   streaming path applies them; the legacy path emits structurally cleaned text and
-     *   leaves the full cleaning to the keyboard's display re-clean.
+     *   post-processing (not when [postprocessingEnabled] is `false`). The chunked-TDT
+     *   streaming path applies them to partials and finals; the legacy path emits
+     *   structurally cleaned partials (the keyboard's display re-clean does the rest) and
+     *   fully cleaned finals, replacements included.
      * @param wordTimings When `true` every [TranscriptResult.Final] carries the timing and
      *   confidence of each of its words ([TranscriptResult.Final.words], positions from the
      *   chunks' [AudioChunk.timestampMs]). Only the chunked-TDT streaming path reports them.
@@ -1324,7 +1329,7 @@ class InferenceRepository(
         // below) so the repository stays functional.
         val streaming = engine as? ChunkStreamingEngine
         if (streaming == null) {
-            legacyTranscribe(audio, postprocessingEnabled, formatNumbersAsDigits).collect { send(it) }
+            legacyTranscribe(audio, postprocessingEnabled, formatNumbersAsDigits, replacements).collect { send(it) }
             return@channelFlow
         }
 
@@ -1509,7 +1514,7 @@ class InferenceRepository(
             else raw
             if (cleaned.isBlank()) return
             val confidence = utteranceConfidence()
-            val toSend = if (isScriptHallucination(cleaned, engine.currentLanguage)) {
+            val toSend = if (scriptHallucination(cleaned)) {
                 val stripped = stripScriptHallucinations(cleaned, engine.currentLanguage)
                 if (stripped == null) return
                 TranscriptResult.Partial(stripped, confidence = confidence)
@@ -1656,7 +1661,7 @@ class InferenceRepository(
             else raw
             val finalText = if (cleaned.isBlank()) raw else cleaned
             val base = TranscriptResult.Final(finalText, isUtteranceBoundary = isUtteranceBoundary, confidence = confidence)
-            val toSend = if (isScriptHallucination(finalText, engine.currentLanguage)) {
+            val toSend = if (scriptHallucination(finalText)) {
                 val stripped = stripScriptHallucinations(finalText, engine.currentLanguage)
                 if (stripped == null) {
                     Log.w(TAG, "[FINAL] entirely non-script after strip — suppressing")
@@ -1726,7 +1731,19 @@ class InferenceRepository(
         audio: Flow<AudioChunk>,
         postprocessingEnabled: Boolean,
         formatNumbersAsDigits: Boolean,
+        replacements: TextReplacements,
     ): Flow<TranscriptResult> = channelFlow<TranscriptResult> {
+        // Finals get the full cleaning, word replacements included, as on the streaming path:
+        // the keyboard's display re-clean leaves replacements out, and the recognition service
+        // uses the text as it is.
+        fun cleanFinal(text: String, isContinuation: Boolean): String =
+            if (postprocessingEnabled) text.cleanTranscript(
+                isContinuation,
+                language = engine.currentLanguage,
+                formatNumbersAsDigits = formatNumbersAsDigits,
+                replacements = replacements,
+            ) else text
+
         val window = ArrayDeque<ShortArray>()
         var windowSamples = 0
         var strideAccum = 0
@@ -1753,6 +1770,11 @@ class InferenceRepository(
         // inference often resolves uncertainty caused by hesitant speech or a long sentence,
         // allowing a natural stable-chunk trim to fire.  Reset to baseline on every trim.
         var dynamicStrideSamples = STRIDE_SAMPLES
+
+        // Real-time guard: the audio that arrived during the last partial's inference. The next
+        // partial waits for at least that much new audio, so an engine that re-decodes the whole
+        // window (Cohere) cannot fall ever further behind the microphone on a slow device.
+        var inferenceLagSamples = 0
 
         // Cold-stride confidence gate: track whether we have ever emitted a partial in
         // this session and how many consecutive low-confidence cold strides have been
@@ -1864,17 +1886,13 @@ class InferenceRepository(
                     }
                     // P3: guard against pattern-continuation re-emission on the boundary final.
                     val cleaned: TranscriptResult = (baseCleaned as? TranscriptResult.Final)?.let { final ->
-                        final.copy(text = guardFinalAgainstReemission(final.text, final.confidence))
+                        final.copy(text = cleanFinal(guardFinalAgainstReemission(final.text, final.confidence), isContinuation))
                     } ?: baseCleaned
                     Log.d(TAG, "[BOUNDARY] Final = ${cleaned.logLabel()}")
                     val cleanedText = (cleaned as? TranscriptResult.Final)?.text
                     // E3: strip non-script artefacts from the final instead of discarding the
                     // whole sentence. Only emit a Failure when nothing alphanumeric survives.
-                    val toSend = if (cleanedText != null && isScriptHallucination(
-                            cleanedText,
-                            language = engine.currentLanguage
-                        )
-                    ) {
+                    val toSend = if (cleanedText != null && scriptHallucination(cleanedText)) {
                         val stripped = stripScriptHallucinations(cleanedText, language = engine.currentLanguage)
                         if (stripped != null) {
                             Log.w(TAG, "[HALLUCINATION] stripped non-script chars from boundary final (${cleanedText.length} → ${stripped.length} chars)")
@@ -1939,7 +1957,7 @@ class InferenceRepository(
                 }
             }
 
-            if (windowSamples >= MIN_SAMPLES && strideAccum >= dynamicStrideSamples) {
+            if (windowSamples >= MIN_SAMPLES && strideAccum >= maxOf(dynamicStrideSamples, inferenceLagSamples)) {
                 strideWaitLogged = false  // reset for the next accumulation period
                 strideAccum = 0
                 val chunk = buildChunk()
@@ -1947,7 +1965,10 @@ class InferenceRepository(
 
                 // Run inference synchronously.  The AudioRecord coroutine is not
                 // blocked because it writes into the Channel.UNLIMITED buffer above.
+                val inferenceStart = System.nanoTime()
                 val result = engine.transcribe(chunk)
+                inferenceLagSamples = ((System.nanoTime() - inferenceStart) / 1_000_000L * SAMPLE_RATE / 1_000L)
+                    .toInt().coerceAtMost(MAX_WINDOW_SAMPLES)
                 Log.d(TAG, "[PARTIAL] raw   = ${result.logLabel()}")
 
                 // Snapshot the continuation flag but do NOT reset it yet - if this
@@ -1981,7 +2002,7 @@ class InferenceRepository(
                 // nothing alphanumeric survives the strip, the partial collapses to blank
                 // and is handled by the blank-stride branch below — never as a Failure,
                 // which would abort the whole recording on one bad token.
-                val hallucinated = isScriptHallucination(structuralTextRaw, language = engine.currentLanguage)
+                val hallucinated = scriptHallucination(structuralTextRaw)
                 val structuralText = if (hallucinated)
                     stripScriptHallucinations(structuralTextRaw, language = engine.currentLanguage) ?: ""
                 else structuralTextRaw
@@ -2135,7 +2156,7 @@ class InferenceRepository(
                             .lastOrNull()?.normalizedForComparison()
                         if (terminalWord != null && terminalWord == prevTerminalWord) {
                         Log.d(TAG, "[SENTENCE_FINAL] stable punctuation endpoint (${cleaned.text.length} chars)")
-                            val sentenceFinal = TranscriptResult.Final(cleaned.text, isUtteranceBoundary = true)
+                            val sentenceFinal = TranscriptResult.Final(cleanFinal(cleaned.text, isContinuation), isUtteranceBoundary = true)
                             send(applyGrammarCorrection(sentenceFinal, engine.currentLanguage))
                             // Reset the audio window: the sentence's audio has been fully
                             // committed and is no longer needed. The next sentence starts
@@ -2336,7 +2357,7 @@ class InferenceRepository(
             }
             // P3: guard against pattern-continuation re-emission on the final pass.
             val cleaned: TranscriptResult = (baseCleaned as? TranscriptResult.Final)?.let { final ->
-                final.copy(text = guardFinalAgainstReemission(final.text, final.confidence))
+                final.copy(text = cleanFinal(guardFinalAgainstReemission(final.text, final.confidence), isContinuationAfterTrim))
             } ?: baseCleaned
             Log.d(TAG, "[FINAL] clean = ${cleaned.logLabel()}")
 
@@ -2364,7 +2385,7 @@ class InferenceRepository(
             // E3: strip non-script artefacts from the final instead of discarding the whole
             // sentence. Only emit a Failure when nothing alphanumeric survives the strip.
             val finalToSend =
-                if (finalText != null && isScriptHallucination(finalText, language = engine.currentLanguage)) {
+                if (finalText != null && scriptHallucination(finalText)) {
                     val stripped = stripScriptHallucinations(finalText, language = engine.currentLanguage)
                     if (stripped != null) {
                         Log.w(TAG, "[HALLUCINATION] stripped non-script chars from final (${finalText.length} → ${stripped.length} chars)")

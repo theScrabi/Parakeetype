@@ -29,6 +29,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
@@ -202,6 +203,14 @@ class InferenceService : LifecycleService() {
                 currentModelId = modelId
                 memoryUnloaded = false  // a model change supersedes any memory-pressure unload
                 reloadForModel(modelId)
+            }
+        }
+
+        // A language set later (the model screen's selection helper) reaches the loaded engine
+        // without a reload; a load applies the current one itself.
+        lifecycleScope.launch {
+            AppPreferences(applicationContext).forcedLanguage.distinctUntilChanged().drop(1).collect { lang ->
+                currentEngine?.setLanguage(lang ?: "auto")
             }
         }
 
@@ -418,7 +427,7 @@ class InferenceService : LifecycleService() {
             val startTime = System.currentTimeMillis()
             try {
                 // Closes the engine again when the service is destroyed during the load.
-                val engine = loadEngine(create = { SpeechEngineFactory.create(modelId) }, modelDir = modelDir) { engine ->
+                val engine = loadEngine(create = { SpeechEngineFactory.create(modelId, applicationInfo.nativeLibraryDir) }, modelDir = modelDir) { engine ->
                     // Apply forced-language preference so post-processing uses the correct locale.
                     // For Parakeet TDT, this does not affect ONNX inference (no language tensor in
                     // the current export) but controls filler removal and number normalisation.

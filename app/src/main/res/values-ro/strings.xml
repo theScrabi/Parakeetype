@@ -135,7 +135,7 @@
     <string name="model_active_label">Model activ</string>
     <string name="dialog_delete_title">Confirmați ștergerea</string>
     <string name="dialog_delete_message">Sigur doriți să ștergeți acest model? Acțiunea nu poate fi anulată.</string>
-    <string name="model_install_explanation">1. Descărcați fișierul modelului (~%d MB, o arhivă ZIP) în browser.\n2. Atingeți „Importați fișierul modelului” și alegeți arhiva descărcată.\nDupă import, puteți șterge arhiva din dosarul Descărcări.</string>
+    <string name="model_install_explanation">1. Descărcați fișierul modelului (~%d MB) în browser.\n2. Atingeți „Importați fișierul modelului” și alegeți arhiva descărcată.\nDupă import, puteți șterge arhiva din dosarul Descărcări.</string>
     <string name="action_download_in_browser">Descărcați în browser</string>
     <string name="action_import_model_file">Importați fișierul modelului</string>
     <string name="model_importing_format">Se importă… %d%%</string>
@@ -145,6 +145,21 @@
     <string name="model_import_missing_files">Arhiva este incompletă. Lipsesc: %s</string>
     <string name="model_import_corrupted">Arhiva este deteriorată (suma de control nu corespunde): %s. Descărcați-o din nou.</string>
     <string name="model_import_io_error">Importul nu a reușit: %s</string>
+    <string name="nav_title_model_helper">Alegeți un model</string>
+    <string name="model_helper_entry">Ce model mi se potrivește?</string>
+    <string name="model_helper_entry_summary">Sugestie de model pentru limbile pe care le vorbiți</string>
+    <string name="model_helper_intro">Introduceți limbile în care dictați. Parakeetype sugerează modelul care le recunoaște cel mai bine.</string>
+    <string name="model_helper_section_languages">Limbile dvs.</string>
+    <string name="model_helper_primary">Limba principală</string>
+    <string name="model_helper_additional">Alte limbi</string>
+    <string name="model_helper_additional_none">Niciuna</string>
+    <string name="model_helper_section_suggestions">Modele sugerate</string>
+    <string name="model_helper_recommended">Recomandat</string>
+    <string name="model_helper_alternative">Alternativă</string>
+    <string name="model_helper_unsupported">Nu recunoaște: %s.</string>
+    <string name="model_helper_better_overall">Totuși cea mai bună alegere: per ansamblu este mai precis. Modelul de mai jos recunoaște: %s.</string>
+    <string name="model_helper_no_primary">Nu recunoaște limba dvs. principală.</string>
+    <string name="model_helper_no_model">Niciun model nu recunoaște: %s.</string>
 
     <!-- Inference service notifications -->
     <string name="notif_channel_name">Transcriere vocală Parakeetype</string>

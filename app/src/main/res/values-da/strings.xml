@@ -135,7 +135,7 @@
     <string name="model_active_label">Aktiv model</string>
     <string name="dialog_delete_title">Bekræft sletning</string>
     <string name="dialog_delete_message">Er du sikker på, at du vil slette denne model? Handlingen kan ikke fortrydes.</string>
-    <string name="model_install_explanation">1. Download modelfilen (~%d MB, ét ZIP-arkiv) i din browser.\n2. Tryk på \"Importér modelfil\", og vælg det downloadede arkiv.\nEfter importen kan du slette arkivet fra mappen Downloads.</string>
+    <string name="model_install_explanation">1. Download modelfilen (~%d MB) i din browser.\n2. Tryk på \"Importér modelfil\", og vælg det downloadede arkiv.\nEfter importen kan du slette arkivet fra mappen Downloads.</string>
     <string name="action_download_in_browser">Download i browser</string>
     <string name="action_import_model_file">Importér modelfil</string>
     <string name="model_importing_format">Importerer… %d%%</string>
@@ -145,6 +145,21 @@
     <string name="model_import_missing_files">Arkivet er ufuldstændigt. Mangler: %s</string>
     <string name="model_import_corrupted">Arkivet er beskadiget (kontrolsummen stemmer ikke): %s. Download det igen.</string>
     <string name="model_import_io_error">Importen mislykkedes: %s</string>
+    <string name="nav_title_model_helper">Vælg en model</string>
+    <string name="model_helper_entry">Hvilken model passer til mig?</string>
+    <string name="model_helper_entry_summary">Få et modelforslag til de sprog, du taler</string>
+    <string name="model_helper_intro">Angiv de sprog, du dikterer på. Parakeetype foreslår den model, der genkender dem bedst.</string>
+    <string name="model_helper_section_languages">Dine sprog</string>
+    <string name="model_helper_primary">Hovedsprog</string>
+    <string name="model_helper_additional">Andre sprog</string>
+    <string name="model_helper_additional_none">Ingen</string>
+    <string name="model_helper_section_suggestions">Foreslåede modeller</string>
+    <string name="model_helper_recommended">Anbefalet</string>
+    <string name="model_helper_alternative">Alternativ</string>
+    <string name="model_helper_unsupported">Genkender ikke %s.</string>
+    <string name="model_helper_better_overall">Stadig det bedste valg: den er mere præcis samlet set. Modellen nedenfor genkender %s.</string>
+    <string name="model_helper_no_primary">Genkender ikke dit hovedsprog.</string>
+    <string name="model_helper_no_model">Ingen model genkender %s.</string>
 
     <!-- Inference service notifications -->
     <string name="notif_channel_name">Parakeetype-taletransskription</string>

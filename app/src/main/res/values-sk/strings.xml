@@ -135,7 +135,7 @@
     <string name="model_active_label">Aktívny model</string>
     <string name="dialog_delete_title">Potvrdiť odstránenie</string>
     <string name="dialog_delete_message">Naozaj chcete tento model odstrániť? Túto akciu nie je možné vrátiť späť.</string>
-    <string name="model_install_explanation">1. Stiahnite v prehliadači súbor modelu (~%d MB, jeden archív ZIP).\n2. Klepnite na „Importovať súbor modelu“ a vyberte stiahnutý archív.\nPo importe môžete archív odstrániť z priečinka Stiahnuté súbory.</string>
+    <string name="model_install_explanation">1. Stiahnite v prehliadači súbor modelu (~%d MB).\n2. Klepnite na „Importovať súbor modelu“ a vyberte stiahnutý archív.\nPo importe môžete archív odstrániť z priečinka Stiahnuté súbory.</string>
     <string name="action_download_in_browser">Stiahnuť v prehliadači</string>
     <string name="action_import_model_file">Importovať súbor modelu</string>
     <string name="model_importing_format">Importuje sa… %d%%</string>
@@ -145,6 +145,21 @@
     <string name="model_import_missing_files">Archív je neúplný. Chýba: %s</string>
     <string name="model_import_corrupted">Archív je poškodený (nezhoda kontrolného súčtu): %s. Stiahnite ho znova.</string>
     <string name="model_import_io_error">Import zlyhal: %s</string>
+    <string name="nav_title_model_helper">Výber modelu</string>
+    <string name="model_helper_entry">Ktorý model sa mi hodí?</string>
+    <string name="model_helper_entry_summary">Návrh modelu podľa jazykov, ktorými hovoríte</string>
+    <string name="model_helper_intro">Zadajte jazyky, v ktorých diktujete. Parakeetype navrhne model, ktorý ich rozpozná najlepšie.</string>
+    <string name="model_helper_section_languages">Vaše jazyky</string>
+    <string name="model_helper_primary">Hlavný jazyk</string>
+    <string name="model_helper_additional">Ďalšie jazyky</string>
+    <string name="model_helper_additional_none">Žiadne</string>
+    <string name="model_helper_section_suggestions">Navrhnuté modely</string>
+    <string name="model_helper_recommended">Odporúčané</string>
+    <string name="model_helper_alternative">Alternatíva</string>
+    <string name="model_helper_unsupported">Nerozpozná: %s.</string>
+    <string name="model_helper_better_overall">Napriek tomu najlepšia voľba: celkovo je presnejší. Model nižšie rozpozná: %s.</string>
+    <string name="model_helper_no_primary">Nerozpozná váš hlavný jazyk.</string>
+    <string name="model_helper_no_model">Žiadny model nerozpozná: %s.</string>
 
     <!-- Inference service notifications -->
     <string name="notif_channel_name">Hlasový prepis Parakeetype</string>

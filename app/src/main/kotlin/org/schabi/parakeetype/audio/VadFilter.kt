@@ -2,7 +2,6 @@ package org.schabi.parakeetype.audio
 
 import android.content.Context
 import android.util.Log
-import org.schabi.parakeetype.settings.model.ModelStorageManager
 import org.schabi.parakeetype.settings.model.SILERO_VAD_FILE
 
 private const val TAG = "VadFilter"
@@ -47,14 +46,12 @@ interface VadFilter {
 
     companion object {
         /**
-         * The Silero VAD from the installed model archive, or the energy VAD when it cannot be
-         * loaded.
+         * The Silero VAD shipped in the APK's assets ([SILERO_VAD_FILE]), or the energy VAD when
+         * it cannot be loaded.
          */
         fun load(context: Context): VadFilter = try {
-            val sileroFile = checkNotNull(ModelStorageManager.findVadModel(context)) {
-                "no installed model contains $SILERO_VAD_FILE"
-            }
-            SileroVadFilter(modelBytes = sileroFile.readBytes(), threshold = 0.3f)
+            val modelBytes = context.assets.open(SILERO_VAD_FILE).use { it.readBytes() }
+            SileroVadFilter(modelBytes = modelBytes, threshold = 0.3f)
         } catch (e: Exception) {
             Log.w(TAG, "Silero VAD model could not be loaded. Falling back to Energy VAD.", e)
             RMSVadFilter(0.4f)

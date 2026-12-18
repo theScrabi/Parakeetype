@@ -135,7 +135,7 @@
     <string name="model_active_label">Aktivni model</string>
     <string name="dialog_delete_title">Potvrdite brisanje</string>
     <string name="dialog_delete_message">Jeste li sigurni da želite izbrisati ovaj model? Ta se radnja ne može poništiti.</string>
-    <string name="model_install_explanation">1. U pregledniku preuzmite datoteku modela (~%d MB, jedna ZIP arhiva).\n2. Dodirnite „Uvezi datoteku modela“ i odaberite preuzetu arhivu.\nNakon uvoza možete izbrisati arhivu iz mape Preuzimanja.</string>
+    <string name="model_install_explanation">1. U pregledniku preuzmite datoteku modela (~%d MB).\n2. Dodirnite „Uvezi datoteku modela“ i odaberite preuzetu arhivu.\nNakon uvoza možete izbrisati arhivu iz mape Preuzimanja.</string>
     <string name="action_download_in_browser">Preuzmi u pregledniku</string>
     <string name="action_import_model_file">Uvezi datoteku modela</string>
     <string name="model_importing_format">Uvoz… %d%%</string>
@@ -145,6 +145,21 @@
     <string name="model_import_missing_files">Arhiva je nepotpuna. Nedostaje: %s</string>
     <string name="model_import_corrupted">Arhiva je oštećena (kontrolni zbroj ne odgovara): %s. Preuzmite je ponovno.</string>
     <string name="model_import_io_error">Uvoz nije uspio: %s</string>
+    <string name="nav_title_model_helper">Odabir modela</string>
+    <string name="model_helper_entry">Koji model mi odgovara?</string>
+    <string name="model_helper_entry_summary">Prijedlog modela za jezike kojima govorite</string>
+    <string name="model_helper_intro">Unesite jezike na kojima diktirate. Parakeetype predlaže model koji ih najbolje prepoznaje.</string>
+    <string name="model_helper_section_languages">Vaši jezici</string>
+    <string name="model_helper_primary">Glavni jezik</string>
+    <string name="model_helper_additional">Ostali jezici</string>
+    <string name="model_helper_additional_none">Nijedan</string>
+    <string name="model_helper_section_suggestions">Predloženi modeli</string>
+    <string name="model_helper_recommended">Preporučeno</string>
+    <string name="model_helper_alternative">Alternativa</string>
+    <string name="model_helper_unsupported">Ne prepoznaje: %s.</string>
+    <string name="model_helper_better_overall">Ipak najbolji izbor: ukupno je točniji. Model ispod prepoznaje: %s.</string>
+    <string name="model_helper_no_primary">Ne prepoznaje vaš glavni jezik.</string>
+    <string name="model_helper_no_model">Nijedan model ne prepoznaje: %s.</string>
 
     <!-- Inference service notifications -->
     <string name="notif_channel_name">Glasovna transkripcija Parakeetype</string>

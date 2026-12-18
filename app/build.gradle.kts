@@ -12,6 +12,7 @@ plugins {
 
 configure<ApplicationExtension> {
     namespace = "org.schabi.parakeetype"
+    ndkVersion = "30.0.16248370"
     compileSdk {
         version = release(37) { minorApiLevel = 1 }
     }
@@ -24,6 +25,22 @@ configure<ApplicationExtension> {
         versionName = "0.7.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+
+        externalNativeBuild {
+            cmake {
+                // transcribe.cpp for the Cohere speech model: 64-bit only (phones that can run
+                // the model are arm64; x86_64 for the emulator). Other ABIs simply lack the model.
+                abiFilters += listOf("arm64-v8a", "x86_64")
+                // Optimised in debug builds too: an unoptimised ggml is unusably slow.
+                arguments += "-DCMAKE_BUILD_TYPE=Release"
+            }
+        }
+    }
+    externalNativeBuild {
+        cmake {
+            path = file("src/main/cpp/CMakeLists.txt")
+            version = "4.1.2"
+        }
     }
 
     buildTypes {

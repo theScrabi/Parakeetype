@@ -35,7 +35,7 @@ class ModelViewModel(application: Application) : AndroidViewModel(application) {
 
     private val _modelStates = MutableStateFlow(
         // Eagerly check on-disk state so the UI is correct on first render.
-        ModelRegistry.all.associate { info -> info.id to diskState(info) }
+        ModelRegistry.available.associate { info -> info.id to diskState(info) }
     )
     val modelStates: StateFlow<Map<ModelId, ModelState>> = _modelStates.asStateFlow()
 
@@ -44,6 +44,15 @@ class ModelViewModel(application: Application) : AndroidViewModel(application) {
 
     private val _messages = MutableSharedFlow<String>(replay = 0)
     val messages: SharedFlow<String> = _messages.asSharedFlow()
+
+    /** Every language a model on this device recognises. */
+    val supportedLanguages: Set<String> = ModelRecommender.languages(ModelRegistry.available)
+
+    /** The selection helper's languages (ISO 639-1). */
+    data class Languages(val primary: String, val additional: Set<String>)
+
+    private val _languages = MutableStateFlow(Languages(defaultPrimaryLanguage(), emptySet()))
+    val languages: StateFlow<Languages> = _languages.asStateFlow()
 
     init {
         // Hydrate the selected model from DataStore on first launch.
@@ -55,7 +64,7 @@ class ModelViewModel(application: Application) : AndroidViewModel(application) {
         // disappears) re-check the disk.
         viewModelScope.launch {
             ModelImporter.importStates.collect { importing ->
-                _modelStates.value = ModelRegistry.all.associate { info ->
+                _modelStates.value = ModelRegistry.available.associate { info ->
                     info.id to (importing[info.id] ?: diskState(info))
                 }
             }
@@ -64,10 +73,31 @@ class ModelViewModel(application: Application) : AndroidViewModel(application) {
         viewModelScope.launch {
             ModelImporter.results.collect { (id, result) ->
                 _modelStates.update { it + (id to diskState(ModelRegistry[id])) }
+                // The first model a user installs becomes the active one (a fresh install's
+                // selection is the default model, which they may never install).
+                if (result == ImportResult.Success && !isInstalled(_selectedModelId.value)) selectModel(id)
                 describe(result)?.let { _messages.emit(it) }
             }
         }
+
+        viewModelScope.launch {
+            combine(prefs.primaryLanguage, prefs.additionalLanguages) { primary, additional ->
+                Languages(primary ?: defaultPrimaryLanguage(), additional)
+            }.collect { _languages.value = it }
+        }
     }
+
+    /** The device's language when a model recognises it, else English. */
+    private fun defaultPrimaryLanguage(): String =
+        java.util.Locale.getDefault().language.takeIf { it in supportedLanguages } ?: "en"
+
+    /** Stores the user's languages; see [AppPreferences.setLanguages]. */
+    fun setLanguages(primary: String, additional: Set<String>) {
+        _languages.value = Languages(primary, additional - primary)
+        viewModelScope.launch { prefs.setLanguages(primary, additional) }
+    }
+
+    private fun isInstalled(id: ModelId): Boolean = ModelStorageManager.isModelReady(getApplication(), id)
 
     private fun describe(result: ImportResult): String? {
         val app = getApplication<Application>()
@@ -98,9 +128,11 @@ class ModelViewModel(application: Application) : AndroidViewModel(application) {
     fun deleteModel(modelId: ModelId) {
         ModelStorageManager.deleteModel(getApplication(), modelId)
         _modelStates.update { it + (modelId to ModelState.NotDownloaded) }
-        // Fall back to the default model if the active model was just deleted.
-        if (_selectedModelId.value == modelId && modelId != ModelId.DEFAULT) {
-            selectModel(ModelId.DEFAULT)
+        // The active model was just deleted: fall back to another installed one, else the default.
+        if (_selectedModelId.value == modelId) {
+            val fallback = ModelRegistry.available.firstOrNull { it.id != modelId && isInstalled(it.id) }?.id
+                ?: ModelId.DEFAULT
+            if (fallback != modelId) selectModel(fallback)
         }
         Log.d(TAG, "Model $modelId deleted from internal storage")
     }

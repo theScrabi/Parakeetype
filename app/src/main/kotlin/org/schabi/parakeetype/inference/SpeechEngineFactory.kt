@@ -11,7 +11,9 @@ import org.schabi.parakeetype.settings.model.ModelId
  *  3. A branch here
  */
 object SpeechEngineFactory {
-    fun create(modelId: ModelId): SpeechEngine = when (modelId) {
+    /** [nativeLibraryDir]: the app's `applicationInfo.nativeLibraryDir` (for the GGUF engines). */
+    fun create(modelId: ModelId, nativeLibraryDir: String): SpeechEngine = when (modelId) {
+        ModelId.COHERE_NANO -> CohereEngine(nativeLibraryDir)
         ModelId.PARAKEET_ULTRA -> ParakeetEngine()
         ModelId.PARAKEET_LITHUANIAN -> ParakeetEngine()
         ModelId.VOXTRAL_MINI -> VoxtralEngine()

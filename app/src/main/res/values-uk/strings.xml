@@ -135,7 +135,7 @@
     <string name="model_active_label">Активна модель</string>
     <string name="dialog_delete_title">Підтвердьте видалення</string>
     <string name="dialog_delete_message">Видалити цю модель? Цю дію неможливо скасувати.</string>
-    <string name="model_install_explanation">1. Завантажте файл моделі (~%d МБ, один ZIP-архів) у браузері.\n2. Торкніться «Імпортувати файл моделі» й виберіть завантажений архів.\nПісля імпорту архів можна видалити з папки «Завантаження».</string>
+    <string name="model_install_explanation">1. Завантажте файл моделі (~%d МБ) у браузері.\n2. Торкніться «Імпортувати файл моделі» й виберіть завантажений архів.\nПісля імпорту архів можна видалити з папки «Завантаження».</string>
     <string name="action_download_in_browser">Завантажити в браузері</string>
     <string name="action_import_model_file">Імпортувати файл моделі</string>
     <string name="model_importing_format">Імпорт… %d%%</string>
@@ -145,6 +145,21 @@
     <string name="model_import_missing_files">Архів неповний. Бракує: %s</string>
     <string name="model_import_corrupted">Архів пошкоджено (контрольна сума не збігається): %s. Завантажте його ще раз.</string>
     <string name="model_import_io_error">Помилка імпорту: %s</string>
+    <string name="nav_title_model_helper">Вибір моделі</string>
+    <string name="model_helper_entry">Яка модель мені підходить?</string>
+    <string name="model_helper_entry_summary">Добір моделі за мовами, якими ви розмовляєте</string>
+    <string name="model_helper_intro">Вкажіть мови, якими ви диктуєте. Parakeetype запропонує модель, яка розпізнає їх найкраще.</string>
+    <string name="model_helper_section_languages">Ваші мови</string>
+    <string name="model_helper_primary">Основна мова</string>
+    <string name="model_helper_additional">Інші мови</string>
+    <string name="model_helper_additional_none">Немає</string>
+    <string name="model_helper_section_suggestions">Запропоновані моделі</string>
+    <string name="model_helper_recommended">Рекомендовано</string>
+    <string name="model_helper_alternative">Альтернатива</string>
+    <string name="model_helper_unsupported">Не розпізнає: %s.</string>
+    <string name="model_helper_better_overall">Усе одно найкращий вибір: загалом точніша. Модель нижче розпізнає: %s.</string>
+    <string name="model_helper_no_primary">Не розпізнає вашу основну мову.</string>
+    <string name="model_helper_no_model">Жодна модель не розпізнає: %s.</string>
 
     <!-- Inference service notifications -->
     <string name="notif_channel_name">Розшифрування мовлення Parakeetype</string>

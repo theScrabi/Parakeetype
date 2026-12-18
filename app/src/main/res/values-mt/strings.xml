@@ -135,7 +135,7 @@
     <string name="model_active_label">Mudell attiv</string>
     <string name="dialog_delete_title">Ikkonferma t-Tħassir</string>
     <string name="dialog_delete_message">Żgur li trid tħassar dan il-mudell? Din l-azzjoni ma tistax titreġġa\' lura.</string>
-    <string name="model_install_explanation">1. Niżżel il-fajl tal-mudell (~%d MB, arkivju ZIP wieħed) fil-browser.\n2. Agħfas “Importa l-fajl tal-mudell” u agħżel l-arkivju mniżżel.\nWara l-importazzjoni tista\' tħassar l-arkivju mill-folder tad-Downloads.</string>
+    <string name="model_install_explanation">1. Niżżel il-fajl tal-mudell (~%d MB) fil-browser.\n2. Agħfas “Importa l-fajl tal-mudell” u agħżel l-arkivju mniżżel.\nWara l-importazzjoni tista\' tħassar l-arkivju mill-folder tad-Downloads.</string>
     <string name="action_download_in_browser">Niżżel fil-browser</string>
     <string name="action_import_model_file">Importa l-fajl tal-mudell</string>
     <string name="model_importing_format">Qed jiġi importat… %d%%</string>
@@ -145,6 +145,21 @@
     <string name="model_import_missing_files">L-arkivju mhux komplut. Nieqes: %s</string>
     <string name="model_import_corrupted">L-arkivju għandu ħsara (il-checksum ma jaqbilx): %s. Erġa\' niżżlu.</string>
     <string name="model_import_io_error">L-importazzjoni falliet: %s</string>
+    <string name="nav_title_model_helper">Agħżel mudell</string>
+    <string name="model_helper_entry">Liema mudell jaqbel għalija?</string>
+    <string name="model_helper_entry_summary">Suġġeriment ta\' mudell għal-lingwi li titkellem</string>
+    <string name="model_helper_intro">Daħħal il-lingwi li tiddetta bihom. Parakeetype jissuġġerixxi l-mudell li jagħrafhom l-aħjar.</string>
+    <string name="model_helper_section_languages">Il-lingwi tiegħek</string>
+    <string name="model_helper_primary">Lingwa ewlenija</string>
+    <string name="model_helper_additional">Lingwi oħra</string>
+    <string name="model_helper_additional_none">Xejn</string>
+    <string name="model_helper_section_suggestions">Mudelli suġġeriti</string>
+    <string name="model_helper_recommended">Rakkomandat</string>
+    <string name="model_helper_alternative">Alternattiva</string>
+    <string name="model_helper_unsupported">Ma jagħrafx: %s.</string>
+    <string name="model_helper_better_overall">Xorta l-aħjar għażla: b\'mod ġenerali huwa aktar preċiż. Il-mudell t\'hawn taħt jagħraf: %s.</string>
+    <string name="model_helper_no_primary">Ma jagħrafx il-lingwa ewlenija tiegħek.</string>
+    <string name="model_helper_no_model">L-ebda mudell ma jagħraf: %s.</string>
 
     <!-- Inference service notifications -->
     <string name="notif_channel_name">Traskrizzjoni tal-Vuċi Parakeetype</string>

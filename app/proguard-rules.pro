@@ -28,3 +28,10 @@
 # ---------------------------------------------------------------------------
 -keep class ai.onnxruntime.** { *; }
 -keepclassmembers class ai.onnxruntime.** { *; }
+
+# ---------------------------------------------------------------------------
+# The native runtime (ggml backends) and transcribe.cpp (Cohere speech models):
+# their JNI functions bind by name.
+# ---------------------------------------------------------------------------
+-keepclasseswithmembernames class org.schabi.parakeetype.inference.NativeRuntime { native <methods>; }
+-keepclasseswithmembernames class org.schabi.parakeetype.inference.TranscribeNative { native <methods>; }

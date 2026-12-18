@@ -135,7 +135,7 @@
     <string name="model_active_label">Aktiivne mudel</string>
     <string name="dialog_delete_title">Kustutamise kinnitamine</string>
     <string name="dialog_delete_message">Kas soovite kindlasti selle mudeli kustutada? Seda toimingut ei saa tagasi võtta.</string>
-    <string name="model_install_explanation">1. Laadige mudelifail (~%d MB, üks ZIP-arhiiv) brauseris alla.\n2. Puudutage valikut „Impordi mudelifail“ ja valige allalaaditud arhiiv.\nPärast importimist võite arhiivi kaustast Allalaadimised kustutada.</string>
+    <string name="model_install_explanation">1. Laadige mudelifail (~%d MB) brauseris alla.\n2. Puudutage valikut „Impordi mudelifail“ ja valige allalaaditud arhiiv.\nPärast importimist võite arhiivi kaustast Allalaadimised kustutada.</string>
     <string name="action_download_in_browser">Laadi alla brauseris</string>
     <string name="action_import_model_file">Impordi mudelifail</string>
     <string name="model_importing_format">Importimine… %d%%</string>
@@ -145,6 +145,21 @@
     <string name="model_import_missing_files">Arhiiv on puudulik. Puudu: %s</string>
     <string name="model_import_corrupted">Arhiiv on rikutud (kontrollsumma ei klapi): %s. Laadige see uuesti alla.</string>
     <string name="model_import_io_error">Importimine ebaõnnestus: %s</string>
+    <string name="nav_title_model_helper">Mudeli valimine</string>
+    <string name="model_helper_entry">Milline mudel mulle sobib?</string>
+    <string name="model_helper_entry_summary">Mudelisoovitus sinu räägitavate keelte järgi</string>
+    <string name="model_helper_intro">Sisesta keeled, milles dikteerid. Parakeetype soovitab mudelit, mis neid kõige paremini tunneb.</string>
+    <string name="model_helper_section_languages">Sinu keeled</string>
+    <string name="model_helper_primary">Põhikeel</string>
+    <string name="model_helper_additional">Muud keeled</string>
+    <string name="model_helper_additional_none">Puuduvad</string>
+    <string name="model_helper_section_suggestions">Soovitatud mudelid</string>
+    <string name="model_helper_recommended">Soovitatud</string>
+    <string name="model_helper_alternative">Alternatiiv</string>
+    <string name="model_helper_unsupported">Ei tunne ära: %s.</string>
+    <string name="model_helper_better_overall">Siiski parim valik: üldiselt täpsem. Allolev mudel tunneb ära: %s.</string>
+    <string name="model_helper_no_primary">Ei tunne ära sinu põhikeelt.</string>
+    <string name="model_helper_no_model">Ükski mudel ei tunne ära: %s.</string>
 
     <!-- Inference service notifications -->
     <string name="notif_channel_name">Parakeetype häältranskriptsioon</string>

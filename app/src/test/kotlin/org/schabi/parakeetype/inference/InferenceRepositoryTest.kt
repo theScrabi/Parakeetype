@@ -77,6 +77,35 @@ class InferenceRepositoryTest {
     }
 
     @Test
+    fun `given a non-streaming engine, when stream ends, then the final has the word replacements`() = runTest {
+        // Given - a legacy-path engine (no ChunkStreamingEngine) and one replacement rule
+        val repo = InferenceRepository(fakeEngine(TranscriptResult.Partial("meet me at the office")))
+        val replacements = TextReplacements(listOf(TextReplacement("the office", "Room 4")))
+
+        // When
+        val results = repo.transcribe(flowOf(twoSecondChunk()), replacements = replacements).toList()
+
+        // Then - the partial stays as decoded, the final carries the replacement
+        assertEquals("Meet me at the office", (results.first() as TranscriptResult.Partial).text)
+        assertEquals("Meet me at Room 4", (results.last() as TranscriptResult.Final).text)
+    }
+
+    @Test
+    fun `given an engine that writes other scripts, when collected, then they are not stripped`() = runTest {
+        // Given - an engine like Cohere, whose output may be Chinese
+        val engine = object : SpeechEngine by fakeEngine(TranscriptResult.Partial("你好世界")) {
+            override val restrictsScripts = false
+        }
+        val repo = InferenceRepository(engine)
+
+        // When
+        val results = repo.transcribe(flowOf(twoSecondChunk())).toList()
+
+        // Then
+        assertEquals("你好世界", (results.last() as TranscriptResult.Final).text)
+    }
+
+    @Test
     fun `given engine returns Final mid-stream, when collected, then it is downcast to Partial`() = runTest {
         // Given - engine always returns Final; repository must not commit mid-session
         val repo = InferenceRepository(fakeEngine(TranscriptResult.Final("growing text")))

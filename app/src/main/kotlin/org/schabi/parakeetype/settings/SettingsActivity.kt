@@ -38,6 +38,7 @@ import org.schabi.parakeetype.settings.screens.HomeMenu
 import org.schabi.parakeetype.settings.screens.HomeScreen
 import org.schabi.parakeetype.settings.screens.InputPreferencesScreen
 import org.schabi.parakeetype.settings.screens.MicCalibrationScreen
+import org.schabi.parakeetype.settings.screens.ModelHelperScreen
 import org.schabi.parakeetype.settings.screens.ModelScreen
 import org.schabi.parakeetype.settings.screens.ReplacementsMenu
 import org.schabi.parakeetype.settings.screens.ReplacementsScreen
@@ -72,6 +73,7 @@ class SettingsActivity : ComponentActivity() {
 object SettingsRoutes {
     const val HOME = "home"
     const val MODEL = "model"
+    const val MODEL_HELPER = "model_helper"
     const val PREF_INPUT = "pref_input"
     const val PREF_SPEECH = "pref_speech"
     const val PREF_TOOLS = "pref_tools"
@@ -90,6 +92,7 @@ private fun SettingsNavHost(navController: NavHostController) {
     val title = when (currentRoute) {
         SettingsRoutes.HOME -> stringResource(R.string.app_name)
         SettingsRoutes.MODEL -> stringResource(R.string.nav_title_model)
+        SettingsRoutes.MODEL_HELPER -> stringResource(R.string.nav_title_model_helper)
         SettingsRoutes.PREF_INPUT -> stringResource(R.string.nav_title_input)
         SettingsRoutes.PREF_SPEECH -> stringResource(R.string.nav_title_speech)
         SettingsRoutes.PREF_TOOLS -> stringResource(R.string.nav_title_tools)
@@ -172,7 +175,10 @@ private fun SettingsNavHost(navController: NavHostController) {
                     navDeepLink { uriPattern = "parakeetype://settings/model" },
                 ),
             ) {
-                ModelScreen()
+                ModelScreen(onNavigateToHelper = { navController.navigate(SettingsRoutes.MODEL_HELPER) })
+            }
+            composable(route = SettingsRoutes.MODEL_HELPER) {
+                ModelHelperScreen()
             }
             composable(route = SettingsRoutes.PREF_INPUT) {
                 InputPreferencesScreen(

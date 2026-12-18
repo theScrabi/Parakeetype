@@ -6,6 +6,8 @@ import androidx.compose.material.icons.rounded.CloudDownload
 import androidx.compose.material.icons.rounded.Delete
 import androidx.compose.material.icons.rounded.Download
 import androidx.compose.material.icons.rounded.Sync
+import androidx.compose.material.icons.rounded.Translate
+import androidx.compose.material.icons.rounded.Warning
 import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
@@ -39,6 +41,7 @@ import kotlinx.coroutines.launch
  */
 @Composable
 fun ModelScreen(
+    onNavigateToHelper: () -> Unit = {},
     viewModel: ModelViewModel = viewModel(),
 ) {
     val modelStates by viewModel.modelStates.collectAsState()
@@ -67,6 +70,7 @@ fun ModelScreen(
             onCancel = { viewModel.cancelImport(it) },
             onDelete = { viewModel.deleteModel(it) },
             onSelect = { viewModel.selectModel(it) },
+            onNavigateToHelper = onNavigateToHelper,
         )
     }
 }
@@ -81,6 +85,7 @@ private fun ModelListContent(
     onDelete: (ModelId) -> Unit,
     onSelect: (ModelId) -> Unit,
     modifier: Modifier = Modifier,
+    onNavigateToHelper: () -> Unit = {},
 ) {
     LazyColumn(
         modifier = modifier.fillMaxSize(),
@@ -88,9 +93,18 @@ private fun ModelListContent(
         verticalArrangement = Arrangement.spacedBy(2.dp),
     ) {
         item { PageText(stringResource(R.string.model_screen_subtitle)) }
+        item {
+            SettingsItem(
+                icon = Icons.Rounded.Translate,
+                title = stringResource(R.string.model_helper_entry),
+                subtitle = stringResource(R.string.model_helper_entry_summary),
+                onClick = onNavigateToHelper,
+                shape = groupItemShape(0, 1),
+            )
+        }
         item { SectionHeader(stringResource(R.string.model_screen_title)) }
 
-        itemsIndexed(ModelRegistry.all, key = { _, info -> info.id.name }) { index, modelInfo ->
+        itemsIndexed(ModelRegistry.available, key = { _, info -> info.id.name }) { index, modelInfo ->
             val state = modelStates[modelInfo.id] ?: ModelState.NotDownloaded
             val isSelected = selectedModel == modelInfo.id
             ModelCard(
@@ -102,14 +116,14 @@ private fun ModelListContent(
                 onCancel = { onCancel(modelInfo.id) },
                 onDelete = { onDelete(modelInfo.id) },
                 onSelect = { onSelect(modelInfo.id) },
-                shape = groupItemShape(index, ModelRegistry.all.size),
+                shape = groupItemShape(index, ModelRegistry.available.size),
             )
         }
     }
 }
 
 @Composable
-private fun ModelCard(
+internal fun ModelCard(
     modelInfo: ModelInfo,
     state: ModelState,
     isSelected: Boolean,
@@ -119,8 +133,17 @@ private fun ModelCard(
     onDelete: () -> Unit,
     onSelect: () -> Unit,
     shape: Shape,
+    label: String? = null,
+    warnings: List<String> = emptyList(),
 ) {
     SettingsCard(shape) {
+        if (label != null) {
+            Text(
+                text = label,
+                style = MaterialTheme.typography.labelLarge,
+                color = MaterialTheme.colorScheme.primary,
+            )
+        }
         // Title row
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -142,6 +165,22 @@ private fun ModelCard(
         }
 
         ItemSummary(modelInfo.description)
+
+        warnings.forEach { warning ->
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Icon(
+                    imageVector = Icons.Rounded.Warning,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.error,
+                    modifier = Modifier.size(18.dp),
+                )
+                Text(
+                    text = warning,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.error,
+                )
+            }
+        }
 
         // State-specific actions
         when (state) {

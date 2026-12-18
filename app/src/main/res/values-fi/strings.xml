@@ -135,7 +135,7 @@
     <string name="model_active_label">Aktiivinen malli</string>
     <string name="dialog_delete_title">Vahvista poistaminen</string>
     <string name="dialog_delete_message">Haluatko varmasti poistaa tämän mallin? Toimintoa ei voi kumota.</string>
-    <string name="model_install_explanation">1. Lataa mallitiedosto (~%d Mt, yksi ZIP-arkisto) selaimella.\n2. Napauta ”Tuo mallitiedosto” ja valitse ladattu arkisto.\nTuonnin jälkeen voit poistaa arkiston Lataukset-kansiosta.</string>
+    <string name="model_install_explanation">1. Lataa mallitiedosto (~%d Mt) selaimella.\n2. Napauta ”Tuo mallitiedosto” ja valitse ladattu arkisto.\nTuonnin jälkeen voit poistaa arkiston Lataukset-kansiosta.</string>
     <string name="action_download_in_browser">Lataa selaimella</string>
     <string name="action_import_model_file">Tuo mallitiedosto</string>
     <string name="model_importing_format">Tuodaan… %d%%</string>
@@ -145,6 +145,21 @@
     <string name="model_import_missing_files">Arkisto on puutteellinen. Puuttuu: %s</string>
     <string name="model_import_corrupted">Arkisto on vioittunut (tarkistussumma ei täsmää): %s. Lataa se uudelleen.</string>
     <string name="model_import_io_error">Tuonti epäonnistui: %s</string>
+    <string name="nav_title_model_helper">Valitse malli</string>
+    <string name="model_helper_entry">Mikä malli sopii minulle?</string>
+    <string name="model_helper_entry_summary">Mallisuositus puhumiesi kielten mukaan</string>
+    <string name="model_helper_intro">Anna kielet, joilla sanelet. Parakeetype ehdottaa mallia, joka tunnistaa ne parhaiten.</string>
+    <string name="model_helper_section_languages">Kielesi</string>
+    <string name="model_helper_primary">Pääkieli</string>
+    <string name="model_helper_additional">Muut kielet</string>
+    <string name="model_helper_additional_none">Ei mitään</string>
+    <string name="model_helper_section_suggestions">Ehdotetut mallit</string>
+    <string name="model_helper_recommended">Suositeltu</string>
+    <string name="model_helper_alternative">Vaihtoehto</string>
+    <string name="model_helper_unsupported">Ei tunnista: %s.</string>
+    <string name="model_helper_better_overall">Silti paras valinta: kokonaisuutena tarkempi. Alla oleva malli tunnistaa: %s.</string>
+    <string name="model_helper_no_primary">Ei tunnista pääkieltäsi.</string>
+    <string name="model_helper_no_model">Mikään malli ei tunnista: %s.</string>
 
     <!-- Inference service notifications -->
     <string name="notif_channel_name">Parakeetype-puheen litterointi</string>

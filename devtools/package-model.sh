@@ -19,17 +19,11 @@
 # alongside. tokens.txt is packed as vocab.txt. The Lithuanian files are already in this
 # layout (with vocab.txt) and use the same nemo128.onnx.
 #
-# The archive also carries the Silero VAD v6 model (silero_vad_v6.onnx, MIT, from
-# https://github.com/snakers4/silero-vad at tag v6.2.3), which the app's voice activity
-# detection loads from the installed model directory, so no model weights live in the
-# app's source tree.
-#
 # The model is licensed CC BY 4.0, which only allows redistribution together with the
 # licence and an attribution notice, so the archive also contains LICENSE.txt (the full
 # licence text) and NOTICE.txt (creators, sources, changes; one per model) from
-# devtools/licenses/, plus
-# LICENSE-silero-vad.txt (the MIT notice the Silero VAD must be distributed with).
-# ModelImporter skips entries that are not model files.
+# devtools/licenses/. (The Silero VAD ships in the APK's assets; archives built before that
+# still contain silero_vad_v6.onnx, which ModelImporter skips like every non-model file.)
 #
 # Upload the results as release assets of the release MODEL_ARCHIVE_RELEASE in
 # ModelRegistry.kt points at (https://github.com/theScrabi/Parakeetype/releases/tag/v0.4).
@@ -40,7 +34,6 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ULTRA_BASE="https://huggingface.co/mldecode/parakeet-ultra-onnx-int8/resolve/3282a6e32885b431c1543d58c7710e6e3412eac0"
 LT_BASE="https://huggingface.co/RobertasTa/kmynas-parakeet-lt-v4-onnx/resolve/3ea20ed7b12bdeeda97bfb4603e758635f154026"
 V3_BASE="https://huggingface.co/istupakov/parakeet-tdt-0.6b-v3-onnx/resolve/main"
-SILERO_BASE="https://raw.githubusercontent.com/snakers4/silero-vad/5cd7945676eb32225748052e2e6a0580e4686a08/src/silero_vad/data"
 OUT_DIR="${1:-.}"
 
 # base  remote name  archive name  sha256
@@ -50,7 +43,6 @@ ULTRA_FILES=(
   "$ULTRA_BASE joiner.int8.onnx  joiner.int8.onnx  20ae4350c2484ba607d94f08ef25ae3ead762d8aaf70753758ffcc504e255ebb"
   "$ULTRA_BASE tokens.txt        vocab.txt         d58544679ea4bc6ac563d1f545eb7d474bd6cfa467f0a6e2c1dc1c7d37e3c35d"
   "$V3_BASE    nemo128.onnx      nemo128.onnx      a9fde1486ebfcc08f328d75ad4610c67835fea58c73ba57e3209a6f6cf019e9f"
-  "$SILERO_BASE silero_vad.onnx  silero_vad_v6.onnx 1a153a22f4509e292a94e67d6f9b85e8deb25b4988682b7e174c65279d8788e3"
 )
 LITHUANIAN_FILES=(
   "$LT_BASE    encoder.int8.onnx encoder.int8.onnx 8f4dafb7d62ae117dc5f1133d44457b6ae8d4f91e6d899588581a519f14319dc"
@@ -58,7 +50,6 @@ LITHUANIAN_FILES=(
   "$LT_BASE    joiner.int8.onnx  joiner.int8.onnx  0c965ab9c66720bb101ca6457c3c54dfd6d7780b668e8d0b641abef459b49cf5"
   "$LT_BASE    vocab.txt         vocab.txt         fab30a2363a8eccd053cf0def763db0b2f9e37a4b321070698f36da013e448e4"
   "$V3_BASE    nemo128.onnx      nemo128.onnx      a9fde1486ebfcc08f328d75ad4610c67835fea58c73ba57e3209a6f6cf019e9f"
-  "$SILERO_BASE silero_vad.onnx  silero_vad_v6.onnx 1a153a22f4509e292a94e67d6f9b85e8deb25b4988682b7e174c65279d8788e3"
 )
 
 WORK="$(mktemp -d)"
@@ -83,8 +74,7 @@ package() {
 
   cp "$SCRIPT_DIR/licenses/CC-BY-4.0.txt" "$dir/LICENSE.txt"
   cp "$SCRIPT_DIR/licenses/$notice" "$dir/NOTICE.txt"
-  cp "$SCRIPT_DIR/licenses/silero-vad-LICENSE.txt" "$dir/LICENSE-silero-vad.txt"
-  names+=(LICENSE.txt NOTICE.txt LICENSE-silero-vad.txt)
+  names+=(LICENSE.txt NOTICE.txt)
 
   rm -f "$OUT_DIR/$archive"
   (cd "$dir" && zip -0 -X -q "$archive" "${names[@]}")

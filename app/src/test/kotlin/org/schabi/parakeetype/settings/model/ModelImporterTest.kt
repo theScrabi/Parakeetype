@@ -108,6 +108,29 @@ class ModelImporterTest {
         assertThat(modelDir).doesNotExist()
     }
 
+    private fun installSingle(bytes: ByteArray): ImportResult = runBlocking {
+        ModelImporter.install(ByteArrayInputStream(bytes), modelDir, stagingDir, listOf(ModelFile("model.gguf", sha(encoder))))
+    }
+
+    @Test
+    fun `a single-file model installs from the bare file`() {
+        assertThat(installSingle(encoder)).isEqualTo(ImportResult.Success)
+        assertThat(File(modelDir, "model.gguf").readBytes()).isEqualTo(encoder)
+        assertThat(stagingDir).doesNotExist()
+    }
+
+    @Test
+    fun `a single-file model still installs from an archive`() {
+        assertThat(installSingle(zip("model.gguf" to encoder))).isEqualTo(ImportResult.Success)
+    }
+
+    @Test
+    fun `a wrong bare file is not the model`() {
+        assertThat(installSingle("some other download".toByteArray())).isEqualTo(ImportResult.NotAnArchive)
+        assertThat(modelDir).doesNotExist()
+        assertThat(stagingDir).doesNotExist()
+    }
+
     @Test
     fun `progress reports consumed archive bytes`() {
         // Random bytes don't compress, so the archive is > 3 MB and crosses the 1 MB report step.

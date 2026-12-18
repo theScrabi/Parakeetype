@@ -7,6 +7,7 @@ import androidx.datastore.preferences.preferencesDataStore
 import org.schabi.parakeetype.inference.TextReplacement
 import org.schabi.parakeetype.inference.TextReplacements
 import org.schabi.parakeetype.settings.model.ModelId
+import org.schabi.parakeetype.settings.model.ModelRegistry
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
@@ -150,8 +151,11 @@ class AppPreferences(private val context: Context) {
      */
     val selectedModelId: Flow<ModelId> = context.dataStore.data.map { prefs ->
         val stored = prefs[keySelectedModelId]
-        if (stored != null) runCatching { ModelId.valueOf(stored) }.getOrDefault(ModelId.DEFAULT)
-        else ModelId.DEFAULT
+        // Only a speech model this device can run (not e.g. a GGUF model from a settings file of a
+        // 64-bit phone).
+        stored?.let { runCatching { ModelId.valueOf(it) }.getOrNull() }
+            ?.takeIf { id -> ModelRegistry.available.any { it.id == id } }
+            ?: ModelId.DEFAULT
     }
 
     suspend fun setSelectedModelId(modelId: ModelId) {
@@ -213,6 +217,36 @@ class AppPreferences(private val context: Context) {
         context.dataStore.edit { prefs ->
             if (tag == null) prefs.remove(keyForcedLanguage)
             else prefs[keyForcedLanguage] = tag
+        }
+    }
+
+    private val keyPrimaryLanguage = stringPreferencesKey("primary_language")
+    private val keyAdditionalLanguages = stringPreferencesKey("additional_languages")
+
+    /**
+     * The user's main language (ISO 639-1) as entered in the model screen's selection helper,
+     * or `null` before they entered one.
+     */
+    val primaryLanguage: Flow<String?> = context.dataStore.data.map { it[keyPrimaryLanguage] }
+
+    /** The further languages the user speaks (selection helper); empty by default. */
+    val additionalLanguages: Flow<Set<String>> = context.dataStore.data.map { prefs ->
+        prefs[keyAdditionalLanguages]?.split(',')?.filter { it.isNotBlank() }?.toSet() ?: emptySet()
+    }
+
+    /**
+     * Stores the selection helper's languages. A user who speaks only [primary] also gets it as
+     * the [forcedLanguage]: an engine that can be told the language (Cohere) is then more
+     * accurate, and the post-processing uses that language's rules. With further languages the
+     * engine detects the language again.
+     */
+    suspend fun setLanguages(primary: String, additional: Set<String>) {
+        context.dataStore.edit { prefs ->
+            prefs[keyPrimaryLanguage] = primary
+            val others = additional - primary
+            if (others.isEmpty()) prefs.remove(keyAdditionalLanguages)
+            else prefs[keyAdditionalLanguages] = others.sorted().joinToString(",")
+            if (others.isEmpty()) prefs[keyForcedLanguage] = primary else prefs.remove(keyForcedLanguage)
         }
     }
 
@@ -374,6 +408,7 @@ class AppPreferences(private val context: Context) {
     private val exportedStrings = listOf(
         keyTriggerMode, keyDeleteButtonMode, keyKeyboardPositionPortrait,
         keyKeyboardPositionLandscape, keySelectedModelId, keyForcedLanguage,
+        keyPrimaryLanguage, keyAdditionalLanguages,
     )
 
     private companion object {

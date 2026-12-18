@@ -135,7 +135,7 @@
     <string name="model_active_label">Aktív modell</string>
     <string name="dialog_delete_title">Törlés megerősítése</string>
     <string name="dialog_delete_message">Biztosan törli ezt a modellt? Ez a művelet nem vonható vissza.</string>
-    <string name="model_install_explanation">1. Töltse le a modellfájlt (~%d MB, egy ZIP-archívum) a böngészőben.\n2. Koppintson a „Modellfájl importálása” gombra, és válassza ki a letöltött archívumot.\nAz importálás után törölheti az archívumot a Letöltések mappából.</string>
+    <string name="model_install_explanation">1. Töltse le a modellfájlt (~%d MB) a böngészőben.\n2. Koppintson a „Modellfájl importálása” gombra, és válassza ki a letöltött archívumot.\nAz importálás után törölheti az archívumot a Letöltések mappából.</string>
     <string name="action_download_in_browser">Letöltés böngészőben</string>
     <string name="action_import_model_file">Modellfájl importálása</string>
     <string name="model_importing_format">Importálás… %d%%</string>
@@ -145,6 +145,21 @@
     <string name="model_import_missing_files">Az archívum hiányos. Hiányzik: %s</string>
     <string name="model_import_corrupted">Az archívum sérült (ellenőrzőösszeg-eltérés): %s. Töltse le újra.</string>
     <string name="model_import_io_error">Sikertelen importálás: %s</string>
+    <string name="nav_title_model_helper">Modell kiválasztása</string>
+    <string name="model_helper_entry">Melyik modell illik hozzám?</string>
+    <string name="model_helper_entry_summary">Modelljavaslat a beszélt nyelveid alapján</string>
+    <string name="model_helper_intro">Add meg, milyen nyelveken diktálsz. A Parakeetype azt a modellt javasolja, amely a legjobban felismeri őket.</string>
+    <string name="model_helper_section_languages">Nyelveid</string>
+    <string name="model_helper_primary">Fő nyelv</string>
+    <string name="model_helper_additional">További nyelvek</string>
+    <string name="model_helper_additional_none">Nincs</string>
+    <string name="model_helper_section_suggestions">Javasolt modellek</string>
+    <string name="model_helper_recommended">Ajánlott</string>
+    <string name="model_helper_alternative">Alternatíva</string>
+    <string name="model_helper_unsupported">Nem ismeri fel: %s.</string>
+    <string name="model_helper_better_overall">Mégis a legjobb választás: összességében pontosabb. Az alábbi modell felismeri: %s.</string>
+    <string name="model_helper_no_primary">Nem ismeri fel a fő nyelvedet.</string>
+    <string name="model_helper_no_model">Egyik modell sem ismeri fel: %s.</string>
 
     <!-- Inference service notifications -->
     <string name="notif_channel_name">Parakeetype hangátírás</string>

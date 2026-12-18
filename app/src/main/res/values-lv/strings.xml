@@ -135,7 +135,7 @@
     <string name="model_active_label">Aktīvais modelis</string>
     <string name="dialog_delete_title">Apstiprināt dzēšanu</string>
     <string name="dialog_delete_message">Vai tiešām vēlaties dzēst šo modeli? Šo darbību nevar atsaukt.</string>
-    <string name="model_install_explanation">1. Lejupielādējiet modeļa failu (~%d MB, viens ZIP arhīvs) pārlūkā.\n2. Pieskarieties „Importēt modeļa failu“ un atlasiet lejupielādēto arhīvu.\nPēc importēšanas arhīvu varat izdzēst no mapes Lejupielādes.</string>
+    <string name="model_install_explanation">1. Lejupielādējiet modeļa failu (~%d MB) pārlūkā.\n2. Pieskarieties „Importēt modeļa failu“ un atlasiet lejupielādēto arhīvu.\nPēc importēšanas arhīvu varat izdzēst no mapes Lejupielādes.</string>
     <string name="action_download_in_browser">Lejupielādēt pārlūkā</string>
     <string name="action_import_model_file">Importēt modeļa failu</string>
     <string name="model_importing_format">Notiek importēšana… %d%%</string>
@@ -145,6 +145,21 @@
     <string name="model_import_missing_files">Arhīvs nav pilnīgs. Trūkst: %s</string>
     <string name="model_import_corrupted">Arhīvs ir bojāts (kontrolsummas neatbilstība): %s. Lejupielādējiet to vēlreiz.</string>
     <string name="model_import_io_error">Importēšana neizdevās: %s</string>
+    <string name="nav_title_model_helper">Modeļa izvēle</string>
+    <string name="model_helper_entry">Kurš modelis man der?</string>
+    <string name="model_helper_entry_summary">Modeļa ieteikums valodām, kurās runājat</string>
+    <string name="model_helper_intro">Norādiet valodas, kurās diktējat. Parakeetype iesaka modeli, kas tās atpazīst vislabāk.</string>
+    <string name="model_helper_section_languages">Jūsu valodas</string>
+    <string name="model_helper_primary">Galvenā valoda</string>
+    <string name="model_helper_additional">Citas valodas</string>
+    <string name="model_helper_additional_none">Nav</string>
+    <string name="model_helper_section_suggestions">Ieteiktie modeļi</string>
+    <string name="model_helper_recommended">Ieteicams</string>
+    <string name="model_helper_alternative">Alternatīva</string>
+    <string name="model_helper_unsupported">Neatpazīst: %s.</string>
+    <string name="model_helper_better_overall">Tomēr labākā izvēle: kopumā precīzāks. Zemāk esošais modelis atpazīst: %s.</string>
+    <string name="model_helper_no_primary">Neatpazīst jūsu galveno valodu.</string>
+    <string name="model_helper_no_model">Neviens modelis neatpazīst: %s.</string>
 
     <!-- Inference service notifications -->
     <string name="notif_channel_name">Parakeetype balss transkripcija</string>

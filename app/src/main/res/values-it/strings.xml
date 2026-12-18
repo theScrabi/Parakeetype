@@ -135,7 +135,7 @@
     <string name="model_active_label">Modello attivo</string>
     <string name="dialog_delete_title">Conferma eliminazione</string>
     <string name="dialog_delete_message">Vuoi davvero eliminare questo modello? L\'operazione non può essere annullata.</string>
-    <string name="model_install_explanation">1. Scarica il file del modello (~%d MB, un archivio ZIP) nel browser.\n2. Tocca «Importa file del modello» e seleziona l\'archivio scaricato.\nDopo l\'importazione puoi eliminare l\'archivio dalla cartella Download.</string>
+    <string name="model_install_explanation">1. Scarica il file del modello (~%d MB) nel browser.\n2. Tocca «Importa file del modello» e seleziona l\'archivio scaricato.\nDopo l\'importazione puoi eliminare l\'archivio dalla cartella Download.</string>
     <string name="action_download_in_browser">Scarica nel browser</string>
     <string name="action_import_model_file">Importa file del modello</string>
     <string name="model_importing_format">Importazione… %d%%</string>
@@ -145,6 +145,21 @@
     <string name="model_import_missing_files">L\'archivio è incompleto. Mancano: %s</string>
     <string name="model_import_corrupted">L\'archivio è danneggiato (checksum non corrispondente): %s. Scaricalo di nuovo.</string>
     <string name="model_import_io_error">Importazione non riuscita: %s</string>
+    <string name="nav_title_model_helper">Scegli un modello</string>
+    <string name="model_helper_entry">Quale modello fa per me?</string>
+    <string name="model_helper_entry_summary">Suggerimento del modello per le lingue che parli</string>
+    <string name="model_helper_intro">Indica le lingue in cui detti. Parakeetype suggerisce il modello che le riconosce meglio.</string>
+    <string name="model_helper_section_languages">Le tue lingue</string>
+    <string name="model_helper_primary">Lingua principale</string>
+    <string name="model_helper_additional">Altre lingue</string>
+    <string name="model_helper_additional_none">Nessuna</string>
+    <string name="model_helper_section_suggestions">Modelli suggeriti</string>
+    <string name="model_helper_recommended">Consigliato</string>
+    <string name="model_helper_alternative">Alternativa</string>
+    <string name="model_helper_unsupported">Non riconosce: %s.</string>
+    <string name="model_helper_better_overall">Resta la scelta migliore: nel complesso è più preciso. Il modello qui sotto riconosce: %s.</string>
+    <string name="model_helper_no_primary">Non riconosce la tua lingua principale.</string>
+    <string name="model_helper_no_model">Nessun modello riconosce: %s.</string>
 
     <!-- Inference service notifications -->
     <string name="notif_channel_name">Trascrizione vocale Parakeetype</string>

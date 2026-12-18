@@ -135,7 +135,7 @@
     <string name="model_active_label">Активен модел</string>
     <string name="dialog_delete_title">Потвърждаване на изтриването</string>
     <string name="dialog_delete_message">Наистина ли искате да изтриете този модел? Това действие не може да бъде отменено.</string>
-    <string name="model_install_explanation">1. Изтеглете файла на модела (~%d МБ, един ZIP архив) в браузъра си.\n2. Докоснете «Импортиране на файл на модела» и изберете изтегления архив.\nСлед импортирането можете да изтриете архива от папката «Изтегляния».</string>
+    <string name="model_install_explanation">1. Изтеглете файла на модела (~%d МБ) в браузъра си.\n2. Докоснете «Импортиране на файл на модела» и изберете изтегления архив.\nСлед импортирането можете да изтриете архива от папката «Изтегляния».</string>
     <string name="action_download_in_browser">Изтегляне в браузъра</string>
     <string name="action_import_model_file">Импортиране на файл на модела</string>
     <string name="model_importing_format">Импортира се… %d%%</string>
@@ -145,6 +145,21 @@
     <string name="model_import_missing_files">Архивът е непълен. Липсват: %s</string>
     <string name="model_import_corrupted">Архивът е повреден (контролната сума не съвпада): %s. Изтеглете го отново.</string>
     <string name="model_import_io_error">Импортирането не бе успешно: %s</string>
+    <string name="nav_title_model_helper">Избор на модел</string>
+    <string name="model_helper_entry">Кой модел е подходящ за мен?</string>
+    <string name="model_helper_entry_summary">Предложение за модел според езиците, които говорите</string>
+    <string name="model_helper_intro">Въведете езиците, на които диктувате. Parakeetype предлага модела, който ги разпознава най-добре.</string>
+    <string name="model_helper_section_languages">Вашите езици</string>
+    <string name="model_helper_primary">Основен език</string>
+    <string name="model_helper_additional">Други езици</string>
+    <string name="model_helper_additional_none">Няма</string>
+    <string name="model_helper_section_suggestions">Предложени модели</string>
+    <string name="model_helper_recommended">Препоръчан</string>
+    <string name="model_helper_alternative">Алтернатива</string>
+    <string name="model_helper_unsupported">Не разпознава %s.</string>
+    <string name="model_helper_better_overall">Въпреки това най-добрият избор: като цяло е по-точен. Моделът по-долу разпознава %s.</string>
+    <string name="model_helper_no_primary">Не разпознава основния ви език.</string>
+    <string name="model_helper_no_model">Нито един модел не разпознава %s.</string>
 
     <!-- Inference service notifications -->
     <string name="notif_channel_name">Транскрибиране на говор с Parakeetype</string>

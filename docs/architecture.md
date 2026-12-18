@@ -61,12 +61,12 @@ Single Gradle module (app). All Kotlin source lives under app/src/main/kotlin/ (
 | Package | Key files | Responsibility |
 |---|---|---|
 | audio | AudioCaptureManager, MicCalibrationManager, SileroVadFilter, RMSVadFilter, VadFilter, SpeechEndpointer, AudioChunk, ClientAudioReader, PcmConverter, PermissionHelper | Mic capture, client-supplied audio (EXTRA_AUDIO_SOURCE), PCM chunking, Voice Activity Detection, end-of-speech detection, optional mic calibration |
-| inference | SpeechEngine, ParakeetEngine, ChunkStreamingEngine, VoxtralEngine, SpeechEngineFactory, InferenceRepository, InferenceService, TranscriptResult, EngineState, PipelineDiagnostics, NumberNormaliser, TextReplacements, GrammarCorrector | ASR pipeline, sliding window, post-processing, foreground service |
+| inference | SpeechEngine, ParakeetEngine, ChunkStreamingEngine, CohereEngine, TranscribeNative, NativeRuntime, VoxtralEngine, SpeechEngineFactory, InferenceRepository, InferenceService, TranscriptResult, EngineState, PipelineDiagnostics, NumberNormaliser, TextReplacements, GrammarCorrector | ASR pipeline, sliding window, post-processing, foreground service |
 | ime | ParakeetypeInputMethodService, TextInjector, TranscriptAligner, EnterAction | Keyboard service, composing text management, alignment |
 | recognition | ParakeetypeRecognitionService, VoiceInputActivity, RecognitionSession, InferenceConnection, TranscriptAccumulator | Speech recognizer for other apps: android.speech RecognitionService and RecognizerIntent.ACTION_RECOGNIZE_SPEECH |
-| settings/model | ModelId, ModelRegistry, ModelImporter, ModelStorageManager, ModelState, ModelViewModel | Model enumeration, single-archive import, SHA-256 verification, on-disk paths |
+| settings/model | ModelId, ModelRegistry, ModelRecommender, ModelImporter, ModelStorageManager, ModelState, ModelViewModel | Model enumeration, model suggestion for the user's languages, single-archive import, SHA-256 verification, on-disk paths |
 | settings/preferences | AppPreferences, PreferencesViewModel | DataStore-backed user preferences |
-| settings/screens | HomeScreen, ModelScreen, PreferencesScreen, ReplacementsScreen, MicCalibrationScreen | Settings Compose UI |
+| settings/screens | HomeScreen, ModelScreen, ModelHelperScreen, PreferencesScreen, ReplacementsScreen, MicCalibrationScreen | Settings Compose UI |
 | ui/keyboard | KeyboardViewModel, KeyboardUiState, KeyboardScreen, ImeComposeView | IME Compose hosting, UI state |
 | ui/keyboard/components | TalkButton, StatusIndicator, KeyboardActionButton | Keyboard UI sub-components |
 | ui/theme | ParakeetypeKeyboardTheme | Compose theming |
@@ -99,7 +99,7 @@ Single Gradle module (app). All Kotlin source lives under app/src/main/kotlin/ (
 - Silero VAD v6 ONNX (v6.2.3). Inputs: the last 64 samples of the previous chunk + the 512-sample chunk, the RNN state [2,1,128] and the sample rate; state and context are carried across chunks and reset by flush().
 - Speech probability threshold: 0.3.
 - Three layers: onset gate (1 frame/32 ms), pre-roll buffer (20 frames/640 ms lead-in), hangover (15 frames/480 ms).
-- The model (silero_vad_v6.onnx) is not in the APK: it ships in the model archive and is loaded from the installed model's directory (ModelStorageManager.findVadModel).
+- The model (silero_vad_v6.onnx, MIT, 2.3 MB) ships in the APK's assets with its licence and is read by VadFilter.load; it is not part of any model (older Parakeet archives still contain a copy, which the import skips).
 - Falls back to RMSVadFilter if the ONNX model fails to load.
 
 **RMSVadFilter** (fallback)
@@ -180,7 +180,9 @@ Single Gradle module (app). All Kotlin source lives under app/src/main/kotlin/ (
 
 | Value | storageDirName | Status |
 |---|---|---|
-| PARAKEET_ULTRA | parakeet-ultra | Active (default) |
+| COHERE_NANO | cohere-transcribe-2-nano | Active, 64-bit only (recommended for its 14 languages) |
+| PARAKEET_ULTRA | parakeet-ultra | Active (default when nothing was chosen) |
+| PARAKEET_LITHUANIAN | parakeet-lithuanian | Active (Lithuanian) |
 | VOXTRAL_MINI | voxtral-mini-4b | Disabled (resource limits) |
 
 > Warning: storageDirName must never change after release - it is the on-disk key for existing installations.
@@ -383,6 +385,16 @@ Parakeet Ultra (Moondream's further-trained NVIDIA Parakeet-TDT 0.6B v3, sherpa-
 - Decoding: greedy TDT (Token-and-Duration Transducer). LSTM state is carried across strides.
 - Logit tensor: first 1025 entries = token probabilities (vocab 1024 + blank); remainder = duration predictions. Only the greedy argmax is currently consumed.
 
+### CohereEngine (active, 64-bit only)
+
+Cohere Transcribe 2 Nano (Cohere Labs, Apache 2.0): a FastConformer encoder with a 4-layer Transformer decoder, 14 languages (en fr de it es pt el nl pl zh ja ko vi ar), as handy-computer's Q4_K_M GGUF (~335 MB). Its archiveUrl is the pinned Hugging Face file itself (no archive): the browser downloads the .gguf and ModelImporter installs the bare file as `model.gguf` after checking its SHA-256. It is run by transcribe.cpp (`app/src/main/cpp/transcribe.cpp`, pinned release, a ggml-based speech-to-text library) through `stt_jni.cpp` / `TranscribeNative`. transcribe.cpp is compiled against the ggml of the llama.cpp submodule (only `llama.cpp/ggml` is built) (`transcribe.cmake` reads its source list and replaces the two uses of its patched ggml's extra API in a copy of `src/transcribe.cpp`), and the CPU backend variants are loaded once (`NativeRuntime`, library `parakeetype_native`).
+
+The model is offline (no transducer state to carry), so it goes through InferenceRepository's sliding-window path; that path waits for at least as much new audio as the last partial took to decode, so a slow device cannot fall behind. Language: the forced language when the model knows it (the selection helper sets it for users who speak one language), otherwise the model detects it. Its output may be CJK or Arabic, so `SpeechEngine.restrictsScripts` is false and the script-hallucination filter is skipped. Hidden on ABIs without the native library (`ModelInfo.needsNativeRuntime`, `ModelRegistry.available`).
+
+### Model selection helper
+
+The model screen's first row opens `ModelHelperScreen`: the user picks a main language and further languages (stored as `primary_language` / `additional_languages`, exported with the settings; a single language also becomes `forced_language`). `ModelRecommender` lists the models that recognise the main language first - a model made only for it (Parakeet Lithuanian) leads, then Cohere before Parakeet even when Cohere misses a further language (the card names it and the model below that recognises it) - followed by models that recognise a further language none of those does. Each suggestion is a `ModelCard` with its install / select actions.
+
 ### VoxtralEngine (disabled - resource limits)
 
 Voxtral-Mini-4B-Realtime ONNX (~4 GB RAM requirement). Whisper-compatible log-mel preprocessing. Mistral decoder architecture with KV-cache.
@@ -508,7 +520,7 @@ Repositories: Google, MavenCentral, Gradle Plugin Portal only.
 All unit tests in app/src/test/kotlin/org/schabi/parakeetype/.
 testOptions { unitTests.isReturnDefaultValues = true }.
 
-The model (incl. the Silero VAD) is not in the repository; devtools/fetch-test-model.sh downloads it from the pinned release page. The speech WAV fixtures (app/src/test/resources/audio/, git-ignored) are internal development data and not published. Tests that need either skip themselves (JUnit Assume) when they are missing.
+The Silero VAD is in app/src/main/assets (resolveSileroModel reads it from there); the speech model is not in the repository: devtools/fetch-test-model.sh downloads it from the pinned release page. The speech WAV fixtures (app/src/test/resources/audio/, git-ignored) are internal development data and not published. Tests that need either skip themselves (JUnit Assume) when they are missing.
 
 | Test file | What it covers |
 |---|---|

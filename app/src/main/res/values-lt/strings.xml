@@ -135,7 +135,7 @@
     <string name="model_active_label">Aktyvus modelis</string>
     <string name="dialog_delete_title">Patvirtinkite ištrynimą</string>
     <string name="dialog_delete_message">Ar tikrai norite ištrinti šį modelį? Šio veiksmo anuliuoti negalima.</string>
-    <string name="model_install_explanation">1. Atsisiųskite modelio failą (~%d MB, vienas ZIP archyvas) naršyklėje.\n2. Palieskite „Importuoti modelio failą“ ir pasirinkite atsisiųstą archyvą.\nImportavę archyvą galite ištrinti iš aplanko „Atsisiuntimai“.</string>
+    <string name="model_install_explanation">1. Atsisiųskite modelio failą (~%d MB) naršyklėje.\n2. Palieskite „Importuoti modelio failą“ ir pasirinkite atsisiųstą archyvą.\nImportavę archyvą galite ištrinti iš aplanko „Atsisiuntimai“.</string>
     <string name="action_download_in_browser">Atsisiųsti naršyklėje</string>
     <string name="action_import_model_file">Importuoti modelio failą</string>
     <string name="model_importing_format">Importuojama… %d%%</string>
@@ -145,6 +145,21 @@
     <string name="model_import_missing_files">Archyvas nepilnas. Trūksta: %s</string>
     <string name="model_import_corrupted">Archyvas sugadintas (kontrolinė suma nesutampa): %s. Atsisiųskite jį dar kartą.</string>
     <string name="model_import_io_error">Importuoti nepavyko: %s</string>
+    <string name="nav_title_model_helper">Modelio pasirinkimas</string>
+    <string name="model_helper_entry">Kuris modelis man tinka?</string>
+    <string name="model_helper_entry_summary">Modelio pasiūlymas pagal kalbas, kuriomis kalbate</string>
+    <string name="model_helper_intro">Nurodykite kalbas, kuriomis diktuojate. Parakeetype pasiūlys modelį, kuris jas atpažįsta geriausiai.</string>
+    <string name="model_helper_section_languages">Jūsų kalbos</string>
+    <string name="model_helper_primary">Pagrindinė kalba</string>
+    <string name="model_helper_additional">Kitos kalbos</string>
+    <string name="model_helper_additional_none">Nėra</string>
+    <string name="model_helper_section_suggestions">Siūlomi modeliai</string>
+    <string name="model_helper_recommended">Rekomenduojama</string>
+    <string name="model_helper_alternative">Alternatyva</string>
+    <string name="model_helper_unsupported">Neatpažįsta: %s.</string>
+    <string name="model_helper_better_overall">Vis tiek geriausias pasirinkimas: apskritai tikslesnis. Žemiau esantis modelis atpažįsta: %s.</string>
+    <string name="model_helper_no_primary">Neatpažįsta jūsų pagrindinės kalbos.</string>
+    <string name="model_helper_no_model">Joks modelis neatpažįsta: %s.</string>
 
     <!-- Inference service notifications -->
     <string name="notif_channel_name">Parakeetype balso transkribavimas</string>

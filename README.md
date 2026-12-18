@@ -24,8 +24,10 @@ It uses [Parakeet Ultra](https://huggingface.co/moondream/parakeet-ultra), Moond
 - **Real-time transcription** - progressive partial results while you speak
 - **Works in any app** - injects text via Android's standard `InputConnection` API
 - **Speech recognizer for other apps** - implements Android's `RecognitionService` (for apps using `SpeechRecognizer`, and selectable as the system's voice-input service) and handles `RecognizerIntent.ACTION_RECOGNIZE_SPEECH` (the "tap the mic" voice input other apps launch), all on-device with the same model as the keyboard
-- **Parakeet Ultra** (Parakeet-TDT 0.6B v3, further trained) - INT8 quantized, ~630 MB, robust against background noise, runs on mid-range hardware
-- **Voice Activity Detection** - Silero VAD v6 neural network (ONNX) filters silence before it reaches the ASR model; ships in the model archive and falls back to energy-threshold VAD if it can't load
+- **Cohere Transcribe 2 Nano** - Cohere's 450M-parameter speech model (4-bit GGUF, ~340 MB) for English, French, German, Italian, Spanish, Portuguese, Greek, Dutch, Polish, Chinese, Japanese, Korean, Vietnamese and Arabic, run by [transcribe.cpp](https://github.com/handy-computer/transcribe.cpp) on the same ggml runtime as llama.cpp (64-bit phones)
+- **Parakeet Ultra** (Parakeet-TDT 0.6B v3, further trained) - INT8 quantized, ~630 MB, 25 European languages, robust against background noise, runs on mid-range hardware; plus **Parakeet Lithuanian**, a Lithuanian fine-tune
+- **Model selection helper** - enter your main language and the other languages you speak, and the model screen suggests the model that recognises them best (with a note when it misses one of them)
+- **Voice Activity Detection** - Silero VAD v6 neural network (ONNX) filters silence before it reaches the ASR model; ships with the app (2.3 MB) and falls back to energy-threshold VAD if it can't load
 - **Configurable trigger modes** - hold-to-talk or tap-to-toggle
 - **Instant mode** - when you switch to Parakeetype (e.g. with the microphone key of another keyboard) it starts listening right away, types the text once you stop speaking and switches back to your keyboard - also after a recording you start with the talk button. Opt-in; off by default.
 - **One-handed layout** - in landscape the keyboard controls are docked to the right (or left, for left-handed use); in portrait they can optionally be docked left or right too (useful on tablets); an opt-in left-handed mode mirrors the buttons (Enter on the left, drag right to lock)
@@ -219,4 +221,6 @@ This project is licensed under the **GNU General Public License v3.0**. See [LIC
 
 The Parakeet Ultra model weights are distributed separately under [CC-BY-4.0](https://huggingface.co/moondream/parakeet-ultra) by Moondream, based on [Parakeet-TDT 0.6B v3](https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3) by NVIDIA.
 
-The model archive also contains the [Silero VAD v6](https://github.com/snakers4/silero-vad) model by the Silero Team, licensed under the MIT License. The archive carries both licences and an attribution notice.
+The Cohere Transcribe 2 Nano weights are distributed separately under the Apache License 2.0 by [Cohere Labs](https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano); the app downloads handy-computer's [GGUF conversion](https://huggingface.co/handy-computer/cohere-transcribe-2.0-nano-gguf) in your browser.
+
+The app includes the [Silero VAD v6](https://github.com/snakers4/silero-vad) model by the Silero Team, licensed under the MIT License (`app/src/main/assets/LICENSE-silero-vad.txt`).

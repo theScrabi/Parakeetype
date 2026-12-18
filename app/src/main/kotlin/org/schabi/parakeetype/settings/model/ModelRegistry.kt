@@ -1,5 +1,8 @@
 package org.schabi.parakeetype.settings.model
 
+import org.schabi.parakeetype.inference.CohereEngine
+import org.schabi.parakeetype.inference.NativeRuntime
+
 /**
  * The pinned release page that hosts the single-file model archives as release assets.
  * The app itself never contacts it (it has no INTERNET permission) - the URL is only
@@ -13,8 +16,17 @@ private const val PARAKEET_ULTRA_ARCHIVE =
     "https://github.com/theScrabi/Parakeetype/releases/download/v0.6.0/parakeetype_models.zip"
 
 /**
- * The Silero VAD v6 model. It ships in the model archive (not in the APK), so it lives in the
- * installed model's directory; see [ModelStorageManager.findVadModel].
+ * Direct download link of the Cohere Transcribe 2 Nano GGUF on Hugging Face (handy-computer's
+ * Q4_K_M conversion, pinned revision). Not an archive: [ModelImporter] takes the bare file of a
+ * single-file model.
+ */
+private const val COHERE_NANO_GGUF =
+    "https://huggingface.co/handy-computer/cohere-transcribe-2.0-nano-gguf/resolve/" +
+        "e964315c3683c5c767418452ccce0819f455ac11/cohere-transcribe-2.0-nano-Q4_K_M.gguf?download=true"
+
+/**
+ * The Silero VAD v6 model (MIT, `assets/LICENSE-silero-vad.txt`), shipped in the APK's assets.
+ * The older Parakeet archives still contain a copy; the import skips it.
  */
 const val SILERO_VAD_FILE = "silero_vad_v6.onnx"
 
@@ -43,10 +55,14 @@ data class ModelInfo(
     val description: String,
     /** Approximate installed size displayed in the UI. */
     val approximateSizeMb: Int,
-    /** Browser download URL of the single-file model archive. */
+    /** Browser download URL of the single-file model archive, or of the model file itself when it has only one. */
     val archiveUrl: String,
     /** Files the archive must contain; all must be present for the model to be ready. */
     val files: List<ModelFile>,
+    /** The languages the model recognises well (ISO 639-1 codes); empty for non-speech models. */
+    val languages: Set<String> = emptySet(),
+    /** Runs on the app's native library (transcribe.cpp on ggml), which not every ABI has. */
+    val needsNativeRuntime: Boolean = false,
 ) {
     /** Files that must be present and non-empty for [ModelStorageManager.isModelReady]. */
     val requiredFiles: List<String> get() = files.map { it.filename }
@@ -60,9 +76,16 @@ data class ModelInfo(
  */
 object ModelRegistry {
 
-    //    val all: List<ModelInfo> = listOf(parakeetUltra, voxtralMini)
+    /**
+     * Every speech model, recommended first. Includes models this device cannot run; the UI
+     * offers [available].
+     */
     val all: List<ModelInfo> =
-        listOf(parakeetUltra, parakeetLithuanian) // for now removed voxtralMini as I could not get it to run on-device within reasonable resource limits
+        listOf(cohereNano, parakeetUltra, parakeetLithuanian) // for now removed voxtralMini as I could not get it to run on-device within reasonable resource limits
+
+    /** The speech models this device can run (the GGUF ones need the native library's ABI). */
+    val available: List<ModelInfo>
+        get() = all.filter { !it.needsNativeRuntime || NativeRuntime.isSupported }
 
     private val byId: Map<ModelId, ModelInfo> = all.associateBy { it.id }
 
@@ -71,16 +94,38 @@ object ModelRegistry {
         byId[id] ?: error("ModelRegistry: unknown ModelId $id")
 }
 
+/** The 25 European languages of Parakeet TDT 0.6B v3 (and so of Parakeet Ultra). */
+private val PARAKEET_V3_LANGUAGES = setOf(
+    "bg", "hr", "cs", "da", "nl", "en", "et", "fi", "fr", "de", "el", "hu", "it", "lv", "lt",
+    "mt", "pl", "pt", "ro", "sk", "sl", "es", "sv", "ru", "uk",
+)
+
+// Cohere Transcribe 2 Nano (Cohere Labs, Apache 2.0) as the Q4_K_M GGUF conversion by
+// handy-computer for transcribe.cpp, which runs it on the native ggml runtime (CohereEngine).
+private val cohereNano = ModelInfo(
+    id = ModelId.COHERE_NANO,
+    displayName = "Cohere Transcribe 2 Nano",
+    description = "Cohere's speech model (450M parameters, 4-bit) for English, French, German, Italian, " +
+            "Spanish, Portuguese, Greek, Dutch, Polish, Chinese, Japanese, Korean, Vietnamese and " +
+            "Arabic. The most accurate model for these languages.",
+    approximateSizeMb = 340,
+    // The unmodified file from https://huggingface.co/handy-computer/cohere-transcribe-2.0-nano-gguf.
+    archiveUrl = COHERE_NANO_GGUF,
+    files = listOf(
+        ModelFile(CohereEngine.MODEL_FILE, "96685bb54510d43e6cd7c729d02931a232466721cc4de3cec5d5d4f3438bcf81"),
+    ),
+    languages = CohereEngine.LANGUAGES,
+    needsNativeRuntime = true,
+)
+
 // Moondream's further-trained Parakeet TDT 0.6B v3 in the sherpa-onnx layout
 // (separate decoder / joiner, 640-dim encoder output).
 private val parakeetUltra = ModelInfo(
     id = ModelId.PARAKEET_ULTRA,
-    displayName = "Parakeet Ultra (Default)",
+    displayName = "Parakeet Ultra",
     description = "NVIDIA's Parakeet TDT v3 further trained by Moondream, for on-device ASR in English " +
             "and 24 other european languages like DE, FR, ES, IT, RU etc. Robust against background " +
-            "noise, very fast and compact - the recommended choice for most devices. " +
-            "The archive also contains the Silero VAD model, which filters out silence " +
-            "before transcription.",
+            "noise, very fast and compact. Works on every device.",
     approximateSizeMb = 630,
     // Built from https://huggingface.co/mldecode/parakeet-ultra-onnx-int8 by devtools/package-model.sh.
     archiveUrl = PARAKEET_ULTRA_ARCHIVE,
@@ -90,8 +135,8 @@ private val parakeetUltra = ModelInfo(
         ModelFile("joiner.int8.onnx", "20ae4350c2484ba607d94f08ef25ae3ead762d8aaf70753758ffcc504e255ebb"),
         ModelFile("nemo128.onnx", "a9fde1486ebfcc08f328d75ad4610c67835fea58c73ba57e3209a6f6cf019e9f"),
         ModelFile("vocab.txt", "d58544679ea4bc6ac563d1f545eb7d474bd6cfa467f0a6e2c1dc1c7d37e3c35d"),
-        ModelFile(SILERO_VAD_FILE, "1a153a22f4509e292a94e67d6f9b85e8deb25b4988682b7e174c65279d8788e3"),
     ),
+    languages = PARAKEET_V3_LANGUAGES,
 )
 
 // Parakeet TDT 0.6B v3 fine-tuned on Lithuanian (kmynas v4 by Kristijonas Jakubsonas, CC BY 4.0),
@@ -102,8 +147,7 @@ private val parakeetLithuanian = ModelInfo(
     displayName = "Parakeet Lithuanian",
     description = "Parakeet TDT v3 fine-tuned for Lithuanian (kmynas v4 by Kristijonas Jakubsonas, " +
             "trained on the LIEPA-3 corpus). Recognises Lithuanian far better than the default model; " +
-            "for other languages use the default model. " +
-            "The archive also contains the Silero VAD model.",
+            "for other languages use Parakeet Ultra.",
     approximateSizeMb = 910,
     // Converted from https://huggingface.co/kristijonas/kmynas-parakeet-lt-v4; the archive's NOTICE.txt lists the changes.
     archiveUrl = MODEL_ARCHIVE_RELEASE,
@@ -113,8 +157,8 @@ private val parakeetLithuanian = ModelInfo(
         ModelFile("joiner.int8.onnx", "0c965ab9c66720bb101ca6457c3c54dfd6d7780b668e8d0b641abef459b49cf5"),
         ModelFile("nemo128.onnx", "a9fde1486ebfcc08f328d75ad4610c67835fea58c73ba57e3209a6f6cf019e9f"),
         ModelFile("vocab.txt", "fab30a2363a8eccd053cf0def763db0b2f9e37a4b321070698f36da013e448e4"),
-        ModelFile(SILERO_VAD_FILE, "1a153a22f4509e292a94e67d6f9b85e8deb25b4988682b7e174c65279d8788e3"),
     ),
+    languages = setOf("lt"),
 )
 
 // Q4-quantised variant: audio_encoder_q4 (661 MB) + embed_tokens_q4 (258 MB)
