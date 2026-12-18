@@ -307,13 +307,21 @@ class AppPreferences(private val context: Context) {
     /**
      * All settings in [exportedBooleans] and [exportedStrings] as a JSON object for the
      * settings export: `{"parakeetype_settings": 1, "settings": {"key": value, ...}}`.
-     * Settings left at their default aren't stored and so aren't written.
+     * Settings left at their default aren't stored and so aren't written. The word
+     * replacements are a nested object, phrase → replacement, in table order.
      */
     suspend fun exportSettings(): String {
         val prefs = context.dataStore.data.first()
         val settings = JSONObject()
         for (key in exportedBooleans + exportedStrings) {
             prefs[key]?.let { settings.put(key.name, it) }
+        }
+        prefs[keyTextReplacements]?.let { encoded ->
+            val table = JSONObject()
+            for (rule in TextReplacements.decode(encoded)) {
+                if (!table.has(rule.from)) table.put(rule.from, rule.to)
+            }
+            settings.put(keyTextReplacements.name, table)
         }
         return JSONObject()
             .put(SETTINGS_MARKER, SETTINGS_VERSION)
@@ -343,13 +351,20 @@ class AppPreferences(private val context: Context) {
                 val value = settings.opt(key.name) as? String
                 if (value == null) prefs.remove(key) else prefs[key] = value
             }
+            val table = settings.optJSONObject(keyTextReplacements.name)
+            val rules = table?.keys()?.asSequence()
+                ?.mapNotNull { from -> (table.opt(from) as? String)?.let { TextReplacement(from, it) } }
+                ?.toList()
+                .orEmpty()
+            if (rules.isEmpty()) prefs.remove(keyTextReplacements)
+            else prefs[keyTextReplacements] = TextReplacements.encode(rules)
         }
         return true
     }
 
     /**
-     * The settings [exportSettings] writes: all but [preferredMicId], which names a
-     * microphone of this device. Add new settings here.
+     * The settings [exportSettings] writes besides the word replacements: all but
+     * [preferredMicId], which names a microphone of this device. Add new settings here.
      */
     private val exportedBooleans = listOf(
         keyInstantMode, keyLeftHandedMode, keyRawMicCapture, keyVadEnabled,
@@ -359,7 +374,6 @@ class AppPreferences(private val context: Context) {
     private val exportedStrings = listOf(
         keyTriggerMode, keyDeleteButtonMode, keyKeyboardPositionPortrait,
         keyKeyboardPositionLandscape, keySelectedModelId, keyForcedLanguage,
-        keyTextReplacements,
     )
 
     private companion object {

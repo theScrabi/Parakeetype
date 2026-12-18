@@ -26,7 +26,9 @@ class SettingsExportTest {
         prefs.updateTextReplacements { rules }
         prefs.setPreferredMicId(7)
         val exported = prefs.exportSettings()
-        assertThat(JSONObject(exported).getJSONObject("settings").getBoolean("instant_mode")).isTrue()
+        val settings = JSONObject(exported).getJSONObject("settings")
+        assertThat(settings.getBoolean("instant_mode")).isTrue()
+        assertThat(settings.getJSONObject("text_replacements").getString("Komma")).isEqualTo(",")
 
         prefs.setInstantMode(false)
         prefs.setTriggerMode("HOLD")
