@@ -139,6 +139,16 @@ class InferenceService : LifecycleService() {
         }
 
         /**
+         * Lets the loaded engine read back model pages Android reclaimed ([SpeechEngine.warmUp]),
+         * so the first transcription after the keyboard opens is not slowed down by them.
+         * Called by the IME on `onWindowShown`; runs in the background, no-op while unloaded.
+         */
+        fun warmUp() {
+            val engine = currentEngine ?: return
+            lifecycleScope.launch(Dispatchers.IO) { engine.warmUp() }
+        }
+
+        /**
          * Re-enters the keep-loaded foreground state with the microphone type when it was
          * started without it (in the background: boot, app update, after a restore — see
          * [ModelAutostartReceiver]). Called by the IME on `onWindowShown`, when Parakeetype

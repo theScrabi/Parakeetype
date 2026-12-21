@@ -238,6 +238,9 @@ class ParakeetypeInputMethodService :
         // closed the engine and went Unloaded), reload it now so it is ready by the time
         // the user presses the talk button.
         inferenceBinder?.reloadIfNeeded()
+        // Cohere's weights are memory-mapped and Android may have reclaimed them meanwhile:
+        // read them back now, while the user is about to speak.
+        inferenceBinder?.warmUp()
         // A keep-loaded service started in the background (boot, update, after a restore)
         // lacks the microphone type; the visible keyboard may now add it.
         inferenceBinder?.ensureMicrophoneForeground()
