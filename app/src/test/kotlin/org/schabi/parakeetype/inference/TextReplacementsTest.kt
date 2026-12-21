@@ -131,4 +131,19 @@ class TextReplacementsTest {
             TextReplacement("neu", "new"),
         )
     }
+
+    @Test
+    fun `splitsPhrase finds a phrase across the boundary only`() {
+        val r = replacements("parakeet type" to "Parakeetype", "handy" to "Smartphone", "eins zwei drei" to "123")
+        val words = "with parakeet Type, every day".split(" ")
+        assertThat(r.splitsPhrase(words.take(2), words.drop(2))).isTrue()
+        assertThat(r.splitsPhrase(words.take(1), words.drop(1))).isFalse()
+        assertThat(r.splitsPhrase(words.take(3), words.drop(3))).isFalse()
+        val numbers = "und eins zwei drei los".split(" ")
+        assertThat(r.splitsPhrase(numbers.take(2), numbers.drop(2))).isTrue()
+        assertThat(r.splitsPhrase(numbers.take(3), numbers.drop(3))).isTrue()
+        assertThat(r.splitsPhrase(numbers.take(4), numbers.drop(4))).isFalse()
+        assertThat(replacements("handy" to "x").splitsPhrase(listOf("a"), listOf("handy"))).isFalse()
+        assertThat(TextReplacements.NONE.splitsPhrase(listOf("a"), listOf("b"))).isFalse()
+    }
 }

@@ -240,7 +240,7 @@ class ParakeetEngine : SpeechEngine, ChunkStreamingEngine {
 
     /**
      * BCP-47 language tag to use for post-processing (filler removal, number normalisation).
-     * `null` means auto-detect; the post-processing pipeline defaults to `"en"` in that case.
+     * `null` means auto-detect; the post-processing pipeline then gets [AUTO_LANGUAGE].
      *
      * **ONNX language conditioning note:**
      * The Parakeet ONNX export (nemo128 + encoder + decoder + joiner) does NOT expose a
@@ -258,8 +258,8 @@ class ParakeetEngine : SpeechEngine, ChunkStreamingEngine {
     @Volatile
     private var forcedLanguage: String? = null
 
-    /** Returns the active language tag for post-processing, defaulting to `"en"` for auto-detect. */
-    override val currentLanguage: String get() = forcedLanguage ?: "en"
+    /** Returns the active language tag for post-processing, [AUTO_LANGUAGE] for auto-detect. */
+    override val currentLanguage: String get() = forcedLanguage ?: AUTO_LANGUAGE
 
     /** Implements [SpeechEngine.setLanguage]; stores [tag] for post-processing use. */
     override fun setLanguage(tag: String) {

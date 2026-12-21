@@ -53,6 +53,26 @@ class TextReplacements(rules: List<TextReplacement>) {
         return if (replaced == text) text else replaced.replace(MULTI_SPACE_RE, " ").trim()
     }
 
+    /** Words in the longest phrase; a phrase of one word can never be split. */
+    private val maxPhraseWords: Int = byKey.keys.maxOfOrNull { it.split(' ').size } ?: 0
+
+    /**
+     * Whether a phrase [apply] would replace runs across the boundary between [before] and
+     * [after] (consecutive words of one transcript). The keyboard writes its text in pieces
+     * and cleans each piece on its own, so it must not end a piece inside such a phrase, or
+     * neither piece contains the whole phrase and it stays unreplaced.
+     */
+    fun splitsPhrase(before: List<String>, after: List<String>): Boolean {
+        val re = regex ?: return false
+        if (maxPhraseWords < 2 || before.isEmpty() || after.isEmpty()) return false
+        val head = before.takeLast(maxPhraseWords - 1).joinToString(" ")
+        val text = head + " " + after.take(maxPhraseWords - 1).joinToString(" ")
+        return re.findAll(text).any { m ->
+            val start = m.range.first + m.groupValues[1].length
+            start < head.length && m.range.last >= head.length
+        }
+    }
+
     companion object {
         val NONE = TextReplacements(emptyList())
 

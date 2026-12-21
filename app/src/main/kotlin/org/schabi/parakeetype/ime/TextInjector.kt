@@ -122,6 +122,12 @@ class TextInjector(
      * do not need to provide a cleaning implementation.
      */
     private val displayCleanFn: (text: String, isSentenceStart: Boolean) -> String = { text, _ -> text },
+    /**
+     * Whether ending a frozen piece between `before` and `after` would cut a phrase that
+     * [displayCleanFn] replaces as a whole (the user's word replacements). Each piece is
+     * cleaned on its own, so the freeze then keeps the phrase's words in the composing span.
+     */
+    private val splitsPhrase: (before: List<String>, after: List<String>) -> Boolean = { _, _ -> false },
 ) {
 
     /**
@@ -209,6 +215,16 @@ class TextInjector(
      */
     private fun displayClean(words: List<String>, isSentenceStart: Boolean): String =
         displayCleanFn(words.joinToString(" "), isSentenceStart)
+
+    /**
+     * [count] (the number of leading [words] to freeze), lowered until the freeze no longer
+     * ends inside a replaced phrase ([splitsPhrase]).
+     */
+    private fun phraseSafeCount(words: List<String>, count: Int): Int {
+        var safe = count
+        while (safe > 0 && splitsPhrase(words.take(safe), words.drop(safe))) safe--
+        return safe
+    }
 
     /**
      * True when text written after [words] begins a new sentence: [words] is empty
@@ -301,7 +317,7 @@ class TextInjector(
                 // composing words so they are not overwritten by setComposingText.
                 Log.d(TAG, "[COMPOSING_ANCHOR] extending composing span +${relativeNew.size} word(s)")
                 val allNewDisplay = composingWords + relativeNew
-                val freezeCount = maxOf(0, allNewDisplay.size - MUTABLE_WORD_COUNT)
+                val freezeCount = phraseSafeCount(allNewDisplay, maxOf(0, allNewDisplay.size - MUTABLE_WORD_COUNT))
                 if (freezeCount > 0) {
                     val toFreeze = allNewDisplay.take(freezeCount)
                     // The head of toFreeze is the head of the current composing span -
@@ -413,7 +429,7 @@ class TextInjector(
                     // the genuinely new words discovered by the field-content scan.
                     val allNewDisplay = savedComposing + dedupedNewContent
 
-                    val freezeCount = maxOf(0, allNewDisplay.size - MUTABLE_WORD_COUNT)
+                    val freezeCount = phraseSafeCount(allNewDisplay, maxOf(0, allNewDisplay.size - MUTABLE_WORD_COUNT))
                     if (freezeCount > 0) {
                         val toFreeze = allNewDisplay.take(freezeCount)
                         // The head of toFreeze is either the head of the saved composing
@@ -475,7 +491,7 @@ class TextInjector(
         }
 
         // Freeze words that move beyond the mutable tail.
-        val freezeCount = maxOf(0, newContent.size - MUTABLE_WORD_COUNT)
+        val freezeCount = phraseSafeCount(newContent, maxOf(0, newContent.size - MUTABLE_WORD_COUNT))
         // The head of the frozen chunk is the head of the current composing span (the span
         // always leads newContent) - re-render it with the span's flag. When no span
         // exists (after a complete-alignment-failure reset) the head follows the
@@ -808,7 +824,7 @@ class TextInjector(
         // from the field before it can be permanently locked in.  The trailing " " ensures the
         // next composing span doesn't run directly into the committed text.
         if (composingWords.isNotEmpty()) {
-            val safeCount = maxOf(0, composingWords.size - TRIM_COMPOSING_DROP_TAIL)
+            val safeCount = phraseSafeCount(composingWords, maxOf(0, composingWords.size - TRIM_COMPOSING_DROP_TAIL))
             if (safeCount > 0) {
                 // Commit the stable leading words (trailing space included) and erase the tail.
                 val safeText = displayClean(composingWords.take(safeCount), composingIsSentenceStart) + " "

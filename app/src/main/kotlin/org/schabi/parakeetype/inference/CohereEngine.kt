@@ -34,7 +34,7 @@ class CohereEngine(
     @Volatile
     private var language: String? = null
 
-    override val currentLanguage: String get() = language ?: "en"
+    override val currentLanguage: String get() = language ?: AUTO_LANGUAGE
 
     /** Its output is not limited to Latin, Cyrillic and Greek: it also writes CJK and Arabic. */
     override val restrictsScripts: Boolean get() = false

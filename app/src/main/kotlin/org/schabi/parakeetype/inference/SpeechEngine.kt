@@ -32,12 +32,12 @@ interface SpeechEngine {
 
     /**
      * The active BCP-47 language tag used by post-processing (filler removal, number
-     * normalisation, script-hallucination detection).  Returns `"en"` when the engine is
+     * normalisation, script-hallucination detection).  Returns [AUTO_LANGUAGE] when the engine is
      * running in auto-detect mode or does not support language selection.
      *
      * Engines that support [setLanguage] should override this to return the stored tag.
      */
-    val currentLanguage: String get() = "en"
+    val currentLanguage: String get() = AUTO_LANGUAGE
 
     /**
      * Sets the active language for inference.

@@ -12,6 +12,7 @@ import org.schabi.parakeetype.ime.TextInjector
 import org.schabi.parakeetype.inference.EngineState
 import org.schabi.parakeetype.inference.InferenceRepository
 import org.schabi.parakeetype.inference.PipelineDiagnostics
+import org.schabi.parakeetype.inference.AUTO_LANGUAGE
 import org.schabi.parakeetype.inference.TextReplacements
 import org.schabi.parakeetype.inference.TranscriptResult
 import org.schabi.parakeetype.recognition.RecognitionSession
@@ -104,7 +105,8 @@ class KeyboardViewModel(
     /**
      * The post-processing language used by the cleaning pipeline (filler removal, number
      * normalisation, spurious-period handling). Mirrors [SpeechEngine.currentLanguage] for
-     * the active engine: the user's forced language, or `"en"` when set to `"auto"` / unset.
+     * the active engine: the user's forced language, or `"auto"` when unset (then only the
+     * fillers that are no word in any supported language are removed).
      *
      * Collected eagerly so [org.schabi.parakeetype.ime.TextInjector]'s display-cleaning lambda can
      * read a synchronous snapshot when injecting text — this keeps the display path's
@@ -113,8 +115,8 @@ class KeyboardViewModel(
      * stable-chunk tracking path).
      */
     val currentLanguage: StateFlow<String> = appPreferences.forcedLanguage
-        .map { it ?: "en" }
-        .stateIn(viewModelScope, SharingStarted.Eagerly, "en")
+        .map { it ?: AUTO_LANGUAGE }
+        .stateIn(viewModelScope, SharingStarted.Eagerly, AUTO_LANGUAGE)
 
     /**
      * `true` when the transcript post-processing pipeline (filler removal, stutter collapse,
@@ -151,8 +153,14 @@ class KeyboardViewModel(
     val formatNumbersAsDigits: StateFlow<Boolean> = appPreferences.formatNumbersAsDigits
         .stateIn(viewModelScope, SharingStarted.Eagerly, true)
 
-    /** The user's word / phrase replacements, applied by the post-processing pipeline. */
-    private val textReplacements: StateFlow<TextReplacements> = appPreferences.textReplacements
+    /**
+     * The user's word / phrase replacements. The keyboard applies them only when it writes
+     * text into the field ([org.schabi.parakeetype.ime.TextInjector]'s display cleaning), never
+     * in the repository: the injector aligns every partial and final against the words it
+     * already wrote, and those must stay the model's words. A replaced final no longer matched
+     * the frozen, unreplaced preview, and the alignment fallback wrote the sentence again.
+     */
+    val textReplacements: StateFlow<TextReplacements> = appPreferences.textReplacements
         .map { TextReplacements(it) }
         .stateIn(viewModelScope, SharingStarted.Eagerly, TextReplacements.NONE)
 
@@ -493,7 +501,8 @@ class KeyboardViewModel(
                     ),
                     postprocessingEnabled = postprocessingEnabled.value,
                     formatNumbersAsDigits = formatNumbersAsDigits.value,
-                    replacements = textReplacements.value,
+                    // Applied by the display cleaning instead, see textReplacements.
+                    replacements = TextReplacements.NONE,
                 ).collect { result ->
                     // Stale-session guard: if this job has been superseded (e.g. the field
                     // was cleared and a new session started), discard this result entirely

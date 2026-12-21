@@ -22,7 +22,7 @@ import org.schabi.parakeetype.audio.AudioCaptureManager
 import org.schabi.parakeetype.audio.PermissionHelper
 import org.schabi.parakeetype.inference.EngineState
 import org.schabi.parakeetype.inference.InferenceService
-import org.schabi.parakeetype.inference.cleanTranscript
+import org.schabi.parakeetype.inference.cleanForDisplay
 import org.schabi.parakeetype.settings.model.ModelStorageManager
 import org.schabi.parakeetype.settings.preferences.AppPreferences
 import org.schabi.parakeetype.ui.keyboard.ImeComposeView
@@ -522,12 +522,19 @@ class ParakeetypeInputMethodService :
                 // frozen substring would misfire on the substring's first segment (the tail
                 // of a longer sentence) and delete a genuine sentence-final period, so it
                 // is skipped — the authoritative full-text periods are preserved.
+                //
+                // The user's word replacements are applied here and only here: the preview
+                // shows them, while the injector keeps aligning on the model's own words.
                 displayCleanFn = { text, isSentenceStart ->
-                    text.cleanTranscript(
-                        isContinuation = !isSentenceStart,
+                    text.cleanForDisplay(
+                        isSentenceStart = isSentenceStart,
                         language = keyboardViewModel.currentLanguage.value,
-                        skipSpuriousPeriods = true,
+                        formatNumbersAsDigits = keyboardViewModel.formatNumbersAsDigits.value,
+                        replacements = keyboardViewModel.textReplacements.value,
                     )
+                },
+                splitsPhrase = { before, after ->
+                    keyboardViewModel.textReplacements.value.splitsPhrase(before, after)
                 },
             )
         )

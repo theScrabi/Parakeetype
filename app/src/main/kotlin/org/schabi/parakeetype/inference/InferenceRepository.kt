@@ -297,21 +297,42 @@ internal fun String.collapseStutters(): String {
 }
 
 /**
- * Removes language-specific filler words using a word-boundary regex.
+ * The post-processing language when none is known: the engine detects the spoken language
+ * itself (Cohere) or the user did not pick one. Steps that need a language treat it like
+ * English, except [removeFillerWords], which then removes only fillers that are no word in
+ * any supported language.
+ */
+const val AUTO_LANGUAGE = "auto"
+
+/**
+ * Fillers removed in every language: none of them is a word in a language the models
+ * recognise, so they go even when the spoken language is unknown ([AUTO_LANGUAGE]) — a
+ * German "äh" in an otherwise English setting, or the other way round.
+ */
+private val UNIVERSAL_FILLERS = listOf(
+    "uh", "uhh", "uhhh", "uhm", "umm", "erm", "hm", "hmm", "mmm", "mh", "ehh",
+    "äh", "ähm", "öh", "öhm", "ehm",
+)
+
+/**
+ * English fillers that are real words elsewhere — German / Portuguese "um", French "ah",
+ * Italian / Spanish "eh", the unit "mm" — so only removed when the language is English.
+ */
+private val ENGLISH_ONLY_FILLERS = listOf("um", "ah", "eh", "mm")
+
+/**
+ * Removes filler words using a word-boundary regex: [UNIVERSAL_FILLERS] always, plus
+ * [ENGLISH_ONLY_FILLERS] when [language] is English.
  * Also consumes any trailing comma or period attached to the filler.
+ *
+ * German content words such as "um" (around/at), "ja" (yes), "na" (well), "ne" (no/right?),
+ * "halt" (just/stop), "eben" (exactly/just) are intentionally never removed in German.
  */
 internal fun String.removeFillerWords(language: String = "en"): String {
-    val enFillers = listOf("uh", "um", "uhm", "umm", "uhh", "uhhh", "ah", "hmm", "hm", "mmm", "mm", "mh", "eh", "ehh")
-
-    // German-specific disfluencies only — valid German content words such as "um"
-    // (around/at), "ja" (yes), "na" (well), "ne" (no/right?), "halt" (just/stop),
-    // "eben" (exactly/just) are intentionally excluded.
-    val deFillers = listOf("äh", "ähm", "hm", "hmm", "mh", "ehm")
-
-    val fillers = when {
-        language.startsWith("en", ignoreCase = true) -> enFillers
-        language.startsWith("de", ignoreCase = true) -> deFillers
-        else -> emptyList() // Extension point for additional languages
+    val fillers = if (language.startsWith("en", ignoreCase = true)) {
+        UNIVERSAL_FILLERS + ENGLISH_ONLY_FILLERS
+    } else {
+        UNIVERSAL_FILLERS
     }
 
     if (fillers.isEmpty()) return this
@@ -720,9 +741,9 @@ internal fun String.cleanTranscriptStructural(
  *   displayCleanFn) must set this to `true` so the authoritative full-text periods are
  *   preserved.
  * @param replacements The user's word / phrase replacements, applied just before the
- *   structural transforms. Only the repository passes them: the display re-clean works on
- *   text that already went through them, and a rule whose output contains its own phrase
- *   would be applied twice.
+ *   structural transforms. Passed either by the repository (recognition service) or by the
+ *   keyboard's [cleanForDisplay] — never both, or a rule whose output contains its own
+ *   phrase would be applied twice.
  */
 internal fun String.cleanTranscript(
     isContinuation: Boolean = false,
@@ -784,6 +805,29 @@ internal fun String.cleanTranscript(
 
     return afterReplacements.cleanTranscriptStructural(isContinuation, modelFirstWord)
 }
+
+/**
+ * The keyboard's display cleaning: what [org.schabi.parakeetype.ime.TextInjector] applies to
+ * every piece of text it writes into the field (preview and committed text alike).
+ *
+ * The keyboard gets partials and finals from the repository without the user's word
+ * replacements, so the injector aligns on the model's words; the replacements are applied
+ * only here. The spurious-period filter is skipped, it already ran on the full transcript.
+ *
+ * @param isSentenceStart Whether the first word of [this] begins a sentence.
+ */
+internal fun String.cleanForDisplay(
+    isSentenceStart: Boolean,
+    language: String,
+    formatNumbersAsDigits: Boolean = true,
+    replacements: TextReplacements = TextReplacements.NONE,
+): String = cleanTranscript(
+    isContinuation = !isSentenceStart,
+    language = language,
+    formatNumbersAsDigits = formatNumbersAsDigits,
+    skipSpuriousPeriods = true,
+    replacements = replacements,
+)
 
 /**
  * Minimum audio before the **first** partial inference is emitted (2 s).
@@ -1311,7 +1355,8 @@ class InferenceRepository(
      *   post-processing (not when [postprocessingEnabled] is `false`). The chunked-TDT
      *   streaming path applies them to partials and finals; the legacy path emits
      *   structurally cleaned partials (the keyboard's display re-clean does the rest) and
-     *   fully cleaned finals, replacements included.
+     *   fully cleaned finals, replacements included. The keyboard passes none and applies
+     *   them in its display cleaning ([cleanForDisplay]).
      * @param wordTimings When `true` every [TranscriptResult.Final] carries the timing and
      *   confidence of each of its words ([TranscriptResult.Final.words], positions from the
      *   chunks' [AudioChunk.timestampMs]). Only the chunked-TDT streaming path reports them.
@@ -1733,9 +1778,9 @@ class InferenceRepository(
         formatNumbersAsDigits: Boolean,
         replacements: TextReplacements,
     ): Flow<TranscriptResult> = channelFlow<TranscriptResult> {
-        // Finals get the full cleaning, word replacements included, as on the streaming path:
-        // the keyboard's display re-clean leaves replacements out, and the recognition service
-        // uses the text as it is.
+        // Finals get the full cleaning, as on the streaming path. Word replacements are only
+        // passed by the recognition service, which uses the text as it is; the keyboard
+        // applies them in its display cleaning (cleanForDisplay).
         fun cleanFinal(text: String, isContinuation: Boolean): String =
             if (postprocessingEnabled) text.cleanTranscript(
                 isContinuation,

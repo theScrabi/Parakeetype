@@ -20,18 +20,23 @@ class ParakeetLanguageTest {
     // ── currentLanguage default ──────────────────────────────────────────────
 
     @Test
-    fun `SpeechEngine default currentLanguage is en`() {
-        // Any engine that does not override currentLanguage must return "en".
+    fun `SpeechEngine default currentLanguage is auto`() {
+        // Any engine that does not override currentLanguage reports an unknown language.
         val engine = FakeSpeechEngine(responses = listOf(TranscriptResult.Partial("")))
-        assertThat(engine.currentLanguage).isEqualTo("en")
+        assertThat(engine.currentLanguage).isEqualTo(AUTO_LANGUAGE)
     }
 
     @Test
-    fun `null forcedLanguage defaults to en post-processing behaviour - um removed as English filler`() {
-        // When no language is forced, cleanTranscript must behave as language="en",
-        // which strips "um" as an English filler word.
-        val result = "um hello world".cleanTranscript(language = "en")
-        assertThat(result).isEqualTo("Hello world")
+    fun `unknown language removes universal fillers but keeps um`() {
+        // Without a forced language the speech may be German, where "um" is a word.
+        val result = "äh wir treffen uns um acht, ähm, uh, hmm, okay.".cleanTranscript(language = AUTO_LANGUAGE)
+        assertThat(result).isEqualTo("Wir treffen uns um acht, okay.")
+    }
+
+    @Test
+    fun `German removes English-only universal fillers too`() {
+        val result = "uh ich komme hmm gleich.".cleanTranscript(language = "de")
+        assertThat(result).isEqualTo("Ich komme gleich.")
     }
 
     @Test
@@ -70,7 +75,7 @@ class ParakeetLanguageTest {
         // ParakeetEngine is instantiated but never loaded — we only test the
         // setLanguage/currentLanguage contract, which requires no ONNX files.
         val engine = ParakeetEngine()
-        assertThat(engine.currentLanguage).isEqualTo("en")   // default before any call
+        assertThat(engine.currentLanguage).isEqualTo(AUTO_LANGUAGE)   // default before any call
 
         engine.setLanguage("de")
         assertThat(engine.currentLanguage).isEqualTo("de")
@@ -86,8 +91,8 @@ class ParakeetLanguageTest {
         assertThat(engine.currentLanguage).isEqualTo("de")
 
         engine.setLanguage("auto")
-        // "auto" → forcedLanguage = null → currentLanguage must return "en"
-        assertThat(engine.currentLanguage).isEqualTo("en")
+        // "auto" → forcedLanguage = null → currentLanguage must return AUTO_LANGUAGE
+        assertThat(engine.currentLanguage).isEqualTo(AUTO_LANGUAGE)
     }
 
     @Test

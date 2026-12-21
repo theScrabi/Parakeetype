@@ -543,9 +543,10 @@ The Silero VAD is in app/src/main/assets (resolveSileroModel reads it from there
 | inference/CollapseStuttersTest | Stutter collapse |
 | inference/ScriptHallucinationTest | Script-consistency hallucination filter, 20% threshold boundary |
 | inference/ParakeetAllLanguagesTest | Post-processing does not block or corrupt any Parakeet-supported language's script |
-| inference/ParakeetLanguageTest | Language forcing threads into cleanTranscript (EN vs DE filler/disfluency handling) |
+| inference/ParakeetLanguageTest | Language forcing threads into cleanTranscript (EN vs DE vs unknown-language filler/disfluency handling) |
 | inference/NumberNormaliserTest | Number-word to digit normalisation |
 | inference/TextReplacementsTest | User word / phrase replacements: whole-word matching, ordering, encoding, CSV import / export, merging |
+| e2e/ReplacementPreviewTest | Keyboard wiring on the offline path (Cohere): replacements shown in the preview, written once, never cut by a freeze; fillers without a known language |
 | settings/preferences/SettingsExportTest | Settings export / import round trip: restored values, defaults for missing ones, microphone id kept, non-export files rejected |
 | inference/GrammarCorrectorTest | GrammarCorrector implementations and repository integration |
 | inference/TranscriptResultTest | TranscriptResult sealed class |
