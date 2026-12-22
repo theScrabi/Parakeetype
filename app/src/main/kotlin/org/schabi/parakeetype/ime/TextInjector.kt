@@ -227,6 +227,19 @@ class TextInjector(
     }
 
     /**
+     * Whether [fieldWords] (the field's words) end with what [modelWords] display as: the
+     * last [TAIL_COMMIT_WORDS] display words compared word by word ([wordsMatch]). The
+     * display form is rendered from a few more model words so a replaced phrase at the start
+     * of the tail is complete.
+     */
+    private fun endsWithDisplayOf(fieldWords: List<String>, modelWords: List<String>): Boolean {
+        val display = displayClean(modelWords.takeLast(TAIL_COMMIT_WORDS * 2), false)
+            .splitToWords().takeLast(TAIL_COMMIT_WORDS)
+        if (display.isEmpty() || fieldWords.size < display.size) return false
+        return fieldWords.takeLast(display.size).zip(display).all { (a, b) -> wordsMatch(a, b) }
+    }
+
+    /**
      * True when text written after [words] begins a new sentence: [words] is empty
      * (nothing committed before it) or its last word ends with sentence-final
      * punctuation.
@@ -823,8 +836,12 @@ class TextInjector(
         // only the first (size - TRIM_COMPOSING_DROP_TAIL) words we effectively erase the tail
         // from the field before it can be permanently locked in.  The trailing " " ensures the
         // next composing span doesn't run directly into the committed text.
+        // The model's words now in the field: the tracked committed words plus the composing
+        // words frozen below. Preferred over the field as the re-anchor (step 3).
+        val tracked = committedWords.toMutableList()
         if (composingWords.isNotEmpty()) {
             val safeCount = phraseSafeCount(composingWords, maxOf(0, composingWords.size - TRIM_COMPOSING_DROP_TAIL))
+            tracked += composingWords.take(safeCount)
             if (safeCount > 0) {
                 // Commit the stable leading words (trailing space included) and erase the tail.
                 val safeText = displayClean(composingWords.take(safeCount), composingIsSentenceStart) + " "
@@ -862,11 +879,22 @@ class TextInjector(
         // stableWords is kept as a fallback: when the composing span was stuck and
         // committed little permanent text, the field re-read may return fewer words
         // than stableWords (RC-3).  In that case stableWords gives a richer anchor.
+        //
+        // The field holds display-cleaned text (the user's word replacements, numbers as
+        // digits, no fillers), while the partials after the trim carry the model's words. A
+        // field anchor ending in "Parakeetype" can never align with a partial that starts
+        // "type schreibe …" (the post-trim audio begins inside "parakeet type"), so every
+        // partial was dropped and the final appended a second copy. When the tracked words
+        // still render to what the field ends with, they are used instead: same position,
+        // the model's words.
         val fieldChars = inputConnection.getTextBeforeCursor(FIELD_SCAN_CHARS, 0)?.toString() ?: ""
-        val fieldAnchor = if (fieldChars.isNotBlank()) {
-            fieldChars.trim().split(Regex("\\s+")).filter { it.isNotEmpty() }
-                .takeLast(TAIL_COMMIT_WORDS).toMutableList()
-        } else mutableListOf()
+        val fieldWords = fieldChars.trim().split(Regex("\\s+")).filter { it.isNotEmpty() }
+        val fieldAnchor = if (tracked.isNotEmpty() && endsWithDisplayOf(fieldWords, tracked)) {
+            Log.d(TAG, "[TRIM_RESET] field ends with the tracked words - anchoring on the model's words")
+            tracked.takeLast(TAIL_COMMIT_WORDS).toMutableList()
+        } else {
+            fieldWords.takeLast(TAIL_COMMIT_WORDS).toMutableList()
+        }
 
         if (stableWords.isNotEmpty()) {
             val stableAnchor = stableWords.takeLast(TAIL_COMMIT_WORDS).toMutableList()

@@ -289,6 +289,40 @@ class CleanTranscriptTest {
     }
 
     @Test
+    fun `removeFillerWords without a known language removes English fillers at a clause start`() {
+        assertThat("Um, I think so. And, uh, I was, um, going home.".removeFillerWords(language = AUTO_LANGUAGE))
+            .isEqualTo("I think so. And, I was, going home.")
+    }
+
+    @Test
+    fun `removeFillerWords without a known language keeps German um`() {
+        val input = "Um acht Uhr komme ich, um zu helfen. Er fiel um, weil es glatt war."
+        assertThat(input.removeFillerWords(language = AUTO_LANGUAGE)).isEqualTo(input)
+    }
+
+    @Test
+    fun `removeFillerWords removes the fillers of the given language`() {
+        assertThat("Alors, euh, je pense que oui.".removeFillerWords(language = "fr")).isEqualTo("Alors, je pense que oui.")
+        assertThat("Bueno, ehm, no sé.".removeFillerWords(language = "es")).isEqualTo("Bueno, no sé.")
+        assertThat("Myślę, yyy, że tak.".removeFillerWords(language = "pl")).isEqualTo("Myślę, że tak.")
+        assertThat("Я думаю, ээ, что да.".removeFillerWords(language = "ru")).isEqualTo("Я думаю, что да.")
+        assertThat("Νομίζω, εε, ότι ναι.".removeFillerWords(language = "el")).isEqualTo("Νομίζω, ότι ναι.")
+    }
+
+    @Test
+    fun `removeFillerWords keeps a filler that is a word of the given language`() {
+        // Portuguese "um" (one) and "em" (in); German "er" (he).
+        assertThat("Tenho um carro em casa.".removeFillerWords(language = "pt")).isEqualTo("Tenho um carro em casa.")
+        assertThat("Er kommt um acht.".removeFillerWords(language = "de")).isEqualTo("Er kommt um acht.")
+    }
+
+    @Test
+    fun `removeFillerWords removes fillers of every language without a known language`() {
+        assertThat("Euh, ich ähm, I think, ээ, so.".removeFillerWords(language = AUTO_LANGUAGE))
+            .isEqualTo("ich I think, so.")
+    }
+
+    @Test
     fun `removeFillerWords with language de preserves German content words ja na halt eben`() {
         val input = "ja, na gut, halt mal kurz, eben das."
         assertThat(input.removeFillerWords(language = "de")).isEqualTo(input)

@@ -300,63 +300,13 @@ internal fun String.collapseStutters(): String {
 }
 
 /**
- * The post-processing language when none is known: the engine detects the spoken language
- * itself (Cohere) or the user did not pick one. Steps that need a language treat it like
- * English, except [removeFillerWords], which then removes only fillers that are no word in
- * any supported language.
+ * The post-processing language when none is known: the user did not pick one and the text's
+ * language could not be detected ([InferenceRepository]'s language detector). Steps that need
+ * a language treat it like English, except [removeFillerWords], which then removes only
+ * fillers that are no word in any supported language.
  */
 const val AUTO_LANGUAGE = "auto"
 
-/**
- * Fillers removed in every language: none of them is a word in a language the models
- * recognise, so they go even when the spoken language is unknown ([AUTO_LANGUAGE]) — a
- * German "äh" in an otherwise English setting, or the other way round.
- */
-private val UNIVERSAL_FILLERS = listOf(
-    "uh", "uhh", "uhhh", "uhm", "umm", "erm", "hm", "hmm", "mmm", "mh", "ehh",
-    "äh", "ähm", "öh", "öhm", "ehm",
-)
-
-/**
- * English fillers that are real words elsewhere — German / Portuguese "um", French "ah",
- * Italian / Spanish "eh", the unit "mm" — so only removed when the language is English.
- */
-private val ENGLISH_ONLY_FILLERS = listOf("um", "ah", "eh", "mm")
-
-/**
- * Removes filler words using a word-boundary regex: [UNIVERSAL_FILLERS] always, plus
- * [ENGLISH_ONLY_FILLERS] when [language] is English.
- * Also consumes any trailing comma or period attached to the filler.
- *
- * German content words such as "um" (around/at), "ja" (yes), "na" (well), "ne" (no/right?),
- * "halt" (just/stop), "eben" (exactly/just) are intentionally never removed in German.
- */
-internal fun String.removeFillerWords(language: String = "en"): String {
-    val fillers = if (language.startsWith("en", ignoreCase = true)) {
-        UNIVERSAL_FILLERS + ENGLISH_ONLY_FILLERS
-    } else {
-        UNIVERSAL_FILLERS
-    }
-
-    if (fillers.isEmpty()) return this
-
-    // Sort longest first so that "ähm" is tried before "äh" and we never get a
-    // partial match that leaves a dangling suffix.  Use Unicode-aware word boundaries
-    // (lookbehind/lookahead for letter-or-digit) because Java's \b does not consider
-    // accented characters (ä, ö, ü, …) as word characters, causing partial matches.
-    // The inline flag (?U) enables UNICODE_CHARACTER_CLASS so that \p{L} and \p{N}
-    // cover the full Unicode range (including umlauts).
-    val sortedFillers = fillers.sortedByDescending { it.length }
-    // Android's ICU regex engine does not support the (?U) inline flag for
-    // UNICODE_CHARACTER_CLASS. Use explicit character ranges instead:
-    //   \u00C0-\u024F covers Latin Extended-A/B (umlauts, accents, etc.)
-    // This is sufficient for all Latin-script languages (EN, DE, FR, ES, …).
-    val wordChar = "[a-zA-Z0-9\u00C0-\u024F]"
-    val regexStr = "(?<!$wordChar)(?:${sortedFillers.joinToString("|")})(?!$wordChar)[,.]?"
-    val regex = Regex(regexStr, RegexOption.IGNORE_CASE)
-
-    return this.replace(regex, "").replace(Regex(" {2,}"), " ").trim()
-}
 
 /**
  * Words that are unlikely to appear at the end of a complete sentence in English or German.

@@ -112,6 +112,37 @@ class ReplacementPreviewTest {
         assertThat(field).isEqualTo("Heute schreibe ich meine Nachrichten wieder mit Parakeetype. Das geht gut.")
     }
 
+    /**
+     * A window trim right after the replaced phrase: the field ends "… Parakeetype schreibe",
+     * the post-trim partials start inside the phrase ("type schreibe heute …"). Re-anchored on
+     * the field's words, no partial aligned (the preview froze) and the final was appended
+     * again ("Ich Parakeetype schreibe Type schreibe heute …").
+     */
+    @Test
+    fun `trim after a replaced phrase keeps aligning on the model's words`() {
+        val ic = FakeInputConnection()
+        val injector = TextInjector(
+            ic,
+            editorInfo(),
+            displayCleanFn = { text, isSentenceStart ->
+                text.cleanForDisplay(isSentenceStart, "de", replacements = replacements)
+            },
+            splitsPhrase = replacements::splitsPhrase,
+        )
+        injector.setPartial("Ich parakeet")
+        injector.setPartial("Ich parakeet type schreibe")
+        injector.setPartial("Ich parakeet type schreibe heute wirklich")
+        injector.resetAfterTrim()
+        assertThat(ic.fieldText).isEqualTo("Ich Parakeetype schreibe ")
+        injector.setPartial("Type schreibe heute wirklich alle meine")
+        // The preview keeps following the speech after the trim.
+        assertThat(ic.fieldText).isEqualTo("Ich Parakeetype schreibe heute wirklich alle meine")
+        injector.setPartial("Type schreibe heute wirklich alle meine langen Nachrichten")
+        injector.commitFinal("Type schreibe heute wirklich alle meine langen Nachrichten.")
+        assertThat(ic.fieldText.trim())
+            .isEqualTo("Ich Parakeetype schreibe heute wirklich alle meine langen Nachrichten.")
+    }
+
     /** From the emulator run: the 6-word freeze fell between "parakeet" and "type". */
     @Test
     fun `freeze does not cut a replaced phrase`() = runTest {
