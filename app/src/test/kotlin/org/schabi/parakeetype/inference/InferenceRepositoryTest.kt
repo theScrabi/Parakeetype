@@ -36,6 +36,32 @@ class InferenceRepositoryTest {
     private fun halfSecondChunk() = AudioChunk(ShortArray(8_000), timestampMs = 0L)
 
     @Test
+    fun `isBusy is true while a transcribe flow is collected and false afterwards`() = runTest {
+        val repo = InferenceRepository(fakeEngine(TranscriptResult.Final("hi")))
+        assertFalse(repo.isBusy)
+
+        val busyDuring = mutableListOf<Boolean>()
+        val audio = kotlinx.coroutines.flow.flow {
+            busyDuring += repo.isBusy
+            emit(halfSecondChunk())
+        }
+        repo.transcribe(audio).toList()
+
+        assertEquals(listOf(true), busyDuring)
+        assertFalse(repo.isBusy)
+    }
+
+    @Test
+    fun `isBusy is false again after a failing audio flow`() = runTest {
+        val repo = InferenceRepository(fakeEngine(TranscriptResult.Final("hi")))
+        val audio = kotlinx.coroutines.flow.flow<AudioChunk> { throw IllegalStateException("mic gone") }
+
+        runCatching { repo.transcribe(audio).toList() }
+
+        assertFalse(repo.isBusy)
+    }
+
+    @Test
     fun `given no audio chunks, when stream ends, then nothing is emitted`() = runTest {
         // Given
         val repo = InferenceRepository(fakeEngine(TranscriptResult.Final("x")))

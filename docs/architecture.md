@@ -61,7 +61,7 @@ Single Gradle module (app). All Kotlin source lives under app/src/main/kotlin/ (
 | Package | Key files | Responsibility |
 |---|---|---|
 | audio | AudioCaptureManager, MicCalibrationManager, SileroVadFilter, RMSVadFilter, VadFilter, SpeechEndpointer, AudioChunk, ClientAudioReader, PcmConverter, PermissionHelper | Mic capture, client-supplied audio (EXTRA_AUDIO_SOURCE), PCM chunking, Voice Activity Detection, end-of-speech detection, optional mic calibration |
-| inference | SpeechEngine, ParakeetEngine, ChunkStreamingEngine, CohereEngine, TranscribeNative, NativeRuntime, VoxtralEngine, SpeechEngineFactory, InferenceRepository, InferenceService, TranscriptResult, EngineState, PipelineDiagnostics, NumberNormaliser, TextReplacements, GrammarCorrector | ASR pipeline, sliding window, post-processing, foreground service |
+| inference | SpeechEngine, ParakeetEngine, ChunkStreamingEngine, CohereEngine, TranscribeNative, NativeRuntime, VoxtralEngine, SpeechEngineFactory, InferenceRepository, InferenceService, MemoryGuard, TranscriptResult, EngineState, PipelineDiagnostics, NumberNormaliser, TextReplacements, GrammarCorrector | ASR pipeline, sliding window, post-processing, foreground service |
 | ime | ParakeetypeInputMethodService, TextInjector, TranscriptAligner, EnterAction | Keyboard service, composing text management, alignment |
 | recognition | ParakeetypeRecognitionService, VoiceInputActivity, RecognitionSession, InferenceConnection, TranscriptAccumulator | Speech recognizer for other apps: android.speech RecognitionService and RecognizerIntent.ACTION_RECOGNIZE_SPEECH |
 | settings/model | ModelId, ModelRegistry, ModelRecommender, ModelImporter, ModelStorageManager, ModelState, ModelViewModel | Model enumeration, model suggestion for the user's languages, single-archive import, SHA-256 verification, on-disk paths |
@@ -144,7 +144,7 @@ Single Gradle module (app). All Kotlin source lives under app/src/main/kotlin/ (
 - Uses a Mutex to protect engine swaps.
 - Exposes StateFlow<EngineState> to bound clients.
 - FileObserver on models/ directory detects newly imported models.
-- Default: destroyed on the IME's final unbind (keyboard switch). Keep-loaded mode: started + foreground, survives the unbind; only critical memory pressure unloads the engine.
+- Default: destroyed on the IME's final unbind (keyboard switch). Keep-loaded mode: started + foreground, survives the unbind; only the memory check (low memory, keyboard hidden, no session) unloads the engine.
 
 ---
 
@@ -417,7 +417,7 @@ Voxtral-Mini-4B-Realtime ONNX (~4 GB RAM requirement). Whisper-compatible log-me
         true  -> startForegroundService(self) -> onStartCommand -> startForeground(SPECIAL_USE), START_STICKY
         false -> stopForeground(REMOVE) + stopSelf()  (service lives on while still bound)
 
-Memory pressure: by default RUNNING_LOW / RUNNING_CRITICAL / MODERATE / COMPLETE close the engine; in keep-loaded mode only RUNNING_CRITICAL / onLowMemory do. The IME reloads it on the next onWindowShown via InferenceBinder.reloadIfNeeded().
+Memory pressure: Android 14+ delivers no pressure trim levels and no onLowMemory, so a memory check polls ActivityManager.MemoryInfo.lowMemory every 15 s while the screen is on (not in battery saver) and MemoryGuard closes the engine when it is set — never during a transcription (InferenceRepository.isBusy) or while the keyboard is visible. The IME reloads it on the next onWindowShown via InferenceBinder.reloadIfNeeded(), the unlock receiver (ACTION_USER_PRESENT) earlier. A START_STICKY restart right after a low-memory kill defers the load the same way.
 
 ### Engine reload on model change
 

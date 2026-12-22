@@ -3,9 +3,6 @@ package org.schabi.parakeetype.inference
 import android.util.Log
 import org.schabi.parakeetype.audio.AudioChunk
 import java.io.File
-import java.io.RandomAccessFile
-import java.nio.MappedByteBuffer
-import java.nio.channels.FileChannel
 
 private const val TAG = "CohereEngine"
 
@@ -29,14 +26,6 @@ class CohereEngine(
 
     private val lock = Any()
     private var handle = 0L
-
-    /**
-     * A read-only mapping of the model file for [warmUp]. transcribe.cpp maps the same file,
-     * so both share its pages in the page cache: pages loaded through this mapping are what
-     * transcribe.cpp then reads. File-backed and clean, Android can still reclaim them.
-     */
-    @Volatile
-    private var warmUpMapping: MappedByteBuffer? = null
 
     @Volatile
     override var isLoaded: Boolean = false
@@ -64,9 +53,6 @@ class CohereEngine(
             val model = File(modelDir, MODEL_FILE)
             handle = TranscribeNative.open(model.absolutePath, threads)
             check(handle != 0L) { "transcribe.cpp could not load $model" }
-            warmUpMapping = RandomAccessFile(model, "r").use {
-                it.channel.map(FileChannel.MapMode.READ_ONLY, 0, it.length())
-            }
             isLoaded = true
             Log.i(TAG, "Loaded ${model.name} (${model.length() / (1024 * 1024)} MB, $threads threads) in ${System.currentTimeMillis() - start} ms")
         }
@@ -87,28 +73,10 @@ class CohereEngine(
         TranscriptResult.Partial(text, confidence = conf)
     }
 
-    /**
-     * transcribe.cpp memory-maps the weights (its default): they live in file-backed pages
-     * Android reclaims under memory pressure without unloading the engine or killing the
-     * process, which keeps Parakeetype from crowding out memory-hungry apps. The price is a
-     * slow first transcription after a reclaim, which reads the weights back page by page.
-     * This reads them back in one go while the user is still about to speak: almost free when
-     * the pages are still there ([MappedByteBuffer.isLoaded] asks the kernel, `mincore`).
-     */
-    override fun warmUp() {
-        val mapping = warmUpMapping ?: return
-        if (mapping.isLoaded) return
-        val start = System.currentTimeMillis()
-        mapping.load()
-        // isLoaded is only a hint: a few missing pages make it false, then load() takes ~1 ms.
-        Log.i(TAG, "Warm-up: model pages loaded in ${System.currentTimeMillis() - start} ms")
-    }
-
     override fun close() {
         synchronized(lock) {
             if (handle != 0L) TranscribeNative.close(handle)
             handle = 0L
-            warmUpMapping = null
             isLoaded = false
         }
     }

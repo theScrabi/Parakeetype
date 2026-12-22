@@ -59,15 +59,6 @@ interface SpeechEngine {
     val restrictsScripts: Boolean get() = true
 
     /**
-     * Gets the loaded model ready for an imminent [transcribe] — called when the keyboard
-     * opens, on a background thread. Engines whose weights stay in memory once loaded do
-     * nothing; one that serves them from a memory-mapped file reads back the pages Android
-     * reclaimed meanwhile, so the first transcription does not fault them in from storage.
-     */
-    fun warmUp() { /* no-op by default */
-    }
-
-    /**
      * Releases all native ONNX sessions and frees memory.
      * Safe to call even if [load] was never invoked.
      */

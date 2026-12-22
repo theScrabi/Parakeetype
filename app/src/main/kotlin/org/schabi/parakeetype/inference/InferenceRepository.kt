@@ -8,8 +8,11 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.buffer
 import kotlinx.coroutines.flow.channelFlow
 import kotlinx.coroutines.flow.flowOn
+import kotlinx.coroutines.flow.onCompletion
+import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.takeWhile
 import java.util.Locale
+import java.util.concurrent.atomic.AtomicInteger
 import kotlin.collections.ArrayDeque
 import kotlin.collections.List
 import kotlin.collections.all
@@ -1367,6 +1370,26 @@ class InferenceRepository(
         formatNumbersAsDigits: Boolean = true,
         replacements: TextReplacements = TextReplacements.NONE,
         wordTimings: Boolean = false,
+    ): Flow<TranscriptResult> =
+        transcribeSession(audio, postprocessingEnabled, formatNumbersAsDigits, replacements, wordTimings)
+            .onStart { activeSessions.incrementAndGet() }
+            .onCompletion { activeSessions.decrementAndGet() }
+
+    /** Number of [transcribe] flows being collected right now. */
+    private val activeSessions = AtomicInteger(0)
+
+    /**
+     * `true` while a [transcribe] flow is collected: the engine is in use, and closing it (the
+     * service's memory check) has to wait until the session is over.
+     */
+    val isBusy: Boolean get() = activeSessions.get() > 0
+
+    private fun transcribeSession(
+        audio: Flow<AudioChunk>,
+        postprocessingEnabled: Boolean,
+        formatNumbersAsDigits: Boolean,
+        replacements: TextReplacements,
+        wordTimings: Boolean,
     ): Flow<TranscriptResult> = channelFlow<TranscriptResult> {
         // The chunked-TDT streaming path requires the [ChunkStreamingEngine] stateful
         // decode primitives (implemented by ParakeetEngine). If a non-streaming engine is

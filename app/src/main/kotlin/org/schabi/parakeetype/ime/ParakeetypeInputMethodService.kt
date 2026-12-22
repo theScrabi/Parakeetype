@@ -92,6 +92,9 @@ class ParakeetypeInputMethodService :
     /** True whenever [bindService] has been called and [unbindService] has not yet matched it. */
     private var isBound = false
 
+    /** Between [onWindowShown] and [onWindowHidden]; reported to the service's memory check. */
+    private var windowShown = false
+
     /**
      * The active collector of [InferenceService.engineState], launched inside
      * [onServiceConnected]. Cancelled on every unbind / disconnect / destroy so that we
@@ -118,6 +121,7 @@ class ParakeetypeInputMethodService :
         override fun onServiceConnected(name: ComponentName, binder: IBinder) {
             val b = binder as InferenceService.InferenceBinder
             inferenceBinder = b
+            b.keyboardShown(windowShown)
 
             // Replace any previous collector (e.g. left over from a rebind after
             // onServiceDisconnected) so only one collector ever drives the VM.
@@ -237,10 +241,9 @@ class ParakeetypeInputMethodService :
         // service stays bound. If Android reclaimed it under memory pressure (the service
         // closed the engine and went Unloaded), reload it now so it is ready by the time
         // the user presses the talk button.
+        windowShown = true
+        inferenceBinder?.keyboardShown(true)
         inferenceBinder?.reloadIfNeeded()
-        // Cohere's weights are memory-mapped and Android may have reclaimed them meanwhile:
-        // read them back now, while the user is about to speak.
-        inferenceBinder?.warmUp()
         // A keep-loaded service started in the background (boot, update, after a restore)
         // lacks the microphone type; the visible keyboard may now add it.
         inferenceBinder?.ensureMicrophoneForeground()
@@ -250,13 +253,16 @@ class ParakeetypeInputMethodService :
     override fun onWindowHidden() {
         super.onWindowHidden()
         Log.d(TAG, "onWindowHidden")
+        windowShown = false
+        inferenceBinder?.keyboardShown(false)
         lifecycleRegistry.handleLifecycleEvent(Lifecycle.Event.ON_PAUSE)
         // Intentionally do NOT unbind here. The inference service stays
         // bound for the lifetime of the IME process so the ~700 MB Parakeet model remains
         // warm in RAM across brief app switches and keyboard hide/show cycles, matching
         // the user expectation that switching back "soon" does not require a full reload.
-        // Memory pressure is handled proactively by InferenceService's ComponentCallbacks2
-        // (it closes the engine and reloads on the next onWindowShown via reloadIfNeeded).
+        // Memory pressure is handled by InferenceService's memory check (it closes the
+        // engine while the keyboard is hidden and reloads on the next onWindowShown via
+        // reloadIfNeeded).
     }
 
     override fun onUnbindInput() {

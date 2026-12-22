@@ -42,6 +42,11 @@ Java_org_schabi_parakeetype_inference_TranscribeNative_open(JNIEnv * env, jobjec
     transcribe_model_load_params lp;
     transcribe_model_load_params_init(&lp);
     lp.backend = TRANSCRIBE_BACKEND_CPU;
+    // Copy the weights into the process instead of memory-mapping the file. Mapped weights are
+    // file-backed pages Android reclaims at will, and the first transcription afterwards read
+    // them back from storage page by page (slow). A copy stays fast; InferenceService's memory
+    // check unloads the whole engine when the system runs low on memory instead.
+    lp.no_mmap = true;
     transcribe_session_params sp;
     transcribe_session_params_init(&sp);
     sp.n_threads = threads;

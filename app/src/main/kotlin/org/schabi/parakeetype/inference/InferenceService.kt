@@ -1,6 +1,9 @@
 package org.schabi.parakeetype.inference
 
 import android.app.ActivityManager
+import android.app.ApplicationExitInfo
+import android.content.BroadcastReceiver
+import android.content.IntentFilter
 import android.app.Notification
 import android.app.NotificationChannel
 import android.app.NotificationManager
@@ -25,6 +28,9 @@ import org.schabi.parakeetype.settings.SettingsActivity
 import org.schabi.parakeetype.settings.preferences.AppPreferences
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.isActive
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -128,24 +134,14 @@ class InferenceService : LifecycleService() {
          * (and as a safety net from the keyboard VM when the user presses record while the
          * engine is Unloaded). No-op when the engine is still loaded or already loading.
          */
-        fun reloadIfNeeded() {
-            if (!memoryUnloaded) return
-            lifecycleScope.launch(Dispatchers.Default) {
-                val modelId = currentModelId
-                    ?: AppPreferences(applicationContext).selectedModelId.first()
-                Log.i(TAG, "reloadIfNeeded() - reloading $modelId after memory-pressure unload")
-                reloadForModel(modelId)
-            }
-        }
+        fun reloadIfNeeded() = reloadAfterShed()
 
         /**
-         * Lets the loaded engine read back model pages Android reclaimed ([SpeechEngine.warmUp]),
-         * so the first transcription after the keyboard opens is not slowed down by them.
-         * Called by the IME on `onWindowShown`; runs in the background, no-op while unloaded.
+         * The IME reports whether the keyboard is visible (`onWindowShown` / `onWindowHidden`):
+         * while it is, the user is about to speak and the memory check never drops the model.
          */
-        fun warmUp() {
-            val engine = currentEngine ?: return
-            lifecycleScope.launch(Dispatchers.IO) { engine.warmUp() }
+        fun keyboardShown(shown: Boolean) {
+            keyboardVisible = shown
         }
 
         /**
@@ -207,10 +203,22 @@ class InferenceService : LifecycleService() {
 
         Log.d(TAG, "Service created - observing selected model preference")
 
+        // After a low-memory kill this is a START_STICKY restart into the same shortage: don't
+        // load the model now, but on the next keyboard show / unlock (reloadIfNeeded).
+        var deferFirstLoad = lastExitWasLowMemoryKill()
+
         // Observe the selected model preference and reload the engine whenever it changes.
         lifecycleScope.launch(Dispatchers.Default) {
             AppPreferences(applicationContext).selectedModelId.collect { modelId ->
                 currentModelId = modelId
+                if (deferFirstLoad) {
+                    deferFirstLoad = false
+                    Log.i(TAG, "Last process was killed for low memory - $modelId loads on next use")
+                    memoryUnloaded = true
+                    _engineState.value = EngineState.Unloaded
+                    updateNotification(getString(R.string.notif_model_not_downloaded))
+                    return@collect
+                }
                 memoryUnloaded = false  // a model change supersedes any memory-pressure unload
                 reloadForModel(modelId)
             }
@@ -245,11 +253,10 @@ class InferenceService : LifecycleService() {
             }
         }
 
-        // Keep the model warm across keyboard hide/show and brief app
-        // switches by staying bound (the IME no longer unbinds on idle). To avoid being
-        // OOM-killed with ~700 MB resident, proactively close the engine when the OS
-        // signals running-low / critical memory pressure and let the IME reload it on the
-        // next onWindowShown via InferenceBinder.reloadIfNeeded().
+        // The model stays loaded across keyboard hide/show and app switches. So that it never
+        // holds memory another app needs, a memory check closes it when the system runs low
+        // (screen on, no battery saver); the IME reloads it on the next onWindowShown via
+        // InferenceBinder.reloadIfNeeded(), the unlock receiver even earlier.
         registerMemoryCallback()
 
         // Watch the models/root directory to detect external changes (e.g. download complete).
@@ -303,69 +310,158 @@ class InferenceService : LifecycleService() {
     }
 
     /**
-     * Registered on the application context in [onCreate]; closes the loaded engine when
-     * the OS reports running-low / critical memory pressure so the ~700 MB Parakeet model
-     * is reclaimed cooperatively instead of via an OOM kill. Unregistered in [onDestroy].
-     *
-     * Only the running-low and critical levels trigger an unload — those are the levels at
-     * which the process is genuinely at risk. Background / moderate levels leave the model
-     * resident so brief app switches keep it warm.
-     *
-     * In keep-loaded mode ([keepLoaded]) the user has explicitly traded RAM for instant
-     * dictation, so only the critical levels ([ComponentCallbacks2.TRIM_MEMORY_RUNNING_CRITICAL]
-     * and [ComponentCallbacks2.onLowMemory]) release the engine.
+     * Reloads the previously selected model if the memory check (or a low-memory kill, see
+     * [lastExitWasLowMemoryKill]) dropped it. No-op when the engine is loaded or loading.
+     */
+    private fun reloadAfterShed() {
+        if (!memoryUnloaded) return
+        lifecycleScope.launch(Dispatchers.Default) {
+            val modelId = currentModelId
+                ?: AppPreferences(applicationContext).selectedModelId.first()
+            Log.i(TAG, "Reloading $modelId after a memory-pressure unload")
+            reloadForModel(modelId)
+        }
+    }
+
+    // ── Memory check ─────────────────────────────────────────────────────────────────────
+    //
+    // Both engines keep their weights in the app's own memory, which Android can only take
+    // back by killing the process. Since API 34 apps get no memory-pressure trim levels and no
+    // onLowMemory any more, so the service polls ActivityManager.MemoryInfo.lowMemory every
+    // MEMORY_CHECK_INTERVAL_MS while the screen is on (not in battery saver) and lets
+    // MemoryGuard decide whether to drop the model. The keyboard (reloadIfNeeded) and the
+    // unlock (ACTION_USER_PRESENT) bring it back.
+
+    /** `true` while the keyboard is visible ([InferenceBinder.keyboardShown]). */
+    @Volatile
+    private var keyboardVisible: Boolean = false
+
+    private var memoryCheckJob: Job? = null
+
+    /**
+     * Screen on / off, battery saver, unlock: starts and stops the memory check loop and
+     * reloads a dropped model on unlock. Registered in [onCreate].
+     */
+    private var powerReceiver: BroadcastReceiver? = null
+
+    /**
+     * Still registered for the trim callbacks: on Android 12 / 13 they report pressure, from
+     * Android 14 only UI_HIDDEN / BACKGROUND arrive. Each one just runs an extra memory check.
      */
     private var memoryCallback: ComponentCallbacks2? = null
 
     @Suppress("DEPRECATION", "OVERRIDE_DEPRECATION")
     private fun registerMemoryCallback() {
-        // Trim-memory levels are not strictly monotonic in severity:
-        //   UI_HIDDEN(20), BACKGROUND(40)        — routine backgrounding, NOT real pressure.
-        //   MODERATE(60), COMPLETE(80)          — backgrounded + pressure → unload.
-        //   RUNNING_LOW(10), RUNNING_CRITICAL(15) — process in foreground + pressure → unload.
-        // We unload on the pressure levels but NOT on UI_HIDDEN/BACKGROUND, which fire on every
-        // keyboard hide and would otherwise defeat the “keep the model warm across brief
-        // switches” goal. Reload is handled lazily by InferenceBinder.reloadIfNeeded() on the
-        // next onWindowShown.
-        val unloadLevels = setOf(
-            ComponentCallbacks2.TRIM_MEMORY_RUNNING_LOW,
-            ComponentCallbacks2.TRIM_MEMORY_RUNNING_CRITICAL,
-            ComponentCallbacks2.TRIM_MEMORY_MODERATE,
-            ComponentCallbacks2.TRIM_MEMORY_COMPLETE,
-        )
         val cb = object : ComponentCallbacks2 {
-            override fun onTrimMemory(level: Int) {
-                val unload = if (keepLoaded) {
-                    level == ComponentCallbacks2.TRIM_MEMORY_RUNNING_CRITICAL
-                } else {
-                    level in unloadLevels
-                }
-                if (!unload) return
-                unloadDueToMemoryPressure(level)
-            }
-
-            override fun onLowMemory() {
-                unloadDueToMemoryPressure(ComponentCallbacks2.TRIM_MEMORY_COMPLETE)
-            }
-
+            override fun onTrimMemory(level: Int) = checkMemory("trim level $level")
+            override fun onLowMemory() = checkMemory("onLowMemory")
             override fun onConfigurationChanged(newConfig: Configuration) = Unit
         }
         memoryCallback = cb
         applicationContext.registerComponentCallbacks(cb)
+
+        val receiver = object : BroadcastReceiver() {
+            override fun onReceive(context: Context, intent: Intent) {
+                when (intent.action) {
+                    Intent.ACTION_SCREEN_ON, Intent.ACTION_SCREEN_OFF,
+                    PowerManager.ACTION_POWER_SAVE_MODE_CHANGED -> updateMemoryChecks()
+
+                    Intent.ACTION_USER_PRESENT -> {
+                        val info = memoryInfo()
+                        if (!powerSaveMode() && info?.lowMemory != true) reloadAfterShed()
+                    }
+                }
+            }
+        }
+        powerReceiver = receiver
+        val filter = IntentFilter().apply {
+            addAction(Intent.ACTION_SCREEN_ON)
+            addAction(Intent.ACTION_SCREEN_OFF)
+            addAction(Intent.ACTION_USER_PRESENT)
+            addAction(PowerManager.ACTION_POWER_SAVE_MODE_CHANGED)
+        }
+        // Exported: USER_PRESENT comes from SystemUI, not from the system server, and a
+        // not-exported receiver only gets broadcasts from the system and from this app. All four
+        // actions are protected broadcasts, which no ordinary app can send.
+        ContextCompat.registerReceiver(this, receiver, filter, ContextCompat.RECEIVER_EXPORTED)
+        updateMemoryChecks()
+    }
+
+    private fun powerSaveMode(): Boolean = getSystemService(PowerManager::class.java)?.isPowerSaveMode == true
+
+    private fun memoryInfo(): ActivityManager.MemoryInfo? =
+        getSystemService(ActivityManager::class.java)?.let { am -> ActivityManager.MemoryInfo().also { am.getMemoryInfo(it) } }
+
+    /** Runs the check loop while the screen is on and battery saver is off, else stops it. */
+    private fun updateMemoryChecks() {
+        val power = getSystemService(PowerManager::class.java)
+        val run = power?.isInteractive == true && !power.isPowerSaveMode
+        if (run && memoryCheckJob?.isActive != true) {
+            memoryCheckJob = lifecycleScope.launch {
+                Log.d(TAG, "[MEMORY] checks started")
+                while (isActive) {
+                    checkMemory("tick")
+                    delay(MEMORY_CHECK_INTERVAL_MS)
+                }
+            }
+        } else if (!run && memoryCheckJob != null) {
+            memoryCheckJob?.cancel()
+            memoryCheckJob = null
+            Log.d(TAG, "[MEMORY] checks stopped (screen off or battery saver)")
+        }
+    }
+
+    private fun checkMemory(reason: String) {
+        val info = memoryInfo() ?: return
+        val decision = MemoryGuard.decide(
+            lowMemory = info.lowMemory,
+            engineLoaded = currentEngine != null && _engineState.value == EngineState.Ready,
+            sessionActive = currentRepository?.isBusy == true,
+            keyboardVisible = keyboardVisible,
+        )
+        Log.d(
+            TAG, "[MEMORY] $reason: avail=${info.availMem / MB} MB threshold=${info.threshold / MB} MB" +
+                    " lowMemory=${info.lowMemory} keyboard=$keyboardVisible → $decision"
+        )
+        if (decision == MemoryGuard.Decision.Shed) unloadDueToMemoryPressure(reason)
+    }
+
+    /**
+     * `true` when Android's low-memory killer ended the previous `:app` process recently. The
+     * service is then a START_STICKY restart into the same memory shortage: it must not load
+     * the model right away, or it competes with the app that needed the memory.
+     */
+    private fun lastExitWasLowMemoryKill(): Boolean {
+        val am = getSystemService(ActivityManager::class.java) ?: return false
+        val exit = try {
+            am.getHistoricalProcessExitReasons(packageName, 0, 10)
+                .firstOrNull { it.processName == "$packageName:app" }
+        } catch (e: Exception) {
+            Log.w(TAG, "Could not read the last exit reasons", e)
+            null
+        } ?: return false
+        return exit.reason == ApplicationExitInfo.REASON_LOW_MEMORY &&
+                System.currentTimeMillis() - exit.timestamp < LOW_MEMORY_KILL_WINDOW_MS
     }
 
     /**
      * Closes the currently loaded engine cooperatively under memory pressure and marks the
      * engine as memory-unloaded so [InferenceBinder.reloadIfNeeded] reloads it on next use.
      * No-op if the engine is not currently loaded / ready (e.g. still loading or already
-     * unloaded). Serialized with [reloadForModel] via [engineLoadMutex].
+     * unloaded) or in use by a transcription. Serialized with [reloadForModel] via
+     * [engineLoadMutex].
      */
-    private fun unloadDueToMemoryPressure(level: Int) {
+    private fun unloadDueToMemoryPressure(reason: String) {
         if (currentEngine == null || _engineState.value != EngineState.Ready) return
-        Log.w(TAG, "Memory pressure (level=$level) - cooperatively closing engine to free RAM")
+        Log.w(TAG, "Memory pressure ($reason) - cooperatively closing engine to free RAM")
         lifecycleScope.launch(Dispatchers.Default) {
             engineLoadMutex.withLock {
                 if (currentEngine == null) return@withLock
+                // A session may have started since the check; the next check tries again.
+                if (currentRepository?.isBusy == true || keyboardVisible) {
+                    Log.i(TAG, "Memory pressure unload skipped - the engine is in use")
+                    return@withLock
+                }
                 currentEngine?.close()
                 currentEngine = null
                 currentRepository = null
@@ -383,6 +479,10 @@ class InferenceService : LifecycleService() {
         currentWatchDir = null
         memoryCallback?.let { applicationContext.unregisterComponentCallbacks(it) }
         memoryCallback = null
+        powerReceiver?.let { unregisterReceiver(it) }
+        powerReceiver = null
+        memoryCheckJob?.cancel()
+        memoryCheckJob = null
         super.onDestroy()
         currentEngine?.close()
         currentEngine = null
@@ -579,6 +679,14 @@ class InferenceService : LifecycleService() {
     }
 
     companion object {
+        private const val MB = 1024L * 1024L
+
+        /** How often the memory check runs while the screen is on. */
+        private const val MEMORY_CHECK_INTERVAL_MS = 15_000L
+
+        /** A low-memory kill this recent defers the model load of the restarted service. */
+        private const val LOW_MEMORY_KILL_WINDOW_MS = 10 * 60_000L
+
         /** Boolean extra: the caller may not be visible, so the microphone capability may be missing. */
         private const val EXTRA_BACKGROUND_START = "org.schabi.parakeetype.extra.BACKGROUND_START"
 
