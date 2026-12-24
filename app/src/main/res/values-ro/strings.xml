@@ -218,4 +218,6 @@
     <string name="voice_input_error_permission">Parakeetype are nevoie de acces la microfon.</string>
     <string name="voice_input_error_audio">Microfonul nu a putut fi deschis.</string>
     <string name="voice_input_error_generic">Recunoașterea vocală nu a reușit.</string>
+    <string name="instant_pause_title">Pauză după vorbire</string>
+    <string name="instant_pause_duration">%1$d s</string>
 </resources>

@@ -13,6 +13,9 @@ import kotlinx.coroutines.flow.map
 import org.json.JSONException
 import org.json.JSONObject
 
+internal const val DEFAULT_INSTANT_PAUSE_SECONDS = 5
+internal val INSTANT_PAUSE_OPTIONS_SECONDS = listOf(1, 2, 3, 5, 8, 10)
+
 // Single DataStore instance per process - the delegate ensures this.
 private val Context.dataStore: DataStore<Preferences> by preferencesDataStore(name = "parakeetype_prefs")
 
@@ -48,6 +51,18 @@ class AppPreferences(private val context: Context) {
 
     suspend fun setInstantMode(enabled: Boolean) {
         context.dataStore.edit { prefs -> prefs[keyInstantMode] = enabled }
+    }
+
+    private val keyInstantPauseSeconds = stringPreferencesKey("instant_pause_seconds")
+
+    val instantPauseSeconds: Flow<Int> = context.dataStore.data.map { prefs ->
+        prefs[keyInstantPauseSeconds]?.toIntOrNull()?.takeIf { it in INSTANT_PAUSE_OPTIONS_SECONDS }
+            ?: DEFAULT_INSTANT_PAUSE_SECONDS
+    }
+
+    suspend fun setInstantPauseSeconds(seconds: Int) {
+        require(seconds in INSTANT_PAUSE_OPTIONS_SECONDS)
+        context.dataStore.edit { prefs -> prefs[keyInstantPauseSeconds] = seconds.toString() }
     }
 
     private val keyDeleteButtonMode = stringPreferencesKey("delete_button_mode")
@@ -373,7 +388,7 @@ class AppPreferences(private val context: Context) {
     )
     private val exportedStrings = listOf(
         keyTriggerMode, keyDeleteButtonMode, keyKeyboardPositionPortrait,
-        keyKeyboardPositionLandscape, keySelectedModelId, keyForcedLanguage,
+        keyKeyboardPositionLandscape, keySelectedModelId, keyForcedLanguage, keyInstantPauseSeconds,
     )
 
     private companion object {

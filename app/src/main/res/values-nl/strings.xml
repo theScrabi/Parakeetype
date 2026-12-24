@@ -217,4 +217,6 @@
     <string name="voice_input_error_permission">Parakeetype heeft toegang tot de microfoon nodig.</string>
     <string name="voice_input_error_audio">De microfoon kan niet worden geopend.</string>
     <string name="voice_input_error_generic">Spraakherkenning mislukt.</string>
+    <string name="instant_pause_title">Pauze na het spreken</string>
+    <string name="instant_pause_duration">%1$d s</string>
 </resources>

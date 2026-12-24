@@ -217,4 +217,6 @@
     <string name="voice_input_error_permission">Parakeetype potrebuje dostop do mikrofona.</string>
     <string name="voice_input_error_audio">Mikrofona ni bilo mogoče odpreti.</string>
     <string name="voice_input_error_generic">Prepoznavanje govora ni uspelo.</string>
+    <string name="instant_pause_title">Premor po govoru</string>
+    <string name="instant_pause_duration">%1$d s</string>
 </resources>

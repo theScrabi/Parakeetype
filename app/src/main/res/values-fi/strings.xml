@@ -217,4 +217,6 @@
     <string name="voice_input_error_permission">Parakeetype tarvitsee mikrofonin käyttöoikeuden.</string>
     <string name="voice_input_error_audio">Mikrofonia ei voitu avata.</string>
     <string name="voice_input_error_generic">Puheentunnistus epäonnistui.</string>
+    <string name="instant_pause_title">Tauko puheen jälkeen</string>
+    <string name="instant_pause_duration">%1$d s</string>
 </resources>

@@ -243,4 +243,6 @@
     <string name="voice_input_error_permission">Parakeetype benötigt Zugriff auf das Mikrofon.</string>
     <string name="voice_input_error_audio">Das Mikrofon konnte nicht geöffnet werden.</string>
     <string name="voice_input_error_generic">Spracherkennung fehlgeschlagen.</string>
+    <string name="instant_pause_title">Pause nach dem Sprechen</string>
+    <string name="instant_pause_duration">%1$d s</string>
 </resources>

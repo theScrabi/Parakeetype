@@ -48,6 +48,18 @@ class SpeechEndpointerTest {
     }
 
     @Test
+    fun `changes the timeout using silence already elapsed in the same session`() {
+        val endpointer = SpeechEndpointer(silenceMs = 2_000)
+        repeat(8) { endpointer.onFrame(0.9f) }
+
+        repeat(64) {
+            assertThat(endpointer.onFrame(0f, currentSilenceMs = 5_000)).isNull()
+        }
+
+        assertThat(endpointer.onFrame(0f, currentSilenceMs = 1_000)).isEqualTo(Event.EndOfSpeech)
+    }
+
+    @Test
     fun `ends when nothing is said`() {
         val e = SpeechEndpointer(silenceMs = 2_000, noSpeechTimeoutMs = 8_000)
         val events = mutableListOf<Pair<Int, Event>>()

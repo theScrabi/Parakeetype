@@ -218,4 +218,6 @@
     <string name="voice_input_error_permission">Parakeetype necesita acceso al micrófono.</string>
     <string name="voice_input_error_audio">No se ha podido abrir el micrófono.</string>
     <string name="voice_input_error_generic">Error en el reconocimiento de voz.</string>
+    <string name="instant_pause_title">Pausa después de hablar</string>
+    <string name="instant_pause_duration">%1$d s</string>
 </resources>

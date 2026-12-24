@@ -16,6 +16,7 @@ import org.schabi.parakeetype.inference.TextReplacements
 import org.schabi.parakeetype.inference.TranscriptResult
 import org.schabi.parakeetype.recognition.RecognitionSession
 import org.schabi.parakeetype.settings.preferences.AppPreferences
+import org.schabi.parakeetype.settings.preferences.DEFAULT_INSTANT_PAUSE_SECONDS
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.Job
@@ -23,9 +24,6 @@ import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
 
 private const val TAG = "KeyboardViewModel"
-
-/** Silence after speech that ends an instant-mode session. */
-private const val INSTANT_END_OF_SPEECH_SILENCE_MS = 2_000L
 
 /** Without any speech for this long an instant-mode session ends on its own. */
 private const val INSTANT_NO_SPEECH_TIMEOUT_MS = 8_000L
@@ -98,8 +96,15 @@ class KeyboardViewModel(
      * Instant mode: besides the session started on the switch to this keyboard, every
      * recording started with the talk button switches back once its text is typed.
      */
-    private val instantMode: StateFlow<Boolean> = appPreferences.instantMode
+    val instantMode: StateFlow<Boolean> = appPreferences.instantMode
         .stateIn(viewModelScope, SharingStarted.Eagerly, false)
+
+    val instantPauseSeconds: StateFlow<Int> = appPreferences.instantPauseSeconds
+        .stateIn(viewModelScope, SharingStarted.Eagerly, DEFAULT_INSTANT_PAUSE_SECONDS)
+
+    fun setInstantPauseSeconds(seconds: Int) {
+        viewModelScope.launch { appPreferences.setInstantPauseSeconds(seconds) }
+    }
 
     /**
      * The post-processing language used by the cleaning pipeline (filler removal, number
@@ -462,7 +467,7 @@ class KeyboardViewModel(
                 // on the talk button (unless the session was replaced meanwhile).
                 val endpointer = if (instant) {
                     SpeechEndpointer(
-                        silenceMs = INSTANT_END_OF_SPEECH_SILENCE_MS,
+                        silenceMs = instantPauseSeconds.value * 1_000L,
                         noSpeechTimeoutMs = INSTANT_NO_SPEECH_TIMEOUT_MS,
                     )
                 } else null
@@ -480,7 +485,7 @@ class KeyboardViewModel(
                         },
                         onSpeechProbability = endpointer?.let { e ->
                             { probability ->
-                                val event = e.onFrame(probability)
+                                val event = e.onFrame(probability, instantPauseSeconds.value * 1_000L)
                                 if (event == SpeechEndpointer.Event.EndOfSpeech ||
                                     event == SpeechEndpointer.Event.NoSpeech
                                 ) viewModelScope.launch {

@@ -217,4 +217,6 @@
     <string name="voice_input_error_permission">Parakeetype teħtieġ aċċess għall-mikrofonu.</string>
     <string name="voice_input_error_audio">Il-mikrofonu ma setax jinfetaħ.</string>
     <string name="voice_input_error_generic">Ir-rikonoxximent tat-taħdit falla.</string>
+    <string name="instant_pause_title">Pawża wara d-diskors</string>
+    <string name="instant_pause_duration">%1$d s</string>
 </resources>

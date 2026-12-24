@@ -217,4 +217,6 @@
     <string name="voice_input_error_permission">Parakeetype potrebuje prístup k mikrofónu.</string>
     <string name="voice_input_error_audio">Mikrofón sa nepodarilo otvoriť.</string>
     <string name="voice_input_error_generic">Rozpoznávanie reči zlyhalo.</string>
+    <string name="instant_pause_title">Pauza po reči</string>
+    <string name="instant_pause_duration">%1$d s</string>
 </resources>

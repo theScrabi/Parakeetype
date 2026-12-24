@@ -217,4 +217,6 @@
     <string name="voice_input_error_permission">Застосунку Parakeetype потрібен доступ до мікрофона.</string>
     <string name="voice_input_error_audio">Не вдалося відкрити мікрофон.</string>
     <string name="voice_input_error_generic">Помилка розпізнавання мовлення.</string>
+    <string name="instant_pause_title">Пауза після мовлення</string>
+    <string name="instant_pause_duration">%1$d с</string>
 </resources>

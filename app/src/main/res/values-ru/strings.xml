@@ -217,4 +217,6 @@
     <string name="voice_input_error_permission">Приложению Parakeetype нужен доступ к микрофону.</string>
     <string name="voice_input_error_audio">Не удалось открыть микрофон.</string>
     <string name="voice_input_error_generic">Ошибка распознавания речи.</string>
+    <string name="instant_pause_title">Пауза после речи</string>
+    <string name="instant_pause_duration">%1$d с</string>
 </resources>

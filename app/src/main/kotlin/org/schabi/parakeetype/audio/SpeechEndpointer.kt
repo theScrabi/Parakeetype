@@ -53,8 +53,8 @@ class SpeechEndpointer(
     private var heardSpeech = false
     private var done = false
 
-    /** One VAD frame's speech probability; returns the event it triggers, if any. */
-    fun onFrame(speechProbability: Float): Event? {
+    /** One VAD frame's speech probability, with an optional live silence threshold. */
+    fun onFrame(speechProbability: Float, currentSilenceMs: Long = silenceMs): Event? {
         if (done) return null
         frames++
         speechRun = if (speechProbability >= SPEECH_PROBABILITY) speechRun + 1 else 0
@@ -68,7 +68,7 @@ class SpeechEndpointer(
         }
         silentFrames++
         return when {
-            heardSpeech && silentFrames * FRAME_MS >= silenceMs && frames * FRAME_MS >= minimumLengthMs ->
+            heardSpeech && silentFrames * FRAME_MS >= currentSilenceMs && frames * FRAME_MS >= minimumLengthMs ->
                 finish(Event.EndOfSpeech)
 
             !heardSpeech && noSpeechTimeoutMs != null && frames * FRAME_MS >= noSpeechTimeoutMs ->

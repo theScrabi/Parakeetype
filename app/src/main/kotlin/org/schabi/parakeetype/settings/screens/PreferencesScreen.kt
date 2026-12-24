@@ -4,16 +4,21 @@ import android.Manifest
 import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.lifecycle.viewmodel.compose.viewModel
 import org.schabi.parakeetype.R
+import org.schabi.parakeetype.settings.preferences.INSTANT_PAUSE_OPTIONS_SECONDS
 import org.schabi.parakeetype.settings.preferences.PreferencesViewModel
 import org.schabi.parakeetype.ui.theme.ParakeetypeTheme
 
@@ -34,6 +39,7 @@ fun InputPreferencesScreen(
 ) {
     val triggerMode by viewModel.triggerMode.collectAsState()
     val instantMode by viewModel.instantMode.collectAsState()
+    val instantPauseSeconds by viewModel.instantPauseSeconds.collectAsState()
     val deleteButtonMode by viewModel.deleteButtonMode.collectAsState()
     val rawMicCapture by viewModel.rawMicCapture.collectAsState()
     val positionPortrait by viewModel.keyboardPositionPortrait.collectAsState()
@@ -87,6 +93,28 @@ fun InputPreferencesScreen(
                         onCheckedChange = viewModel::setInstantMode,
                         shape = it,
                     )
+                },
+                { shape ->
+                    var expanded by remember { mutableStateOf(false) }
+                    Box {
+                        SettingsItem(
+                            title = stringResource(R.string.instant_pause_title),
+                            subtitle = stringResource(R.string.instant_pause_duration, instantPauseSeconds),
+                            shape = shape,
+                            onClick = { expanded = true },
+                        )
+                        DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
+                            for (seconds in INSTANT_PAUSE_OPTIONS_SECONDS) {
+                                DropdownMenuItem(
+                                    text = { Text(stringResource(R.string.instant_pause_duration, seconds)) },
+                                    onClick = {
+                                        viewModel.setInstantPauseSeconds(seconds)
+                                        expanded = false
+                                    },
+                                )
+                            }
+                        }
+                    }
                 },
                 {
                     ChoiceItem(
