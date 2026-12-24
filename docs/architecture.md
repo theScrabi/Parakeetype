@@ -99,7 +99,7 @@ Single Gradle module (app). All Kotlin source lives under app/src/main/kotlin/ (
 - Silero VAD v6 ONNX (v6.2.3). Inputs: the last 64 samples of the previous chunk + the 512-sample chunk, the RNN state [2,1,128] and the sample rate; state and context are carried across chunks and reset by flush().
 - Speech probability threshold: 0.3.
 - Three layers: onset gate (1 frame/32 ms), pre-roll buffer (20 frames/640 ms lead-in), hangover (15 frames/480 ms).
-- The model (silero_vad_v6.onnx, MIT, 2.3 MB) ships in the APK's assets with its licence and is read by VadFilter.load; it is not part of any model (older Parakeet archives still contain a copy, which the import skips).
+- The model (silero_vad_v6.onnx, MIT, 2.3 MB) ships in every model archive with its licence (a required ModelFile of each model); VadFilter.load reads it from the first installed model directory that has it (ModelStorageManager.findVadModel).
 - Falls back to RMSVadFilter if the ONNX model fails to load.
 
 **RMSVadFilter** (fallback)
@@ -387,7 +387,7 @@ Parakeet Ultra (Moondream's further-trained NVIDIA Parakeet-TDT 0.6B v3, sherpa-
 
 ### CohereEngine (active, 64-bit only)
 
-Cohere Transcribe 2 Nano (Cohere Labs, Apache 2.0): a FastConformer encoder with a 4-layer Transformer decoder, 14 languages (en fr de it es pt el nl pl zh ja ko vi ar), as handy-computer's Q4_K_M GGUF (~335 MB). Its archiveUrl is the pinned Hugging Face file itself (no archive): the browser downloads the .gguf and ModelImporter installs the bare file as `model.gguf` after checking its SHA-256. It is run by transcribe.cpp (`app/src/main/cpp/transcribe.cpp`, pinned release, a ggml-based speech-to-text library) through `stt_jni.cpp` / `TranscribeNative`. transcribe.cpp is compiled against the ggml of the llama.cpp submodule (only `llama.cpp/ggml` is built) (`transcribe.cmake` reads its source list and replaces the two uses of its patched ggml's extra API in a copy of `src/transcribe.cpp`), and the CPU backend variants are loaded once (`NativeRuntime`, library `parakeetype_native`).
+Cohere Transcribe 2 Nano (Cohere Labs, Apache 2.0): a FastConformer encoder with a 4-layer Transformer decoder, 14 languages (en fr de it es pt el nl pl zh ja ko vi ar), as handy-computer's Q4_K_M GGUF (~335 MB). devtools/package-model.sh packs the pinned Hugging Face file unmodified as `model.gguf` into a ZIP with the Silero VAD, the Apache 2.0 licence and a notice (release asset of v0.8.0, cohere_models.zip), installed like the Parakeet archives. It is run by transcribe.cpp (`app/src/main/cpp/transcribe.cpp`, pinned release, a ggml-based speech-to-text library) through `stt_jni.cpp` / `TranscribeNative`. transcribe.cpp is compiled against the ggml of the llama.cpp submodule (only `llama.cpp/ggml` is built) (`transcribe.cmake` reads its source list and replaces the two uses of its patched ggml's extra API in a copy of `src/transcribe.cpp`), and the CPU backend variants are loaded once (`NativeRuntime`, library `parakeetype_native`).
 
 The model is offline (no transducer state to carry), so it goes through InferenceRepository's sliding-window path; that path waits for at least as much new audio as the last partial took to decode, so a slow device cannot fall behind. Language: the forced language when the model knows it (the selection helper sets it for users who speak one language), otherwise the model detects it. Its output may be CJK or Arabic, so `SpeechEngine.restrictsScripts` is false and the script-hallucination filter is skipped. Hidden on ABIs without the native library (`ModelInfo.needsNativeRuntime`, `ModelRegistry.available`).
 
@@ -520,7 +520,7 @@ Repositories: Google, MavenCentral, Gradle Plugin Portal only.
 All unit tests in app/src/test/kotlin/org/schabi/parakeetype/.
 testOptions { unitTests.isReturnDefaultValues = true }.
 
-The Silero VAD is in app/src/main/assets (resolveSileroModel reads it from there); the speech model is not in the repository: devtools/fetch-test-model.sh downloads it from the pinned release page. The speech WAV fixtures (app/src/test/resources/audio/, git-ignored) are internal development data and not published. Tests that need either skip themselves (JUnit Assume) when they are missing.
+Neither the speech model nor the Silero VAD is in the repository: devtools/fetch-test-model.sh downloads the Parakeet Ultra archive (which contains both) from the pinned release page. The speech WAV fixtures (app/src/test/resources/audio/, git-ignored) are internal development data and not published. Tests that need either skip themselves (JUnit Assume) when they are missing.
 
 | Test file | What it covers |
 |---|---|

@@ -18,7 +18,6 @@ import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import java.io.BufferedInputStream
 import java.io.File
 import java.io.FilterInputStream
 import java.io.IOException
@@ -49,9 +48,7 @@ sealed class ImportResult {
 
 /**
  * Installs a speech model from a **single ZIP archive** the user picked with the system
- * file picker (typically downloaded in their browser from [ModelInfo.archiveUrl]). A model
- * that consists of one file (Cohere's GGUF) is also accepted as that bare file, which is what
- * its [ModelInfo.archiveUrl] downloads.
+ * file picker (typically downloaded in their browser from [ModelInfo.archiveUrl]).
  *
  * Parakeetype has no network access: this is the only way a model gets onto the device.
  *
@@ -150,7 +147,7 @@ object ModelImporter {
             val byName = files.associateBy { it.filename }
             val staged = mutableSetOf<String>()
             val mismatched = mutableListOf<String>()
-            val counting = BufferedInputStream(CountingInputStream(input, onProgress), DEFAULT_BUFFER)
+            val counting = CountingInputStream(input, onProgress)
             val buffer = ByteArray(DEFAULT_BUFFER)
 
             /** Writes [source] to the staging directory as [file] and verifies its SHA-256. */
@@ -174,12 +171,7 @@ object ModelImporter {
                 }
             }
 
-            if (!startsWithZipHeader(counting)) {
-                // The bare file of a single-file model; its checksum decides whether it is one.
-                if (files.size != 1) return ImportResult.NotAnArchive
-                stage(counting, files.single())
-                if (mismatched.isNotEmpty()) return ImportResult.NotAnArchive
-            } else try {
+            try {
                 ZipInputStream(counting).use { zip ->
                     while (true) {
                         coroutineContext.ensureActive()
@@ -213,21 +205,6 @@ object ModelImporter {
     }
 
     private const val DEFAULT_BUFFER = 256 * 1024
-
-    /** Whether [input] (which must support mark/reset) starts with a ZIP local file header. */
-    private fun startsWithZipHeader(input: InputStream): Boolean {
-        input.mark(4)
-        val header = ByteArray(4)
-        var read = 0
-        while (read < 4) {
-            val n = input.read(header, read, 4 - read)
-            if (n < 0) break
-            read += n
-        }
-        input.reset()
-        return read == 4 && header[0] == 'P'.code.toByte() && header[1] == 'K'.code.toByte() &&
-                header[2] == 3.toByte() && header[3] == 4.toByte()
-    }
 
     private fun ByteArray.toHex(): String = joinToString("") { "%02x".format(it) }
 

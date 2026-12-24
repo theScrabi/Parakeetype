@@ -65,12 +65,15 @@ fun openWavFixture(name: String): InputStream {
 }
 
 /**
- * Returns the Silero VAD model the APK ships (`app/src/main/assets`). Gradle runs unit tests in
- * the module directory; skips the calling test when the file is not found.
+ * Returns the Silero VAD model from the model directory ([resolveModelDir]); it ships in the
+ * model archive, not in the repository. Skips the calling test when it is not available.
  */
 fun resolveSileroModel(): File {
-    val file = listOf("src/main/assets", "app/src/main/assets").map { File(it, SILERO_VAD_FILE) }.firstOrNull { it.isFile }
-    Assume.assumeTrue("$SILERO_VAD_FILE not found in app/src/main/assets", file != null)
+    val file = runCatching { File(resolveModelDir(), SILERO_VAD_FILE) }.getOrNull()
+    Assume.assumeTrue(
+        "$SILERO_VAD_FILE not found - run devtools/fetch-test-model.sh",
+        file?.isFile == true,
+    )
     return file!!
 }
 

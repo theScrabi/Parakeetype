@@ -5,7 +5,7 @@
 #   devtools/fetch-test-model.sh
 #
 # Fetches the Parakeet Ultra model archive (parakeet-ultra-int8.zip, built by
-# devtools/package-model.sh; ~630 MB) from the pinned release page
+# devtools/package-model.sh; ~630 MB, includes the Silero VAD) from the pinned release page
 # and unpacks it into ~/.cache/parakeetype-test-model/parakeet-ultra/ (see
 # RealAudioTestUtils.resolveModelDir), verifying every file against its pinned SHA-256.
 #
@@ -25,6 +25,7 @@ MODEL_FILES=(
   "joiner.int8.onnx   20ae4350c2484ba607d94f08ef25ae3ead762d8aaf70753758ffcc504e255ebb"
   "nemo128.onnx       a9fde1486ebfcc08f328d75ad4610c67835fea58c73ba57e3209a6f6cf019e9f"
   "vocab.txt          d58544679ea4bc6ac563d1f545eb7d474bd6cfa467f0a6e2c1dc1c7d37e3c35d"
+  "silero_vad_v6.onnx 1a153a22f4509e292a94e67d6f9b85e8deb25b4988682b7e174c65279d8788e3"
 )
 
 WORK="$(mktemp -d)"

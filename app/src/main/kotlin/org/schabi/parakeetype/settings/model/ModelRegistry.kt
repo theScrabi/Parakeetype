@@ -19,20 +19,18 @@ private const val PARAKEET_ULTRA_ARCHIVE =
 private const val PARAKEET_LITHUANIAN_ARCHIVE =
     "https://github.com/theScrabi/Parakeetype/releases/download/v0.7.0/parakeet-lt-kmynas-int8.zip"
 
-/**
- * Direct download link of the Cohere Transcribe 2 Nano GGUF on Hugging Face (handy-computer's
- * Q4_K_M conversion, pinned revision). Not an archive: [ModelImporter] takes the bare file of a
- * single-file model.
- */
-private const val COHERE_NANO_GGUF =
-    "https://huggingface.co/handy-computer/cohere-transcribe-2.0-nano-gguf/resolve/" +
-        "e964315c3683c5c767418452ccce0819f455ac11/cohere-transcribe-2.0-nano-Q4_K_M.gguf?download=true"
+/** Direct download link of the Cohere Transcribe 2 Nano archive (a release asset of the v0.8.0 release). */
+private const val COHERE_NANO_ARCHIVE =
+    "https://github.com/theScrabi/Parakeetype/releases/download/v0.8.0/cohere_models.zip"
 
 /**
- * The Silero VAD v6 model (MIT, `assets/LICENSE-silero-vad.txt`), shipped in the APK's assets.
- * The older Parakeet archives still contain a copy; the import skips it.
+ * The Silero VAD v6 model (MIT). It ships in every model archive (not in the APK), so it lives in
+ * the installed model's directory; see [ModelStorageManager.findVadModel].
  */
 const val SILERO_VAD_FILE = "silero_vad_v6.onnx"
+
+/** The pinned Silero VAD v6 every model archive contains. */
+private val SILERO_VAD = ModelFile(SILERO_VAD_FILE, "1a153a22f4509e292a94e67d6f9b85e8deb25b4988682b7e174c65279d8788e3")
 
 /**
  * One file of an installed model.
@@ -59,7 +57,7 @@ data class ModelInfo(
     val description: String,
     /** Approximate installed size displayed in the UI. */
     val approximateSizeMb: Int,
-    /** Browser download URL of the single-file model archive, or of the model file itself when it has only one. */
+    /** Browser download URL of the single-file model archive. */
     val archiveUrl: String,
     /** Files the archive must contain; all must be present for the model to be ready. */
     val files: List<ModelFile>,
@@ -113,10 +111,12 @@ private val cohereNano = ModelInfo(
             "Spanish, Portuguese, Greek, Dutch, Polish, Chinese, Japanese, Korean, Vietnamese and " +
             "Arabic. The most accurate model for these languages.",
     approximateSizeMb = 340,
-    // The unmodified file from https://huggingface.co/handy-computer/cohere-transcribe-2.0-nano-gguf.
-    archiveUrl = COHERE_NANO_GGUF,
+    // The unmodified GGUF from https://huggingface.co/handy-computer/cohere-transcribe-2.0-nano-gguf,
+    // packed by devtools/package-model.sh.
+    archiveUrl = COHERE_NANO_ARCHIVE,
     files = listOf(
         ModelFile(CohereEngine.MODEL_FILE, "96685bb54510d43e6cd7c729d02931a232466721cc4de3cec5d5d4f3438bcf81"),
+        SILERO_VAD,
     ),
     languages = CohereEngine.LANGUAGES,
     needsNativeRuntime = true,
@@ -139,6 +139,7 @@ private val parakeetUltra = ModelInfo(
         ModelFile("joiner.int8.onnx", "20ae4350c2484ba607d94f08ef25ae3ead762d8aaf70753758ffcc504e255ebb"),
         ModelFile("nemo128.onnx", "a9fde1486ebfcc08f328d75ad4610c67835fea58c73ba57e3209a6f6cf019e9f"),
         ModelFile("vocab.txt", "d58544679ea4bc6ac563d1f545eb7d474bd6cfa467f0a6e2c1dc1c7d37e3c35d"),
+        SILERO_VAD,
     ),
     languages = PARAKEET_V3_LANGUAGES,
 )
@@ -161,6 +162,7 @@ private val parakeetLithuanian = ModelInfo(
         ModelFile("joiner.int8.onnx", "0c965ab9c66720bb101ca6457c3c54dfd6d7780b668e8d0b641abef459b49cf5"),
         ModelFile("nemo128.onnx", "a9fde1486ebfcc08f328d75ad4610c67835fea58c73ba57e3209a6f6cf019e9f"),
         ModelFile("vocab.txt", "fab30a2363a8eccd053cf0def763db0b2f9e37a4b321070698f36da013e448e4"),
+        SILERO_VAD,
     ),
     languages = setOf("lt"),
 )

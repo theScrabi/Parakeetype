@@ -1,0 +1,32 @@
+Cohere Transcribe 2 Nano — GGUF, Q4_K_M
+=======================================
+
+This archive contains the Cohere Transcribe 2 Nano speech recognition model,
+packaged for import into the Parakeetype Android keyboard.
+
+Original work
+  "cohere-transcribe-2.0-nano" by Cohere Labs
+  https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano
+
+Licence
+  Apache License, Version 2.0
+  https://www.apache.org/licenses/LICENSE-2.0
+  The full licence text is included in this archive as LICENSE.txt.
+
+Changes made to the original work
+  - Converted to GGUF for transcribe.cpp and quantised to Q4_K_M by
+    handy-computer: https://huggingface.co/handy-computer/cohere-transcribe-2.0-nano-gguf
+    (file cohere-transcribe-2.0-nano-Q4_K_M.gguf, revision e964315).
+  - Repackaged by the Parakeetype project into this single ZIP archive, with the
+    file renamed to model.gguf and no further modification.
+
+Disclaimer
+  The model is provided "as-is", without warranties or conditions of any kind,
+  as stated in Section 7 of the licence. Cohere Labs, handy-computer and the
+  other licensors do not endorse Parakeetype or its use of the model.
+
+Silero VAD
+  silero_vad_v6.onnx is the Silero VAD v6 voice activity detection model by the
+  Silero Team (https://github.com/snakers4/silero-vad, commit 5cd7945,
+  unmodified), licensed under the MIT License; see LICENSE-silero-vad.txt. It is
+  not part of the work above and not covered by the Apache License.
