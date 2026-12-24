@@ -1,0 +1,5 @@
+Versione di Parakeetype (v0.8.0).
+
+- Nuovo modello di riconoscimento vocale migliorato: Cohere Nano di Handy.
+- Rimosso il «.» alla fine degli enunciati di una sola parola.
+- Il modello viene scaricato dalla memoria quando il sistema ha poca memoria.

@@ -1,0 +1,5 @@
+Versiune Parakeetype (v0.8.0).
+
+- Model nou și îmbunătățit de recunoaștere a vorbirii: Cohere Nano de la Handy.
+- Eliminat „.” de la sfârșitul enunțurilor dintr-un singur cuvânt.
+- Modelul este descărcat din memorie când sistemul are puțină memorie.

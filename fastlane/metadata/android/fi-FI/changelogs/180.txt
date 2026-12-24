@@ -1,0 +1,5 @@
+Parakeetypen julkaisu (v0.8.0).
+
+- Uusi, parannettu puheentunnistusmalli: Cohere Nano Handylta.
+- Yhden sanan lausumien lopusta poistetaan ".".
+- Malli poistetaan muistista, kun järjestelmän muisti on vähissä.

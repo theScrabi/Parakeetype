@@ -1,0 +1,5 @@
+Parakeetype-Version (v0.8.0).
+
+- Neues, verbessertes Spracherkennungsmodell: Cohere Nano von Handy.
+- Kein „.“ mehr am Ende von Ein-Wort-Äußerungen.
+- Das Modell wird entladen, wenn das System wenig Arbeitsspeicher hat.

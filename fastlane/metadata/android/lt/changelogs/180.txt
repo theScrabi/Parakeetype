@@ -1,0 +1,5 @@
+Parakeetype leidimas (v0.8.0).
+
+- Naujas, patobulintas kalbos atpažinimo modelis: Cohere Nano iš Handy.
+- Pašalintas „.“ vieno žodžio pasakymų pabaigoje.
+- Modelis iškeliamas iš atminties, kai sistemai trūksta atminties.

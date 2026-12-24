@@ -1,0 +1,5 @@
+Parakeetype release (v0.8.0).
+
+- Introduce improved STT model: Cohere nano from Handy.
+- Remove "." at the end of single word utterances.
+- Unload model when system is low on memory.

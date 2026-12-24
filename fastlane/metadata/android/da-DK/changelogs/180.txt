@@ -1,0 +1,5 @@
+Udgivelse af Parakeetype (v0.8.0).
+
+- Ny, forbedret talegenkendelsesmodel: Cohere Nano fra Handy.
+- Fjern "." i slutningen af ytringer på ét ord.
+- Modellen fjernes fra hukommelsen, når systemet mangler hukommelse.

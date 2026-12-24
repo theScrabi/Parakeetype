@@ -21,8 +21,8 @@ configure<ApplicationExtension> {
         applicationId = "org.schabi.parakeetype"
         minSdk = 31
         targetSdk = 37
-        versionCode = 170
-        versionName = "0.7.0"
+        versionCode = 180
+        versionName = "0.8.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 

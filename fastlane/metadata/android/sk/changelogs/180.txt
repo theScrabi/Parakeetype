@@ -1,0 +1,5 @@
+Vydanie Parakeetype (v0.8.0).
+
+- Nový, vylepšený model rozpoznávania reči: Cohere Nano od Handy.
+- Odstránená bodka „.“ na konci jednoslovných prehovorov.
+- Model sa uvoľní z pamäte, keď má systém málo pamäte.

@@ -1,0 +1,5 @@
+Parakeetype'i väljalase (v0.8.0).
+
+- Uus, täiustatud kõnetuvastusmudel: Cohere Nano Handylt.
+- Ühesõnaliste lausungite lõpust eemaldatakse ".".
+- Mudel eemaldatakse mälust, kui süsteemil on vähe mälu.

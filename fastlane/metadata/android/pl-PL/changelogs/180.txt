@@ -1,0 +1,5 @@
+Wydanie Parakeetype (v0.8.0).
+
+- Nowy, ulepszony model rozpoznawania mowy: Cohere Nano od Handy.
+- Usunięto „.” na końcu jednowyrazowych wypowiedzi.
+- Model jest zwalniany z pamięci, gdy w systemie brakuje pamięci.

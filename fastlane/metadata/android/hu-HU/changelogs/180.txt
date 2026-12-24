@@ -1,0 +1,5 @@
+A Parakeetype kiadása (v0.8.0).
+
+- Új, továbbfejlesztett beszédfelismerő modell: Cohere Nano a Handytől.
+- Az egyszavas megnyilatkozások végéről eltűnik a „.”.
+- A modell kikerül a memóriából, ha a rendszernek kevés a memóriája.

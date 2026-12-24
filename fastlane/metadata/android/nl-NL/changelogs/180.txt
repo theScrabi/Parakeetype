@@ -1,0 +1,5 @@
+Release van Parakeetype (v0.8.0).
+
+- Nieuw, verbeterd spraakherkenningsmodel: Cohere Nano van Handy.
+- Geen "." meer aan het einde van uitingen van één woord.
+- Het model wordt uit het geheugen verwijderd als het systeem weinig geheugen heeft.

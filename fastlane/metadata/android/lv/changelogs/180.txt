@@ -1,0 +1,5 @@
+Parakeetype laidiens (v0.8.0).
+
+- Jauns, uzlabots runas atpazīšanas modelis: Cohere Nano no Handy.
+- Noņemts “.” viena vārda izteikumu beigās.
+- Modelis tiek izlādēts no atmiņas, kad sistēmai trūkst atmiņas.

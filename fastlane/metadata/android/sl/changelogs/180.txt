@@ -1,0 +1,5 @@
+Izdaja Parakeetype (v0.8.0).
+
+- Nov, izboljšan model za prepoznavanje govora: Cohere Nano od Handy.
+- Odstranjena pika ».« na koncu enobesednih izjav.
+- Model se odstrani iz pomnilnika, ko sistemu primanjkuje pomnilnika.

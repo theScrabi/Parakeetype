@@ -1,0 +1,5 @@
+Rilaxx ta' Parakeetype (v0.8.0).
+
+- Mudell ġdid u mtejjeb għall-għarfien tad-diskors: Cohere Nano minn Handy.
+- Jitneħħa l-"." fl-aħħar ta' espressjonijiet ta' kelma waħda.
+- Il-mudell jinħatt mill-memorja meta s-sistema jkollha ftit memorja.

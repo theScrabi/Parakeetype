@@ -1,2 +1,2 @@
 The tag must match versionName in app/build.gradle.kts (without the "v").
-git tag v0.7.0 && git push origin v0.7.0
+git tag v0.8.0 && git push origin v0.8.0

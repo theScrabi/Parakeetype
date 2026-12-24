@@ -1,0 +1,5 @@
+Izdanje Parakeetypea (v0.8.0).
+
+- Novi, poboljšani model prepoznavanja govora: Cohere Nano od Handyja.
+- Uklonjena je točka „.” na kraju izgovora od jedne riječi.
+- Model se uklanja iz memorije kada sustavu ponestaje memorije.
