@@ -4,7 +4,7 @@
 #
 #   devtools/fetch-test-model.sh
 #
-# Fetches the Parakeet Ultra model archive (parakeet-ultra-int8.zip, built by
+# Fetches the Parakeet Ultra model archive (parakeet-ultra_model.zip, built by
 # devtools/package-model.sh; ~630 MB, includes the Silero VAD) from the pinned release page
 # and unpacks it into ~/.cache/parakeetype-test-model/parakeet-ultra/ (see
 # RealAudioTestUtils.resolveModelDir), verifying every file against its pinned SHA-256.
@@ -14,9 +14,9 @@
 # themselves when they are missing.
 set -euo pipefail
 
-RELEASE="https://github.com/theScrabi/Parakeetype/releases/download/v0.4"
+RELEASE="https://github.com/theScrabi/Parakeetype/releases/download/v0.8.0"
 
-MODEL_ZIP="parakeet-ultra-int8.zip"
+MODEL_ZIP="parakeet-ultra_model.zip"
 MODEL_DIR="$HOME/.cache/parakeetype-test-model/parakeet-ultra"
 # file  sha256 — same as the parakeetUltra entry in ModelRegistry.kt
 MODEL_FILES=(

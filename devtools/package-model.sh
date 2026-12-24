@@ -10,8 +10,8 @@
 # model is one of ultra, lithuanian, cohere (default: all three).
 #
 # Downloads the model files from Hugging Face, verifies each against the SHA-256 pinned in
-# ModelRegistry.kt, and packs each model into its own archive, parakeet-ultra-int8.zip,
-# parakeet-lithuanian-int8.zip and cohere_models.zip (stored, not
+# ModelRegistry.kt, and packs each model into its own archive, parakeet-ultra_model.zip,
+# parakeet-lithuanian_model.zip and cohere_model.zip (stored, not
 # compressed: the quantised weights do not compress, and stored entries make the on-device
 # import a straight copy).
 #
@@ -35,9 +35,8 @@
 # (the MIT notice the Silero VAD must be distributed with). ModelImporter skips entries
 # that are not model files.
 #
-# Upload the results as release assets under the names the archive URLs in ModelRegistry.kt
-# use: Parakeet Ultra as parakeetype_models.zip (v0.6.0), Parakeet Lithuanian as
-# parakeet-lt-kmynas-int8.zip (v0.7.0), Cohere as cohere_models.zip (v0.8.0).
+# Upload the results unrenamed as release assets of the release MODEL_ARCHIVE_RELEASE in
+# ModelRegistry.kt points at (https://github.com/theScrabi/Parakeetype/releases/tag/v0.8.0).
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -112,9 +111,9 @@ package() {
 
 for model in "${MODELS[@]}"; do
   case "$model" in
-    ultra)      package parakeet-ultra-int8.zip CC-BY-4.0.txt parakeet-ultra-NOTICE.txt "${ULTRA_FILES[@]}" ;;
-    lithuanian) package parakeet-lithuanian-int8.zip CC-BY-4.0.txt parakeet-lithuanian-NOTICE.txt "${LITHUANIAN_FILES[@]}" ;;
-    cohere)     package cohere_models.zip Apache-2.0.txt cohere-transcribe-2-nano-NOTICE.txt "${COHERE_FILES[@]}" ;;
+    ultra)      package parakeet-ultra_model.zip CC-BY-4.0.txt parakeet-ultra-NOTICE.txt "${ULTRA_FILES[@]}" ;;
+    lithuanian) package parakeet-lithuanian_model.zip CC-BY-4.0.txt parakeet-lithuanian-NOTICE.txt "${LITHUANIAN_FILES[@]}" ;;
+    cohere)     package cohere_model.zip Apache-2.0.txt cohere-transcribe-2-nano-NOTICE.txt "${COHERE_FILES[@]}" ;;
     *) echo "Unknown model: $model (ultra, lithuanian, cohere)" >&2; exit 1 ;;
   esac
 done

@@ -9,19 +9,19 @@ import org.schabi.parakeetype.inference.NativeRuntime
  * handed to the user's browser. Build the archive with `devtools/package-model.sh`.
  */
 private const val MODEL_ARCHIVE_RELEASE =
-    "https://github.com/theScrabi/Parakeetype/releases/tag/v0.6.0"
+    "https://github.com/theScrabi/Parakeetype/releases/tag/v0.8.0"
 
 /** Direct download link of the Parakeet Ultra archive (a release asset of [MODEL_ARCHIVE_RELEASE]). */
 private const val PARAKEET_ULTRA_ARCHIVE =
-    "https://github.com/theScrabi/Parakeetype/releases/download/v0.6.0/parakeetype_models.zip"
+    "https://github.com/theScrabi/Parakeetype/releases/download/v0.8.0/parakeet-ultra_model.zip"
 
-/** Direct download link of the Parakeet Lithuanian archive (a release asset of the v0.7.0 release). */
+/** Direct download link of the Parakeet Lithuanian archive (a release asset of [MODEL_ARCHIVE_RELEASE]). */
 private const val PARAKEET_LITHUANIAN_ARCHIVE =
-    "https://github.com/theScrabi/Parakeetype/releases/download/v0.7.0/parakeet-lt-kmynas-int8.zip"
+    "https://github.com/theScrabi/Parakeetype/releases/download/v0.8.0/parakeet-lithuanian_model.zip"
 
-/** Direct download link of the Cohere Transcribe 2 Nano archive (a release asset of the v0.8.0 release). */
+/** Direct download link of the Cohere Transcribe 2 Nano archive (a release asset of [MODEL_ARCHIVE_RELEASE]). */
 private const val COHERE_NANO_ARCHIVE =
-    "https://github.com/theScrabi/Parakeetype/releases/download/v0.8.0/cohere_models.zip"
+    "https://github.com/theScrabi/Parakeetype/releases/download/v0.8.0/cohere_model.zip"
 
 /**
  * The Silero VAD v6 model (MIT). It ships in every model archive (not in the APK), so it lives in
