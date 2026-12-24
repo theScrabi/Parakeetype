@@ -217,4 +217,6 @@
     <string name="voice_input_error_permission">Lietotnei Parakeetype ir nepieciešama piekļuve mikrofonam.</string>
     <string name="voice_input_error_audio">Mikrofonu neizdevās atvērt.</string>
     <string name="voice_input_error_generic">Runas atpazīšana neizdevās.</string>
+    <string name="instant_pause_title">Pauze pēc runas</string>
+    <string name="instant_pause_duration">%1$d s</string>
 </resources>

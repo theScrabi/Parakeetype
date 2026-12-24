@@ -217,4 +217,6 @@
     <string name="voice_input_error_permission">Parakeetype skal have adgang til mikrofonen.</string>
     <string name="voice_input_error_audio">Mikrofonen kunne ikke åbnes.</string>
     <string name="voice_input_error_generic">Talegenkendelsen mislykkedes.</string>
+    <string name="instant_pause_title">Pause efter tale</string>
+    <string name="instant_pause_duration">%1$d s</string>
 </resources>

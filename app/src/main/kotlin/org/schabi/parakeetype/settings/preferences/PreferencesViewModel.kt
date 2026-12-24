@@ -40,6 +40,16 @@ class PreferencesViewModel(application: Application) : AndroidViewModel(applicat
         viewModelScope.launch { prefs.setInstantMode(enabled) }
     }
 
+    val instantPauseSeconds = prefs.instantPauseSeconds.stateIn(
+        scope = viewModelScope,
+        started = SharingStarted.WhileSubscribed(5_000),
+        initialValue = DEFAULT_INSTANT_PAUSE_SECONDS,
+    )
+
+    fun setInstantPauseSeconds(seconds: Int) {
+        viewModelScope.launch { prefs.setInstantPauseSeconds(seconds) }
+    }
+
     val deleteButtonMode: StateFlow<String> = prefs.deleteButtonMode.stateIn(
         scope = viewModelScope,
         started = SharingStarted.WhileSubscribed(5_000),

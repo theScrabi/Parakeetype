@@ -15,12 +15,15 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -36,12 +39,17 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.window.PopupProperties
 import org.schabi.parakeetype.R
 import org.schabi.parakeetype.ime.EnterAction
 import org.schabi.parakeetype.inference.PipelineDiagnostics
+import org.schabi.parakeetype.settings.preferences.DEFAULT_INSTANT_PAUSE_SECONDS
+import org.schabi.parakeetype.settings.preferences.INSTANT_PAUSE_OPTIONS_SECONDS
 import org.schabi.parakeetype.ui.keyboard.components.*
 import org.schabi.parakeetype.ui.theme.ParakeetypeKeyboardTheme
 
@@ -124,6 +132,8 @@ fun KeyboardScreen(
     leftInsetPx: Int = 0,
     rightInsetPx: Int = 0,
     leftHanded: Boolean = false,
+    instantPauseSeconds: Int = DEFAULT_INSTANT_PAUSE_SECONDS,
+    onInstantPauseChange: ((Int) -> Unit)? = null,
 ) {
     val density = LocalDensity.current
     // Convert the service-provided pixel heights to Dp once; stay constant per session.
@@ -173,6 +183,13 @@ fun KeyboardScreen(
                     .padding(top = TOP_ROW_TOP_PADDING),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
+                if (onInstantPauseChange != null &&
+                    (uiState is KeyboardUiState.Idle ||
+                        uiState is KeyboardUiState.Listening || uiState is KeyboardUiState.Processing)
+                ) {
+                    InstantPauseSelector(instantPauseSeconds, onInstantPauseChange)
+                }
+
                 if (uiState is KeyboardUiState.Error) {
                     Box(modifier = Modifier.weight(1f)) {}
                     Spacer(modifier = Modifier.width(8.dp))
@@ -341,6 +358,47 @@ private val TOP_ROW_TOP_PADDING = 2.dp
  */
 private val TOP_ROW_CLEARANCE = TOP_ROW_TOP_PADDING + 40.dp + 4.dp
 
+@Composable
+private fun InstantPauseSelector(seconds: Int, onChange: (Int) -> Unit) {
+    var expanded by remember { mutableStateOf(false) }
+    val label = stringResource(R.string.instant_pause_title)
+    val duration = stringResource(R.string.instant_pause_duration, seconds)
+    val haptics = LocalHapticFeedback.current
+    Box {
+        TextButton(
+            onClick = {
+                haptics.performHapticFeedback(HapticFeedbackType.KeyboardTap)
+                expanded = true
+            },
+            modifier = Modifier.height(40.dp).semantics { contentDescription = "$label, $duration" },
+            contentPadding = PaddingValues(horizontal = 12.dp),
+        ) {
+            Text(duration)
+        }
+        DropdownMenu(
+            expanded = expanded,
+            onDismissRequest = { expanded = false },
+            properties = PopupProperties(focusable = false),
+        ) {
+            Text(
+                text = label,
+                style = MaterialTheme.typography.labelLarge,
+                modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
+            )
+            for (option in INSTANT_PAUSE_OPTIONS_SECONDS) {
+                DropdownMenuItem(
+                    text = { Text(stringResource(R.string.instant_pause_duration, option)) },
+                    onClick = {
+                        haptics.performHapticFeedback(HapticFeedbackType.KeyboardTap)
+                        expanded = false
+                        onChange(option)
+                    },
+                )
+            }
+        }
+    }
+}
+
 /**
  * A delete key (trash / delete word): a regular Material 3 [IconButton] — fires on release
  * like any button, standard ripple clipped to [KEY_SHAPE], no background. 52×48 dp: a
@@ -433,6 +491,8 @@ fun KeyboardScreen(
     val positionPortrait by viewModel.keyboardPositionPortrait.collectAsState()
     val positionLandscape by viewModel.keyboardPositionLandscape.collectAsState()
     val leftHanded by viewModel.leftHandedMode.collectAsState()
+    val instantMode by viewModel.instantMode.collectAsState()
+    val instantPauseSeconds by viewModel.instantPauseSeconds.collectAsState()
     val isLandscape = LocalConfiguration.current.orientation == Configuration.ORIENTATION_LANDSCAPE
 
     // Only surface real diagnostics counters when the user has enabled the badge in settings.
@@ -460,6 +520,8 @@ fun KeyboardScreen(
         leftInsetPx = leftInsetPx,
         rightInsetPx = rightInsetPx,
         leftHanded = leftHanded,
+        instantPauseSeconds = instantPauseSeconds,
+        onInstantPauseChange = if (instantMode) viewModel::setInstantPauseSeconds else null,
     )
 }
 
