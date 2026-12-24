@@ -221,6 +221,10 @@
     <string name="crash_action_share">Jaga</string>
     <string name="crash_action_dismiss">Loobu</string>
     <string name="crash_share_title">Jaga kokkujooksmise logi</string>
+    <string name="update_channel_name">Rakenduse värskendused</string>
+    <string name="update_channel_desc">Kuvatakse üks kord pärast värskendust Parakeetype\'i uudistega</string>
+    <string name="update_cohere_title">Saadaval on uus kõnemudel</string>
+    <string name="update_cohere_text">Parakeetype kasutab nüüd uut ja paremat kõne tekstiks teisendamise mudelit. Palun kaalu üleminekut Cohere\'i mudelile.</string>
 
     <!-- Speech recognizer for other apps (RecognitionService / ACTION_RECOGNIZE_SPEECH) -->
     <string name="voice_input_label">Parakeetype häälsisestus</string>

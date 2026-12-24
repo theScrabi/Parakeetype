@@ -221,6 +221,10 @@
     <string name="crash_action_share">Udostępnij</string>
     <string name="crash_action_dismiss">Odrzuć</string>
     <string name="crash_share_title">Udostępnij dziennik awarii</string>
+    <string name="update_channel_name">Aktualizacje aplikacji</string>
+    <string name="update_channel_desc">Wyświetlane raz po aktualizacji z nowościami w Parakeetype</string>
+    <string name="update_cohere_title">Dostępny nowy model mowy</string>
+    <string name="update_cohere_text">Parakeetype używa teraz nowego, lepszego modelu zamiany mowy na tekst. Rozważ przejście na model Cohere.</string>
 
     <!-- Speech recognizer for other apps (RecognitionService / ACTION_RECOGNIZE_SPEECH) -->
     <string name="voice_input_label">Pisanie głosowe Parakeetype</string>

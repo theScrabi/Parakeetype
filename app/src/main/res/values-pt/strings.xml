@@ -222,6 +222,10 @@
     <string name="crash_action_share">Partilhar</string>
     <string name="crash_action_dismiss">Ignorar</string>
     <string name="crash_share_title">Partilhar registo da falha</string>
+    <string name="update_channel_name">Atualizações da aplicação</string>
+    <string name="update_channel_desc">Mostrada uma vez após uma atualização com novidades sobre o Parakeetype</string>
+    <string name="update_cohere_title">Novo modelo de voz disponível</string>
+    <string name="update_cohere_text">O Parakeetype usa agora um modelo de voz para texto novo e melhor. Considere mudar para o modelo Cohere.</string>
 
     <!-- Speech recognizer for other apps (RecognitionService / ACTION_RECOGNIZE_SPEECH) -->
     <string name="voice_input_label">Entrada de voz Parakeetype</string>

@@ -221,6 +221,10 @@
     <string name="crash_action_share">Megosztás</string>
     <string name="crash_action_dismiss">Elvetés</string>
     <string name="crash_share_title">Összeomlási napló megosztása</string>
+    <string name="update_channel_name">Alkalmazásfrissítések</string>
+    <string name="update_channel_desc">Frissítés után egyszer jelenik meg a Parakeetype újdonságaival</string>
+    <string name="update_cohere_title">Új beszédmodell érhető el</string>
+    <string name="update_cohere_text">A Parakeetype mostantól egy új és jobb beszéd-szöveg modellt használ. Fontolja meg a Cohere modellre való váltást.</string>
 
     <!-- Speech recognizer for other apps (RecognitionService / ACTION_RECOGNIZE_SPEECH) -->
     <string name="voice_input_label">Parakeetype hangbevitel</string>

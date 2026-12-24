@@ -221,6 +221,10 @@
     <string name="crash_action_share">Κοινοποίηση</string>
     <string name="crash_action_dismiss">Παράβλεψη</string>
     <string name="crash_share_title">Κοινοποίηση αρχείου καταγραφής κατάρρευσης</string>
+    <string name="update_channel_name">Ενημερώσεις εφαρμογής</string>
+    <string name="update_channel_desc">Εμφανίζεται μία φορά μετά από ενημέρωση με νέα για το Parakeetype</string>
+    <string name="update_cohere_title">Διατίθεται νέο μοντέλο ομιλίας</string>
+    <string name="update_cohere_text">Το Parakeetype χρησιμοποιεί πλέον ένα νέο και καλύτερο μοντέλο μετατροπής ομιλίας σε κείμενο. Σκεφτείτε να μεταβείτε στο μοντέλο Cohere.</string>
 
     <!-- Speech recognizer for other apps (RecognitionService / ACTION_RECOGNIZE_SPEECH) -->
     <string name="voice_input_label">Φωνητική πληκτρολόγηση Parakeetype</string>

@@ -301,6 +301,20 @@ class AppPreferences(private val context: Context) {
         context.dataStore.edit { prefs -> prefs[keyLoadModelOnStartup] = enabled }
     }
 
+    private val keyCohereNoticeShown = booleanPreferencesKey("cohere_notice_shown")
+
+    /**
+     * `true` once [org.schabi.parakeetype.settings.UpdateNotice] has decided about the one-time
+     * "switch to Cohere" notification (shown or not). Device state — not exported.
+     */
+    val cohereNoticeShown: Flow<Boolean> = context.dataStore.data.map { prefs ->
+        prefs[keyCohereNoticeShown] ?: false
+    }
+
+    suspend fun setCohereNoticeShown() {
+        context.dataStore.edit { prefs -> prefs[keyCohereNoticeShown] = true }
+    }
+
     private val keyPreferredMicId = intPreferencesKey("preferred_mic_id")
 
     /**

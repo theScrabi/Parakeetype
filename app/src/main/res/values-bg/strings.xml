@@ -221,6 +221,10 @@
     <string name="crash_action_share">Споделяне</string>
     <string name="crash_action_dismiss">Отхвърляне</string>
     <string name="crash_share_title">Споделяне на регистрационния файл за срива</string>
+    <string name="update_channel_name">Актуализации на приложението</string>
+    <string name="update_channel_desc">Показва се веднъж след актуализация с новини за Parakeetype</string>
+    <string name="update_cohere_title">Наличен е нов модел за разпознаване на реч</string>
+    <string name="update_cohere_text">Parakeetype вече използва нов и по-добър модел за преобразуване на реч в текст. Моля, обмислете преминаване към модела Cohere.</string>
 
     <!-- Speech recognizer for other apps (RecognitionService / ACTION_RECOGNIZE_SPEECH) -->
     <string name="voice_input_label">Гласово въвеждане с Parakeetype</string>

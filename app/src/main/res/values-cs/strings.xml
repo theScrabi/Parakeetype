@@ -221,6 +221,10 @@
     <string name="crash_action_share">Sdílet</string>
     <string name="crash_action_dismiss">Zavřít</string>
     <string name="crash_share_title">Sdílet protokol o selhání</string>
+    <string name="update_channel_name">Aktualizace aplikace</string>
+    <string name="update_channel_desc">Zobrazí se jednou po aktualizaci s novinkami o Parakeetype</string>
+    <string name="update_cohere_title">K dispozici je nový model řeči</string>
+    <string name="update_cohere_text">Parakeetype nyní používá nový a lepší model převodu řeči na text. Zvažte prosím přechod na model Cohere.</string>
 
     <!-- Speech recognizer for other apps (RecognitionService / ACTION_RECOGNIZE_SPEECH) -->
     <string name="voice_input_label">Hlasové zadávání Parakeetype</string>

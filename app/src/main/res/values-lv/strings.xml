@@ -221,6 +221,10 @@
     <string name="crash_action_share">Kopīgot</string>
     <string name="crash_action_dismiss">Noraidīt</string>
     <string name="crash_share_title">Kopīgot avārijas žurnālu</string>
+    <string name="update_channel_name">Lietotnes atjauninājumi</string>
+    <string name="update_channel_desc">Tiek rādīts vienreiz pēc atjaunināšanas ar jaunumiem par Parakeetype</string>
+    <string name="update_cohere_title">Pieejams jauns runas modelis</string>
+    <string name="update_cohere_text">Parakeetype tagad izmanto jaunu un labāku runas pārveides tekstā modeli. Lūdzu, apsveriet pāreju uz Cohere modeli.</string>
 
     <!-- Speech recognizer for other apps (RecognitionService / ACTION_RECOGNIZE_SPEECH) -->
     <string name="voice_input_label">Parakeetype balss ievade</string>

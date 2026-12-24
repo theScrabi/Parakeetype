@@ -221,6 +221,10 @@
     <string name="crash_action_share">Dela</string>
     <string name="crash_action_dismiss">Stäng</string>
     <string name="crash_share_title">Dela kraschlogg</string>
+    <string name="update_channel_name">Appuppdateringar</string>
+    <string name="update_channel_desc">Visas en gång efter en uppdatering med nyheter om Parakeetype</string>
+    <string name="update_cohere_title">Ny talmodell tillgänglig</string>
+    <string name="update_cohere_text">Parakeetype använder nu en ny och bättre tal-till-text-modell. Överväg att byta till Cohere-modellen.</string>
 
     <!-- Speech recognizer for other apps (RecognitionService / ACTION_RECOGNIZE_SPEECH) -->
     <string name="voice_input_label">Parakeetype röstinmatning</string>

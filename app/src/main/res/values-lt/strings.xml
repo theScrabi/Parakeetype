@@ -221,6 +221,10 @@
     <string name="crash_action_share">Bendrinti</string>
     <string name="crash_action_dismiss">Atsisakyti</string>
     <string name="crash_share_title">Bendrinti strigties žurnalą</string>
+    <string name="update_channel_name">Programos naujiniai</string>
+    <string name="update_channel_desc">Rodoma vieną kartą po atnaujinimo su Parakeetype naujienomis</string>
+    <string name="update_cohere_title">Yra naujas kalbos modelis</string>
+    <string name="update_cohere_text">Parakeetype dabar naudoja naują ir geresnį kalbos vertimo tekstu modelį. Apsvarstykite galimybę pereiti prie Cohere modelio.</string>
 
     <!-- Speech recognizer for other apps (RecognitionService / ACTION_RECOGNIZE_SPEECH) -->
     <string name="voice_input_label">Parakeetype balso įvestis</string>

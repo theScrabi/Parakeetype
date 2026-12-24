@@ -221,6 +221,10 @@
     <string name="crash_action_share">Delen</string>
     <string name="crash_action_dismiss">Sluiten</string>
     <string name="crash_share_title">Crashlogboek delen</string>
+    <string name="update_channel_name">App-updates</string>
+    <string name="update_channel_desc">Wordt eenmaal na een update getoond met nieuws over Parakeetype</string>
+    <string name="update_cohere_title">Nieuw spraakmodel beschikbaar</string>
+    <string name="update_cohere_text">Parakeetype gebruikt nu een nieuw en beter spraak-naar-tekstmodel. Overweeg over te stappen op het Cohere-model.</string>
 
     <!-- Speech recognizer for other apps (RecognitionService / ACTION_RECOGNIZE_SPEECH) -->
     <string name="voice_input_label">Parakeetype spraakinvoer</string>
